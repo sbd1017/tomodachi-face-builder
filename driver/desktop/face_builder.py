@@ -75,6 +75,9 @@ def main() -> None:
 
     import webview  # pywebview: a native window (WebKit) without a browser
 
+    # Download JSON and Save item file ask where to save. Off (pywebview's default), the file opened in the window in
+    # the app's place, with no way back but to quit.
+    webview.settings["ALLOW_DOWNLOADS"] = True
     httpd = app = None
     url = running(8780)
     if url is None:  # one server per Mac, so two windows never drive the Switch at once

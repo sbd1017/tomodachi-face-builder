@@ -572,7 +572,6 @@ def _shared_close(mii_id: str, info: dict, paint: bool, plan_only: bool, speed: 
     """A Mii with no file: its Features picture plus its uploader's numbers. Close, not exact."""
     import io
     import json
-    import re
 
     from PIL import Image
 
@@ -596,7 +595,7 @@ def _shared_close(mii_id: str, info: dict, paint: bool, plan_only: bool, speed: 
     for note in notes:
         typer.secho(f"  {note}", fg="yellow")
     name = spec["name"]
-    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "mii"
+    slug = S.file_slug(name)
     cfg.SPECS.mkdir(parents=True, exist_ok=True)
     paint_share = 0.0
     art = S.fetch_image(mii_id, "facepaint") if paint or fit else None
@@ -892,7 +891,6 @@ def shared(
     """Rebuild a Mii someone shared, exactly, on a new Mii in the open creator. Nothing goes on your
     island unless you finish it yourself; it asks before pressing + (I'm done!)."""
     import json
-    import re
     from urllib.error import URLError
 
     from . import shared as S
@@ -928,7 +926,7 @@ def shared(
     palette = cfg.load_yaml(cfg.PALETTE) if cfg.PALETTE.exists() else None
     grid = {e["index"]: e["hex"] for e in ((palette or {}).get("palettes", {}).get("grid", {}).get("entries") or [])}
     conv = S.to_spec(mii.char, tables, palette=grid, name=name)
-    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "mii"
+    slug = S.file_slug(name)
     cfg.SPECS.mkdir(parents=True, exist_ok=True)
     spec = {"schema_version": 1, "subject_type": "person", **conv.spec, **S.profile_of(mii)}
     if paint:

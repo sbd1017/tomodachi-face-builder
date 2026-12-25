@@ -145,7 +145,11 @@ class App:
 
     def set_host(self, host: str) -> None:
         host = host.strip()
-        ipaddress.ip_address(host)  # ValueError if it isn't one
+        try:
+            ipaddress.ip_address(host)
+        except ValueError:
+            raise ValueError("That isn't a Switch's address. It looks like 192.168.1.20: on the Switch, System Settings › "
+                             "Internet shows it.") from None
         env = cfg.ENV_FILE
         lines = env.read_text(encoding="utf-8").splitlines() if env.exists() else []
         lines = [ln for ln in lines if not ln.strip().startswith("TFB_HOST=")] + [f"TFB_HOST={host}"]
@@ -203,7 +207,7 @@ class App:
                 mp.write_text(json.dumps(mk), encoding="utf-8")
                 args += ["--marks", str(mp)]
             if lm is None and mk is None and body.get("face") in ("landmarks", "marks"):
-                # Again from Made on this Mac: the face found or marked for the first run, kept beside the picture
+                # Again from Made on this computer: the face found or marked for the first run, kept beside the picture
                 # (10 December; Again used to start without them, where the copy guesses where the face sits)
                 fp = self.pictures / (f"{key}.json" if body["face"] == "landmarks" else f"{key}.marks.json")
                 if not fp.exists():
@@ -251,7 +255,7 @@ class App:
 
     def close(self, wait: float = 10) -> None:
         """The window is closing: stop what's running as Stop does, and wait for it to let go of the buttons and be
-        kept in Made on this Mac. Without the wait the app ended first, and its fallback after 8 seconds with it."""
+        kept in Made on this computer. Without the wait the app ended first, and its fallback after 8 seconds with it."""
         job = self.job
         if job is None:
             return
@@ -284,8 +288,10 @@ class App:
                 again["face"] = "marks"
             elif body.get("kind") == "picture" and body.get("landmarks") is not None:
                 again["face"] = "landmarks"
-            (self.results / f"{job.id}.json").write_text(json.dumps(
+            part = self.results / f"{job.id}.part"  # whole or not there: the window lists these as they're written
+            part.write_text(json.dumps(
                 {"id": job.id, "title": job.title, "status": job.status, "ended": job.ended, "again": again}), encoding="utf-8")
+            part.replace(self.results / f"{job.id}.json")
         except OSError:
             pass
 
@@ -362,6 +368,8 @@ class App:
                 try:
                     spec = json.loads(f.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
+                    continue
+                if not isinstance(spec, dict):
                     continue
                 out.append({"file": f"examples/{f.name}" if where == "example" else f.name, "name": spec.get("name") or f.name,
                             "subject_type": spec.get("subject_type"), "where": where})
@@ -453,7 +461,10 @@ def make_handler(app: App, port: int):
                     from . import shared as S
 
                     words = (q.get("q") or [""])[0].strip()
-                    rows = S.search(words, limit=12) if words else []
+                    try:
+                        rows = S.search(words, limit=12) if words else []
+                    except OSError:
+                        return self.json(502, {"error": "TomodachiShare couldn't be reached. Check the internet connection and try again."})
                     keep = ("id", "name", "exact", "likes", "user")
                     return self.json(200, [{k: r.get(k) for k in keep} for r in rows])
                 if path.startswith("/api/shared/image/"):
@@ -501,7 +512,7 @@ def make_handler(app: App, port: int):
                     if not SAFE_SPEC.match(name):
                         raise ValueError("bad file name")
                     item = json.loads(self._body(limit=40_000_000))
-                    if item.get("schema") != "tfb-item":
+                    if not isinstance(item, dict) or item.get("schema") != "tfb-item":
                         raise ValueError("not an item file")
                     app.items.mkdir(parents=True, exist_ok=True)
                     (app.items / name).write_text(json.dumps(item), encoding="utf-8")
@@ -517,6 +528,8 @@ def make_handler(app: App, port: int):
                 self.json(404, {"error": "not found"})
             except ValueError as exc:
                 self.json(400, {"error": str(exc)})
+            except OSError as exc:  # a full disk, say: without an answer the window only said it couldn't fetch
+                self.json(500, {"error": f"Couldn't save it: {exc.strerror or exc}."})
 
         def do_POST(self) -> None:  # noqa: N802
             if not self._allowed(True):
@@ -528,6 +541,8 @@ def make_handler(app: App, port: int):
                 if path == "/api/picture/upload":
                     return self.json(200, app.upload_picture(self._body(limit=40_000_000)))
                 body = json.loads(self._body() or b"{}")
+                if not isinstance(body, dict):
+                    raise ValueError("not a request")
                 if path == "/api/switch/find":
                     return self.json(200, app.find_switch())
                 if path == "/api/switch":

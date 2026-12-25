@@ -1,12 +1,18 @@
-# Face Builder 1.0.1
+# Face Builder 1.0.2
 
-Fixes for the first public version:
+Fixes since 1.0.1:
 
-- **Saved characters no longer replace each other** when their names are written in Japanese, Cyrillic or another
-  alphabet. In 1.0.0 every such name was saved to one file, so each new character replaced the last. Items had the
-  same fault. If you use names like these, update before saving another one.
-- **Copy a Mii from a picture** takes detailed pictures. 1.0.0 refused any over 2 MB, without saying why.
-- Choosing the same picture, `.ltd` file or saved character twice in a row works.
+- **Download JSON** and **Save item file** ask where to save. In the Mac app, Download JSON replaced the whole window
+  with the file's text, and only quitting brought the app back.
+- Opening an item file with **Load JSON…** no longer leaves the app blank, even after reopening it.
+- **Copied Miis can be made again from the gallery.** They opened as "Not valid yet".
+- Copied Miis with names in Japanese, Cyrillic or another alphabet no longer replace each other's saved file.
+- Searching TomodachiShare works with words like "harley & joker" or "café", and says when nothing is found.
+- Plainer messages when the Mii creator isn't open, the Switch's address is wrong, or a link isn't a Mii's page.
+- In a small window, starting a job scrolls to it.
+
+Fixed in 1.0.1: characters named in other alphabets replaced each other, pictures over 2 MB were refused, and the same
+file couldn't be chosen twice in a row.
 
 To update, replace the old app with the new one. Your characters, runs and parts pictures are kept.
 

@@ -15,7 +15,7 @@ account or a paid service.
       covers the common ones; deeper driver errors still come through in the driver's words.
 - [x] A live view of the Switch beside big, obvious Stop and Yes, add this Mii buttons.
 - [x] Before and after pictures, and a gallery of saved characters to remake with one click (the window's
-      Made on this Mac keeps each job's last picture with Again; saved characters open from the gallery).
+      Made on this computer keeps each job's last picture with Again; saved characters open from the gallery).
 
 **Making characters**
 

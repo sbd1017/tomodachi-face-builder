@@ -68,7 +68,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 16px; }
 @media (max-width: 960px) { .grid2 { grid-template-columns: 1fr; } }
 .sticky { position: sticky; top: 72px; }
 /* A column taller than the window scrolls by itself: otherwise its foot (Make a photo-real face under a tall photo,
-   the last of Made on this Mac) only came into view at the very end of the page. */
+   the last of Made on this computer) only came into view at the very end of the page. */
 @media (min-width: 961px) { .sticky { max-height: calc(100vh - 88px); overflow-y: auto; } }
 
 .drop { border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 22px; text-align: center; color: var(--muted); }

@@ -89,6 +89,22 @@ export function validate(spec: unknown): string[] {
   return (validator.errors ?? []).map((e) => `${e.instancePath || "(root)"} ${e.message ?? ""}`.trim());
 }
 
+/** Why this can't be opened as a character (null when it can). An item file opened as one left every tab blank, and
+ *  blank again the next time, since what's open is kept as the draft. */
+export function notACharacter(x: unknown): string | null {
+  const obj = (v: unknown) => typeof v === "object" && v !== null && !Array.isArray(v);
+  const objOr = (v: unknown) => v === undefined || v === null || obj(v); // a copied Mii with no birthday has null
+  if (obj(x) && (x as { schema?: unknown }).schema === "tfb-item") return "That's an item file, not a character.";
+  const s = x as Spec;
+  if (!obj(x) || !obj(s.features) || !Object.values(s.features).every((f) => obj(f) && objOr(f.sliders) && objOr(f.colour))
+    || !objOr(s.samples) || !Object.values(s.samples ?? {}).every(obj) || !objOr(s.voice) || !objOr(s.body) || !objOr(s.birthday) || !objOr(s.face_paint) || !objOr(s.profile)
+    || !(s.personality === undefined || (obj(s.personality) && obj(s.personality.sliders)))
+    || !(s.signature_features === undefined || Array.isArray(s.signature_features))
+    || !(s.face_paint?.layers === undefined || Array.isArray(s.face_paint.layers))
+    || !(s.name === undefined || typeof s.name === "string")) return "That file isn't a character.";
+  return null;
+}
+
 /** Drop empty bits so saved files stay tidy and schema-valid. */
 export function cleanSpec(spec: Spec): Spec {
   const out: Spec = JSON.parse(JSON.stringify(spec));

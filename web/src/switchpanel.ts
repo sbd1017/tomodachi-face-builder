@@ -23,6 +23,8 @@ let job: JobState | null = null;
 let lines: string[] = [];
 let found: Found[] = [];
 let searching = false;
+let nothingFound = false;
+let searches = 0;
 let paint = true;
 let fit = false;
 let picturePaint = false;
@@ -136,10 +138,16 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
     logEl.scrollTop = logEl.scrollHeight;
   }
 
+  /** In a narrow window the job sits below everything else, so starting one looked like nothing happened. */
+  function showJob(): void {
+    const r = jobEl.getBoundingClientRect();
+    if (r.height && (r.top < 0 || r.top > window.innerHeight - 80)) jobEl.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
   async function refreshRecent(): Promise<void> {
     let list: Recent[] = [];
     try { list = (await api<Recent[]>("/api/recent")) ?? []; } catch { /* dev server */ }
-    recentEl.replaceChildren(...(list.length ? [h("h2", {}, "Made on this Mac"), h("div", { class: "sw-recent-row" }, ...list.map((r) =>
+    recentEl.replaceChildren(...(list.length ? [h("h2", {}, "Made on this computer"), h("div", { class: "sw-recent-row" }, ...list.map((r) =>
       h("div", { class: "sw-recent-item" },
         r.picture ? h("img", { src: `/api/recent/${r.id}.jpg`, alt: r.title, loading: "lazy" }) : h("div", { class: "sw-blank small muted" }, "No picture"),
         h("div", { class: "small" }, r.title.replace(/^(Copy|Make) /, "")),
@@ -175,11 +183,17 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
     if (noApi) return;
     try {
       const st = await api<JobState | null>(`/api/job?since=${lines.length}`);
-      if (st && st.id !== job?.id) lines = [];
+      if (st && st.id !== job?.id) {  // another job (an item, say, or one started elsewhere): its log from its first line
+        const missed = lines.length > 0;
+        lines = [];
+        if (missed) { job = null; return; }  // these lines start where the last job's ended: ask again from the start
+      }
       if (st) lines.push(...st.lines);
+      const asks = !!st?.question && st.question.raw !== job?.question?.raw;
       const changed = JSON.stringify(st?.question) !== JSON.stringify(job?.question) || st?.status !== job?.status || (st?.lines.length ?? 0) > 0;
       job = st;
       if (changed) drawJob();
+      if (asks) showJob();
       if (st && st.status !== "running" && lastStatus === "running") {
         void refreshRecent();
         // what's still to picture changed: without this the note kept "Still to take" until the page was reloaded
@@ -205,6 +219,7 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
       job = await post<JobState>("/api/job", body);
       lines.push(...job.lines);
       drawJob();
+      showJob();
     } catch (e) { toast((e as Error).message); }
   }
   async function answer(key: string): Promise<void> {
@@ -307,12 +322,18 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
   };
 
   async function search(words: string): Promise<void> {
-    searching = true; drawResults();
-    try { found = await api<Found[]>(`/api/shared/search?q=${encodeURIComponent(words)}`); } catch (e) { toast((e as Error).message); found = []; }
+    const mine = ++searches; // a slow earlier search mustn't answer for this one
+    searching = true; nothingFound = false; drawResults();
+    let got: Found[] = [], problem = "";
+    try { got = await api<Found[]>(`/api/shared/search?q=${encodeURIComponent(words)}`); } catch (e) { problem = (e as Error).message; }
+    if (mine !== searches) return;
+    found = got; nothingFound = !problem && !got.length;
+    if (problem) toast(problem);
     searching = false; drawResults();
   }
   function drawResults(): void {
     results.replaceChildren(...(searching ? [h("span", { class: "muted small" }, "Searching TomodachiShare…")]
+      : nothingFound ? [h("span", { class: "muted small" }, "Nothing found.")]
       : found.map((m) => h("div", { class: "sw-found" },
           h("img", { src: `/api/shared/image/${m.id}`, alt: "", loading: "lazy" }),
           h("div", { class: "grow" }, h("strong", {}, m.name), h("div", { class: "small muted" }, m.exact ? "Exact copy (has its file)" : "Close copy (picture only)", m.user?.name ? ` · by ${m.user.name}` : "")),

@@ -460,7 +460,7 @@ function save(): void {
   const file = itemFile();
   const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(file)], { type: "application/json" })), download: `${file.name.replace(/[^\w-]+/g, "_") || "item"}.json` }) as HTMLAnchorElement;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000); // the app's own window reads it only once you've said where to save it
 }
 
 export function renderItemTab(redraw: () => void, onSwitch?: (file: Record<string, unknown> & { name: string }) => void): HTMLElement {

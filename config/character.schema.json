@@ -15,7 +15,8 @@
     "animal_preset": { "type": "string", "description": "cat, dog, fox, rabbit, bear, panda, tiger, or custom" },
     "created": { "type": "string", "format": "date-time" },
     "birthday": {
-      "type": "object",
+      "type": ["object", "null"],
+      "description": "null leaves it empty, as a copied Mii without one had it.",
       "additionalProperties": false,
       "properties": {
         "month": { "type": "integer", "minimum": 1, "maximum": 12 },
@@ -79,8 +80,22 @@
         "pronouns": { "enum": ["he", "she", "they"] },
         "dating": { "type": "array", "items": { "enum": ["male", "female", "non-binary"] } },
         "outfit": { "enum": ["men", "either", "women"] },
-        "age": { "type": "integer", "minimum": 18 },
+        "age": { "type": ["integer", "null"], "minimum": 0, "maximum": 200, "description": "null leaves it empty; the game then asks child or adult." },
         "dont_age": { "type": "boolean" },
+        "adult": { "type": "boolean", "description": "With no age: the answer to child or adult." },
+        "voice_custom": {
+          "type": "object",
+          "description": "The voice screen's own sliders, as a shared Mii's file has them. Used instead of voice_preset.",
+          "additionalProperties": false,
+          "required": ["speed", "pitch", "depth", "rise"],
+          "properties": {
+            "speed": { "type": "integer", "minimum": 0, "maximum": 50 },
+            "pitch": { "type": "integer", "minimum": 0, "maximum": 50 },
+            "depth": { "type": "integer", "minimum": 0, "maximum": 50 },
+            "rise": { "type": "integer", "minimum": 0, "maximum": 50 },
+            "melody": { "type": "integer", "minimum": 1, "maximum": 6 }
+          }
+        },
         "voice_preset": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "Row and column in the voice screen's Simple tab." }
       }
     },
@@ -132,6 +147,13 @@
           "type": "object",
           "description": "Slider values keyed by slider id (vertical, size, rotation, spacing, ...), in the game's own units.",
           "additionalProperties": { "type": "integer" }
+        },
+        "colour_first": {
+          "type": "object",
+          "description": "This option's palette is greyed out: colour option via first, then move to this one, which keeps the colour.",
+          "additionalProperties": false,
+          "required": ["via", "colour"],
+          "properties": { "via": { "type": "integer", "minimum": 0 }, "colour": { "$ref": "#/$defs/colourValue" } }
         },
         "tying": { "type": "integer", "minimum": 0, "maximum": 2, "description": "Back hair only: tying style, for long back hair." },
         "flip": { "type": "boolean", "description": "Hair only: press the mirror button once." },

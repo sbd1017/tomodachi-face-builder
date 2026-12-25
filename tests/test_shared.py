@@ -1,5 +1,6 @@
 """Shared Mii files: every field of the record turned into choices and back."""
 import copy
+import json
 import struct
 
 import pytest
@@ -408,3 +409,35 @@ def test_after_going_round_a_dropped_press_is_put_right_the_short_way(tables, mo
     diffs, n = S.enter_and_check(None, {"features": {}}, want, tables, {"order": list(tables["sliders"])}, None, lambda steps: None)
     assert diffs == [] and n == 3
     assert [f["features"]["eye_bags"]["sliders"]["stretch"] for f in fixes[1:]] == [1, -6, -1]
+
+
+def test_search_words_are_ones_the_site_takes():
+    """TomodachiShare answers 400 to anything but plain letters, numbers and a few marks (25 December)."""
+    from tfb.shared import search_words
+
+    assert search_words("harley & joker") == "harley joker"
+    assert search_words("  caf\u00e9, 50%") == "cafe 50"
+    assert search_words("o\u2019brien-smith") == "o'brien-smith"
+    assert len(search_words("a" * 200)) == 64
+    with pytest.raises(ValueError, match="A to Z"):
+        search_words("\u3055\u304f\u3089")
+
+
+def test_a_copied_mii_opens_from_the_gallery(tables):
+    """A copy's saved file is a valid character. The schema didn't know its voice, an empty birthday or age, or a colour
+    set on another option first, so none could be made again from the gallery (25 December)."""
+    from tfb.spec import validate
+
+    none = S.NO_COLOUR_OPTIONS["hair"]
+    bald = next(i for i in none)
+    mii = S.SharedMii(char_from(tables, hairType=tables["options"]["hair"]["table"][bald][0], hairColor0=30), "Bea")
+    for row in ([0, 0, 0, 0, 0, 30, 20, 2, 25, 0, 0, 0, 0, 0, -1, 0, -1, 0], [0, 0, 0, 0, 0, 30, 20, 2, 25, 0, 0, 0, 0, 0, 2016, 3, -1, 4]):
+        mii.extra = {"rows": row, "personality": [4, 4, 4, 4, 4], "dating": ["male"]}
+        spec = {"schema_version": 1, "subject_type": "person", **S.to_spec(mii.char, tables, name="Bea").spec, **S.profile_of(mii)}
+        assert "colour_first" in spec["features"]["hair"] and "voice_custom" in spec["profile"]
+        assert validate(json.loads(json.dumps(spec))) == []
+
+
+def test_names_in_other_alphabets_keep_files_of_their_own():
+    assert S.file_slug("Harley Quinn") == "harley-quinn"
+    assert S.file_slug("\u3055\u304f\u3089") != S.file_slug("\u305f\u308d\u3046")

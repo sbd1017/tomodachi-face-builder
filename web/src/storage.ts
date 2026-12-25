@@ -88,5 +88,5 @@ export function download(spec: Spec): void {
   a.href = URL.createObjectURL(blob);
   a.download = `${slug(spec.name)}.json`;
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
 }

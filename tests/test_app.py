@@ -153,6 +153,14 @@ def test_failures_are_explained_in_plain_words():
     assert "From scratch" in problem(["Stopped: the creator isn't showing: open Add a Mii > From scratch first."], "failed")
     assert "rather than press Add Mii" in problem(["AfterFaceError: the summary is already showing, so I won't press + (Add Mii)"], "failed")
     assert "pen options" in problem(["PaintError: colour slot 3's editor didn't open"], "failed")
+    # a character started with the creator not open: the last line is only where the log is (25 December)
+    end = ["", "Result: aborted. Log and screenshots: /somewhere/runs/1"]
+    said = "Stopped: stopped at face_shape: %s. Releasing all buttons and centring sticks."
+    assert "From scratch" in problem([said % "the cursor isn't on the left bar after pressing Y (is a palette or dialog open?)", *end], "failed")
+    assert problem([said % "the grid didn't settle", *end], "failed") == "It stopped at face shape: the grid didn't settle."
+    assert "You ended it" in problem(["Stopped: aborted at eyes. Releasing all buttons and centring sticks.", *end], "failed")
+    assert problem(["╭─ Error ──╮", "│ Invalid value: no name   │", "╰──────────╯"], "failed").endswith("Invalid value: no name")
+    assert "Mii's page" in problem(["https://tomodachishare.com/user/1 isn't a file or a TomodachiShare link."], "failed")
     assert "carries on from where it stopped" in problem(
         ["Stopped: the Mii stays turned away: Face forwards (the right stick) didn't bring it round. Run it again to carry on from there."], "failed")
     assert "screen expected" in problem(["FitError: the Parts list didn't open"], "failed")
@@ -382,7 +390,7 @@ def test_a_picture_copy_keeps_the_picture_and_its_landmarks(tmp_path, monkeypatc
     for bad in ([[1, 2], [3, 4]], [[1, 2], [3, 4], ["x", 5]], "eyes"):
         with pytest.raises(ValueError):
             app.start({"kind": "picture", "upload": got["upload"], "marks": bad})
-    # Again from Made on this Mac keeps the face found or marked for the first run (10 December)
+    # Again from Made on this computer keeps the face found or marked for the first run (10 December)
     for face, body in (("landmarks", {"landmarks": [[10.5, 20], [30, 40]]}), ("marks", {"marks": [[12, 20], [28, 20.5], [20, 41]]})):
         job = app.start({"kind": "picture", "upload": got["upload"], **body})
         job.proc.wait()
@@ -515,3 +523,16 @@ def test_a_big_picture_is_taken_and_a_bigger_file_is_refused_with_a_reason(tmp_p
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+def test_a_wrong_address_is_explained(tmp_path):
+    with pytest.raises(ValueError, match="192.168.1.20"):
+        App(tmp_path, tmp_path / "data").set_host("my switch")
+
+
+def test_saved_files_that_arent_characters_are_left_out_of_the_gallery(tmp_path, monkeypatch):
+    monkeypatch.setattr(cfg, "SPECS", tmp_path)
+    monkeypatch.setattr(cfg, "EXAMPLES", tmp_path / "none")
+    (tmp_path / "a.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "b.json").write_text('{"name": "Bea"}', encoding="utf-8")
+    assert [s["name"] for s in App(tmp_path, tmp_path / "data").specs()] == ["Bea"]

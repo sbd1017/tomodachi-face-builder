@@ -10,6 +10,7 @@ the creator stored. The record's layout comes from the charinfo-ex project (MIT)
 from __future__ import annotations
 
 import json
+import re
 import struct
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -187,11 +188,37 @@ def fetch_shared(mii_id: str) -> tuple[bytes | None, dict]:
     return data, info
 
 
+def file_slug(name: str) -> str:
+    """The name as a file name. Names in other alphabets lose their letters, so they get a mark of their own: without
+    it every such Mii was saved as shared-mii, each over the last."""
+    import unicodedata
+    import zlib
+
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "mii"
+    lost = any(ord(c) > 127 and c.isalpha() for c in unicodedata.normalize("NFKD", name))
+    return f"{slug}-{zlib.crc32(name.encode()):08x}" if lost else slug
+
+
+def search_words(words: str) -> str:
+    """The words as TomodachiShare's search takes them: plain letters, numbers, spaces and - _ ' only, 64 at most. It
+    answers 400 to anything else ("harley & joker", "café"). ValueError when nothing is left."""
+    import unicodedata
+
+    plain = "".join(c for c in unicodedata.normalize("NFKD", words.replace("\u2019", "'")) if not unicodedata.combining(c))
+    out = " ".join(re.sub(r"[^A-Za-z0-9 _'.-]+", " ", plain).split())[:64].strip()
+    if not out:
+        raise ValueError("TomodachiShare's search only takes the letters A to Z and numbers. Find the Mii on the site and "
+                         "paste its address instead.")
+    return out
+
+
 def search(words: str, limit: int = 10) -> list[dict]:
     """Switch Miis on TomodachiShare matching the words: those with a file first, then by likes."""
     import time
     import urllib.parse
     import urllib.request
+
+    words = search_words(words)
 
     def page(extra: str) -> list[dict]:
         url = f"{SITE}/api/mii/list?q={urllib.parse.quote(words)}&platform=SWITCH&sort=likes&limit={limit}{extra}"

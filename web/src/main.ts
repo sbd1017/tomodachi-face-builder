@@ -16,7 +16,7 @@ import { colourLabel, deltaELabel, nearest, nearestFromPhoto, nearestHairFromPho
 import { backSolve, defaults as personalityDefaults, typeFor } from "./personality";
 import { LM, computeProportions, imageMeasures, PROPORTION_LABELS, type Point, type Proportions } from "./proportions";
 import { QUIZ, quizToSliders, voicePositions, type VoiceChoice } from "./quiz";
-import { cleanSpec, emptySpec, guideText, setSchema, validate, type Feature, type Spec } from "./spec";
+import { cleanSpec, emptySpec, guideText, notACharacter, setSchema, validate, type Feature, type Spec } from "./spec";
 import { download, listGallery, loadSpec, removeLocal, saveSpec, type GalleryItem } from "./storage";
 import { h, clear, picked } from "./dom";
 import { makeItemOnSwitch, renderSwitchTab } from "./switchpanel";
@@ -86,7 +86,8 @@ if (!state.spec.personality) state.spec.personality = { sliders: personalityDefa
 function loadDraft(): Spec | null {
   try {
     const raw = localStorage.getItem("tfb.draft");
-    return raw ? (JSON.parse(raw) as Spec) : null;
+    const spec = raw ? (JSON.parse(raw) as Spec) : null;
+    return notACharacter(spec) ? null : spec;
   } catch {
     return null;
   }
@@ -1210,7 +1211,14 @@ function renderSummaryTab(): HTMLElement {
           ? h("div", { class: "gallery" }, ...state.gallery.map((g) => h("div", { class: "item" },
               h("div", {}, h("strong", {}, g.name), h("span", { class: "muted small" }, ` ${g.subject_type ?? ""} · ${g.where === "browser" ? "this browser" : g.where === "example" ? "example" : "specs/" + g.file}`)),
               h("div", { class: "row" },
-                h("button", { class: "small", onclick: async () => { state.spec = await loadSpec(g); afterLoad(); } }, "Open"),
+                h("button", { class: "small", onclick: async () => {
+                  try {
+                    const spec = await loadSpec(g), why = notACharacter(spec);
+                    if (why) { toast(why); return; }
+                    state.spec = spec;
+                    afterLoad();
+                  } catch (e) { toast((e as Error).message); }
+                } }, "Open"),
                 g.where === "browser" ? h("button", { class: "small", onclick: () => { removeLocal(g.file); void refreshGallery(); } }, "Remove") : null))))
           : h("p", { class: "muted small", style: "margin:0" }, "No saved characters yet."))));
 }
@@ -1224,10 +1232,12 @@ async function loadFile(file?: File): Promise<void> {
   if (!file) return;
   try {
     const spec = JSON.parse(await file.text()) as Spec;
-    const errs = validate(spec);
-    if (errs.length) toast(`Loaded with problems: ${errs[0]}`);
+    const why = notACharacter(spec);
+    if (why) { toast(why); return; }
     state.spec = spec;
     afterLoad();
+    const errs = validate(spec);
+    if (errs.length) toast(`Loaded with problems: ${errs[0]}`);
   } catch (err) {
     toast(`Couldn't read that file: ${err instanceof Error ? err.message : err}`);
   }

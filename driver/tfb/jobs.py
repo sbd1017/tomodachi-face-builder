@@ -143,6 +143,14 @@ PROBLEMS = (  # what the driver says -> what to tell people
      "The computer ran out of memory. Close other apps and try again."),
     (r"ModuleNotFoundError|ImportError|No module named",
      "Part of the app is missing. Download it again from the releases page and replace this copy."),
+    (r"isn't a file or a TomodachiShare link",
+     "That isn't a Mii's page on TomodachiShare. Open the Mii there and paste its address, or type its number."),
+    (r"isn't to be copied", "Its creator has asked for this Mii not to be copied, so it wasn't."),
+    (r"Stopped: .*cursor isn't on the left bar",
+     "The Mii creator wasn't showing, or a menu was open over it. On the Switch, open Add a Mii › From scratch, close "
+     "any menu with B, then try again."),
+    (r"Stopped: aborted (at|in|while)", "You ended it there. What's on the Switch is as it was left."),
+    (r"Stopped before pressing anything", "Stopped before pressing anything."),
 )
 
 
@@ -156,11 +164,17 @@ def problem(lines: list[str], status: str) -> str | None:
     for pat, text in PROBLEMS:
         if re.search(pat, tail):
             return text
-    last = next((ln.strip() for ln in reversed(lines) if ln.strip()), "")
+    last = next((s for ln in reversed(lines) if (s := ln.strip(" │╭╮╰╯─"))), "")  # not the frame drawn round an error
     if any(ln.startswith("Traceback (most recent call last)") for ln in lines[-80:]):
         # a fault in the app itself, not something the user did: say so, and keep the cause for a report
         return ("Something went wrong inside the app, so it stopped. The Switch is left where it was and nothing was "
                 f"saved. Try again; if it happens again, report it with the lines below ({last}).")
+    # a run ends with where its log is: the reason is on the line that says it stopped
+    why = next((ln.strip() for ln in reversed(lines[-12:]) if ln.strip().startswith("Stopped: ")), "")
+    if why:
+        why = why.removeprefix("Stopped: ").removesuffix(" Releasing all buttons and centring sticks.")
+        m = re.match(r"stopped at (\w+): (.*)", why)
+        return f"It stopped at {m.group(1).replace('_', ' ')}: {m.group(2)}" if m else f"It stopped with a problem: {why}"
     return f"It stopped with a problem: {last}" if last else "It stopped with a problem."
 
 
@@ -231,7 +245,7 @@ class Job:
             self.partial = ""
             if text.strip().lower() == "q" and re.search(r"type q to (quit|stop)\b", q, re.I):
                 # Quit before it starts (10 December): the command ends normally, so this was kept as "finished" in
-                # Made on this Mac though nothing was made; a copy left in the creator ("q to leave it") still is
+                # Made on this computer though nothing was made; a copy left in the creator ("q to leave it") still is
                 self.stopping = True
         try:
             self.proc.stdin.write((text + "\n").encode())
