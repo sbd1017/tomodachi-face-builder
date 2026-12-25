@@ -536,3 +536,49 @@ def test_saved_files_that_arent_characters_are_left_out_of_the_gallery(tmp_path,
     (tmp_path / "a.json").write_text("[]", encoding="utf-8")
     (tmp_path / "b.json").write_text('{"name": "Bea"}', encoding="utf-8")
     assert [s["name"] for s in App(tmp_path, tmp_path / "data").specs()] == ["Bea"]
+
+
+@pytest.mark.parametrize("current, url, latest, newer", [
+    ("1.0.2", "https://github.com/x/y/releases/tag/v1.0.3", "1.0.3", True),
+    ("1.9.0", "https://github.com/x/y/releases/tag/v1.10.0", "1.10.0", True),  # by number, not by letter
+    ("1.0.2", "https://github.com/x/y/releases/tag/v1.0.2", "1.0.2", False),
+    ("1.1.0", "https://github.com/x/y/releases/tag/v1.0.2", "1.0.2", False),  # a build ahead of the release
+    ("1.0.2", "https://github.com/x/y/releases", None, False),  # no release, or a Wi-Fi sign-in page
+])
+def test_a_newer_version_is_noticed(monkeypatch, current, url, latest, newer):
+    import contextlib
+
+    from tfb import update
+
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout: contextlib.nullcontext(type("R", (), {"geturl": lambda s: url})()))
+    got = update.check(current)
+    assert (got["latest"], got["newer"], got["url"]) == (latest, newer, update.LATEST)
+
+
+def test_the_version_check_offline_says_nothing_and_asks_again(tmp_path, monkeypatch):
+    from tfb import update
+
+    asked = []
+
+    def gone(req, timeout):
+        asked.append(req.full_url)
+        raise urllib.error.URLError("offline")
+
+    monkeypatch.setattr(urllib.request, "urlopen", gone)
+    app = App(tmp_path, tmp_path / "data")
+    assert app.update()["newer"] is False and app.update()["latest"] is None
+    assert asked == [update.LATEST] * 2
+    monkeypatch.setattr(update, "latest", lambda: asked.append("ok") or "99.0.0")
+    assert app.update()["newer"] and app.update()["newer"] and asked.count("ok") == 1  # an answer is kept
+
+
+def test_every_file_gives_the_same_version():
+    import re
+
+    from tfb import __version__
+
+    root = cfg.CONFIG.parent
+    assert json.loads((root / "web/package.json").read_text(encoding="utf-8"))["version"] == __version__
+    assert re.search(r'^version = "(.*)"', (root / "driver/pyproject.toml").read_text(encoding="utf-8"), re.M)[1] == __version__
+    spec = (root / "driver/desktop/FaceBuilder.spec").read_text(encoding="utf-8")
+    assert re.findall(r'"CFBundle(?:ShortVersionString|Version)": "(.*)"', spec) == [__version__] * 2

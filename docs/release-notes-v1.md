@@ -1,18 +1,14 @@
-# Face Builder 1.0.2
+# Face Builder 1.0.3
 
-Fixes since 1.0.1:
+- **The app tells you when there's a newer version.** A small link appears at the top, which opens the download page.
+  When it opens, the app asks GitHub for the latest version number; nothing about you or your characters is sent, and
+  it never downloads or installs anything itself. Versions before this one can't tell you, so this one is worth getting.
 
-- **Download JSON** and **Save item file** ask where to save. In the Mac app, Download JSON replaced the whole window
-  with the file's text, and only quitting brought the app back.
-- Opening an item file with **Load JSON…** no longer leaves the app blank, even after reopening it.
-- **Copied Miis can be made again from the gallery.** They opened as "Not valid yet".
-- Copied Miis with names in Japanese, Cyrillic or another alphabet no longer replace each other's saved file.
-- Searching TomodachiShare works with words like "harley & joker" or "café", and says when nothing is found.
-- Plainer messages when the Mii creator isn't open, the Switch's address is wrong, or a link isn't a Mii's page.
-- In a small window, starting a job scrolls to it.
+Fixed in 1.0.2: Download JSON replaced the Mac app's window with the file's text, opening an item file as a character
+left the app blank, copied Miis couldn't be made again from the gallery, and searches like "café" failed.
 
-Fixed in 1.0.1: characters named in other alphabets replaced each other, pictures over 2 MB were refused, and the same
-file couldn't be chosen twice in a row.
+Fixed in 1.0.1: characters named in Japanese, Cyrillic or another alphabet replaced each other, pictures over 2 MB were
+refused, and the same file couldn't be chosen twice in a row.
 
 To update, replace the old app with the new one. Your characters, runs and parts pictures are kept.
 

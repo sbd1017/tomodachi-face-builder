@@ -40,6 +40,7 @@ class App:
         self._switch_lock = threading.Lock()  # one connection to the Switch at a time
         self._start_lock = threading.Lock()  # one job at a time, however fast the clicks
         self._shot: tuple[float, bytes] | None = None
+        self._update: dict | None = None  # GitHub's answer, asked for once each time the app is opened
 
     # -- the Switch ----------------------------------------------------------------
 
@@ -142,6 +143,17 @@ class App:
         if not found and discover.network_blocked(errors, sum(net.num_addresses - 2 for net in nets)):
             out.update(blocked=True, message=discover.LOCAL_NETWORK)
         return out
+
+    def update(self) -> dict:
+        """Whether there's a newer version (tfb.update). No answer isn't kept, so the next page load asks again."""
+        from . import update
+
+        if self._update is None:
+            got = update.check()
+            if got["latest"] is None:
+                return got
+            self._update = got
+        return self._update
 
     def set_host(self, host: str) -> None:
         host = host.strip()
@@ -433,6 +445,8 @@ def make_handler(app: App, port: int):
             try:
                 if path == "/api/hello":  # "is Face Builder already serving here?", without touching the Switch
                     return self.json(200, {"app": "face-builder"})
+                if path == "/api/update":
+                    return self.json(200, app.update())
                 if path == "/api/switch":
                     return self.json(200, app.switch_status())
                 if path == "/api/picture/ready":

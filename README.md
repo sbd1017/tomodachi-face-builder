@@ -6,7 +6,8 @@ touching the screen as a player would. It never edits your save file, and it sto
 is added to your island.
 
 It is for Switch consoles that already run custom firmware with **sys-botbase**. It is free, needs no account,
-and everything runs on your own computer and Switch.
+and everything runs on your own computer and Switch. When it opens it asks GitHub whether there's a newer version, and
+shows a link if there is; nothing about you or your characters is sent.
 
 <p align="center"><img src="docs/examples/harley-quinn.jpg" width="560" alt="A Harley Quinn Mii on the game's summary screen, entered by Face Builder"></p>
 <p align="center"><sub>Harley Quinn by nightliite on TomodachiShare (no. 103559), rebuilt from its shared file, face paint

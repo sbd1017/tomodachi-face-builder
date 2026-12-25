@@ -58,6 +58,10 @@ header.top .inner { max-width: 1320px; margin: 0 auto; padding: 12px 16px; displ
 nav.tabs { display: flex; gap: 4px; }
 nav.tabs button { border: none; background: transparent; color: var(--muted); padding: 6px 10px; }
 nav.tabs button.on { color: var(--text); background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+/* its width is kept free, so the header never wraps (and the page never moves) when the notice arrives */
+.update { min-width: 150px; min-height: 24px; display: flex; gap: 4px; align-items: center; justify-content: flex-end; white-space: nowrap; }
+.update a { color: var(--accent); }
+.update button.plain { border: none; background: transparent; color: var(--muted); padding: 2px 6px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .seg button { border: none; border-radius: 0; padding: 5px 10px; }
 .seg button.on { background: var(--accent-soft); color: var(--accent); }

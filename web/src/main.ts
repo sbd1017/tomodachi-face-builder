@@ -17,6 +17,7 @@ import { backSolve, defaults as personalityDefaults, typeFor } from "./personali
 import { LM, computeProportions, imageMeasures, PROPORTION_LABELS, type Point, type Proportions } from "./proportions";
 import { QUIZ, quizToSliders, voicePositions, type VoiceChoice } from "./quiz";
 import { cleanSpec, emptySpec, guideText, notACharacter, setSchema, validate, type Feature, type Spec } from "./spec";
+import { checkForUpdate, updateSlot } from "./update";
 import { download, listGallery, loadSpec, removeLocal, saveSpec, type GalleryItem } from "./storage";
 import { h, clear, picked } from "./dom";
 import { makeItemOnSwitch, renderSwitchTab } from "./switchpanel";
@@ -544,7 +545,7 @@ function renderHeader(): HTMLElement {
       h("h1", {}, "Face Builder"),
       h("nav", { class: "tabs" }, ...tabs.map(([id, text]) =>
         h("button", { class: state.tab === id ? "on" : "", onclick: () => { state.tab = id; render(); } }, text))),
-      h("div", { class: "grow" }),
+      updateSlot(),
       h("div", { class: "seg" }, ...(["person", "caricature", "animal"] as const).map((m) =>
         h("button", { class: mode() === m ? "on" : "", onclick: () => setMode(m) }, m === "caricature" ? "Celebrity" : m[0].toUpperCase() + m.slice(1)))),
     ));
@@ -1290,6 +1291,7 @@ function render(): void {
 
 if (!state.spec.samples || !Object.keys(state.spec.samples).length) state.slot = slots()[0];
 render();
+void checkForUpdate();
 
 // Development only: lets calibration scripts read what the app measured (never in a build).
 if (import.meta.env.DEV) (window as unknown as { __tfb: typeof state }).__tfb = state;
