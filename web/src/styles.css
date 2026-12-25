@@ -136,6 +136,7 @@ dialog::backdrop { background: rgba(0,0,0,.35); }
 .sw-screen { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border-radius: 8px; display: block; }
 .sw-log { margin: 0; max-height: 220px; overflow: auto; font-size: 11px; line-height: 1.45; color: var(--muted); white-space: pre-wrap; }
 .sw-log:empty { display: none; }
+.sw-report { height: 160px; font: 11px/1.45 ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
 .sw-question { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius); padding: 12px; }
 .sw-found { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
 .sw-found img { width: 44px; height: 44px; object-fit: contain; border-radius: 6px; background: var(--bg); }

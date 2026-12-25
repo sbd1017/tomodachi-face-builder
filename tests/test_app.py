@@ -153,6 +153,8 @@ def test_failures_are_explained_in_plain_words():
     assert "From scratch" in problem(["Stopped: the creator isn't showing: open Add a Mii > From scratch first."], "failed")
     assert "rather than press Add Mii" in problem(["AfterFaceError: the summary is already showing, so I won't press + (Add Mii)"], "failed")
     assert "pen options" in problem(["PaintError: colour slot 3's editor didn't open"], "failed")
+    framed = ["╭──── Traceback (most recent call last) ────╮", "│ ❱ 472 │ x  │", "╰──────────╯", "OddError: cannot read it at ", "0x1059d8860>"]
+    assert "inside the app" in problem(framed, "failed") and "(OddError: cannot read it at 0x1059d8860>)" in problem(framed, "failed")
     # a character started with the creator not open: the last line is only where the log is (25 December)
     end = ["", "Result: aborted. Log and screenshots: /somewhere/runs/1"]
     said = "Stopped: stopped at face_shape: %s. Releasing all buttons and centring sticks."

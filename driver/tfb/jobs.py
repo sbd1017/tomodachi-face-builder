@@ -165,10 +165,15 @@ def problem(lines: list[str], status: str) -> str | None:
         if re.search(pat, tail):
             return text
     last = next((s for ln in reversed(lines) if (s := ln.strip(" │╭╮╰╯─"))), "")  # not the frame drawn round an error
-    if any(ln.startswith("Traceback (most recent call last)") for ln in lines[-80:]):
+    trace = next((i for i in range(len(lines) - 1, -1, -1) if "Traceback (most recent call last)" in lines[i]), None)
+    if trace is not None:
+        # the terminal draws a frame round it, and folds the error itself over several lines after the frame
+        end = next((i for i in range(len(lines) - 1, trace, -1) if lines[i].startswith("╰")), None)
+        if end is not None:
+            last = " ".join(ln.strip() for ln in lines[end + 1:] if ln.strip()) or last
         # a fault in the app itself, not something the user did: say so, and keep the cause for a report
         return ("Something went wrong inside the app, so it stopped. The Switch is left where it was and nothing was "
-                f"saved. Try again; if it happens again, report it with the lines below ({last}).")
+                f"saved. Try again; if it happens again, click Copy report below and report it ({last}).")
     # a run ends with where its log is: the reason is on the line that says it stopped
     why = next((ln.strip() for ln in reversed(lines[-12:]) if ln.strip().startswith("Stopped: ")), "")
     if why:

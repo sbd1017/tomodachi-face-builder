@@ -1,8 +1,13 @@
-# Face Builder 1.0.3
+# Face Builder 1.0.4
 
-- **The app tells you when there's a newer version.** A small link appears at the top, which opens the download page.
-  When it opens, the app asks GitHub for the latest version number; nothing about you or your characters is sent, and
-  it never downloads or installs anything itself. Versions before this one can't tell you, so this one is worth getting.
+- **Copy report**, under the log on the **On the Switch** tab. When something goes wrong, it copies the app's version, the
+  kind of computer, the Switch's state and the job's whole log, ready to paste into an issue here. Addresses, your user
+  name and folders, and the names of your own characters and pictures are taken out. You see what was copied, and nothing
+  is sent until you post it.
+- If the app itself hits a fault, it says so in plain words. Some faults showed only a code.
+
+New in 1.0.3: the app tells you when there's a newer version. When it opens it asks GitHub for the latest version number;
+nothing about you or your characters is sent, and it never downloads or installs anything itself.
 
 Fixed in 1.0.2: Download JSON replaced the Mac app's window with the file's text, opening an item file as a character
 left the app blank, copied Miis couldn't be made again from the gallery, and searches like "café" failed.
@@ -67,4 +72,4 @@ face it says so before it starts, and **Mark the face** lets you point it out in
 ## If something goes wrong
 
 The [README](https://github.com/sbd1017/tomodachi-face-builder#if-something-goes-wrong) covers the common problems.
-For anything else, open an issue with the log lines from **On the Switch now**.
+For anything else, click **Copy report** under **On the Switch now** and paste it into a new issue.

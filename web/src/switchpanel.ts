@@ -144,6 +144,33 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
     if (r.height && (r.top < 0 || r.top > window.innerHeight - 80)) jobEl.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
+  // Issues on GitHub are public: the report comes with addresses and names taken out (tfb.report), and what was copied is
+  // shown, so nobody pastes something they haven't seen.
+  const reportEl = h("div", { class: "stack" });
+  async function copyReport(): Promise<void> {
+    const text = api<{ text: string }>("/api/report").then((r) => r.text);
+    // handed over as a promise: Safari's engine (the Mac app's) only lets a click copy at once, not after a wait
+    const copied = (async () => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((t) => new Blob([t], { type: "text/plain" })) })]);
+        return true;
+      } catch { return false; }
+    })();
+    try {
+      const box = h("textarea", { class: "sw-report", readonly: true, "aria-label": "The report", spellcheck: "false" }) as HTMLTextAreaElement;
+      box.value = await text;
+      const said = h("div", { class: "small" }, "");
+      const issue = h("a", { href: "https://github.com/sbd1017/tomodachi-face-builder/issues/new", target: "_blank", rel: "noopener" }, "Open a new issue on GitHub");
+      reportEl.replaceChildren(said, box, h("div", { class: "row small" }, issue, h("button", { class: "small", onclick: () => reportEl.replaceChildren() }, "Close")));
+      let ok = await copied;
+      if (!ok) { box.select(); ok = document.execCommand("copy"); }
+      said.textContent = ok
+        ? "Copied. Paste it into a new issue and say what you were doing. Issues are public: addresses and names are taken out, but have a look first."
+        : "Select all of this and copy it, then paste it into a new issue and say what you were doing. Issues are public, so have a look first.";
+      reportEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } catch (e) { toast((e as Error).message); }
+  }
+
   async function refreshRecent(): Promise<void> {
     let list: Recent[] = [];
     try { list = (await api<Recent[]>("/api/recent")) ?? []; } catch { /* dev server */ }
@@ -216,6 +243,7 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
   async function start(body: Record<string, unknown>): Promise<void> {
     try {
       lines = [];
+      reportEl.replaceChildren(); // it was about the last job
       job = await post<JobState>("/api/job", body);
       lines.push(...job.lines);
       drawJob();
@@ -398,7 +426,8 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
         picNote,
         h("div", { class: "row" }, h("label", {}, h("span", { class: "linkish" }, "Choose a picture…"), picIn), picSetup), picMark)),
     h("div", { class: "stack sticky" },
-      h("div", { class: "card stack" }, h("h2", {}, "On the Switch now"), screen, noScreen, jobEl, logEl),
+      h("div", { class: "card stack" }, h("h2", {}, "On the Switch now"), screen, noScreen, jobEl, logEl,
+        h("div", { class: "row" }, h("span", { class: "small muted grow" }, "Something wrong?"), h("button", { class: "small", onclick: () => void copyReport() }, "Copy report")), reportEl),
       h("div", { class: "card stack" }, recentEl)));
 
   drawStatus(); drawJob(); drawResults(); void refreshRecent();

@@ -125,7 +125,10 @@ picture**, beside the photo; tick **Quick paint** there to save about a third of
   If the Switch drops off the Wi-Fi, it waits up to three minutes and carries on by itself.
 - **The computer went to sleep:** while a job runs, the app keeps the computer from sleeping on its own, but
   closing a laptop's lid still sends it to sleep and stops the job.
-- **Something else:** click **Stop**, then report it with the log lines from **On the Switch now**.
+- **Something else:** click **Stop**, then **Copy report** under **On the Switch now**, and paste it into a new
+  [issue](https://github.com/sbd1017/tomodachi-face-builder/issues/new) with what you were doing. It holds the app's
+  version, the kind of computer and the job's log. Addresses and names are taken out, and nothing is sent until you
+  post it.
 
 Your characters, runs and parts pictures live in `~/Library/Application Support/Face Builder` on a Mac and
 `%APPDATA%\Face Builder` on Windows. Deleting the app leaves them; deleting that folder starts afresh.

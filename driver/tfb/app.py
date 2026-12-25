@@ -40,6 +40,7 @@ class App:
         self._switch_lock = threading.Lock()  # one connection to the Switch at a time
         self._start_lock = threading.Lock()  # one job at a time, however fast the clicks
         self._shot: tuple[float, bytes] | None = None
+        self._seen: dict | None = None  # the Switch's last status while nothing ran, for a report
         self._update: dict | None = None  # GitHub's answer, asked for once each time the app is opened
 
     # -- the Switch ----------------------------------------------------------------
@@ -67,6 +68,24 @@ class App:
             return False
 
     def switch_status(self) -> dict:
+        out = self._status()
+        if not out["busy"]:
+            self._seen = out
+        return out
+
+    def report(self) -> str:
+        """What to paste into a GitHub issue (tfb.report): the last job's log and the Switch as last seen."""
+        from . import report as R
+
+        job, body, spec = self.job, getattr(self.job, "body", {}), None
+        if body.get("kind") == "run" and body.get("file"):
+            try:
+                spec = json.loads((cfg.SPECS / str(body["file"])).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+        return R.report(self._seen, job.state() if job else None, R.own_names(body, spec if isinstance(spec, dict) else None))
+
+    def _status(self) -> dict:
         host = cfg.switch_host(None)
         out: dict = {"host": host, "port": cfg.switch_port(None), "busy": self.busy(), "icons": self.icons_ready()}
         if self.busy():
@@ -445,6 +464,8 @@ def make_handler(app: App, port: int):
             try:
                 if path == "/api/hello":  # "is Face Builder already serving here?", without touching the Switch
                     return self.json(200, {"app": "face-builder"})
+                if path == "/api/report":
+                    return self.json(200, {"text": app.report()})
                 if path == "/api/update":
                     return self.json(200, app.update())
                 if path == "/api/switch":
