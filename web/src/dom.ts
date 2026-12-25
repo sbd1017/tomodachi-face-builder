@@ -32,3 +32,11 @@ export function h(tag: string, attrs: Attrs = {}, ...children: Child[]): HTMLEle
 export function clear(el: Element): void {
   while (el.firstChild) el.firstChild.remove();
 }
+
+/** The file just chosen. The input is emptied, so choosing the same file again counts as a new choice. */
+export function picked(e: Event): File | undefined {
+  const input = e.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = "";
+  return file;
+}

@@ -411,7 +411,10 @@ def make_handler(app: App, port: int):
         def _body(self, limit: int = 2_000_000) -> bytes:
             n = int(self.headers.get("Content-Length") or 0)
             if n > limit:
-                raise ValueError("too big")
+                # read what's coming first: answering without reading it drops the connection, not the reason
+                while n > 0 and (chunk := self.rfile.read(min(n, 1 << 20))):
+                    n -= len(chunk)
+                raise ValueError("That file is too big.")
             return self.rfile.read(n) if n else b""
 
         def do_GET(self) -> None:  # noqa: N802
@@ -523,7 +526,7 @@ def make_handler(app: App, port: int):
                 if path == "/api/shared/upload":
                     return self.json(200, app.upload(self._body()))
                 if path == "/api/picture/upload":
-                    return self.json(200, app.upload_picture(self._body()))
+                    return self.json(200, app.upload_picture(self._body(limit=40_000_000)))
                 body = json.loads(self._body() or b"{}")
                 if path == "/api/switch/find":
                     return self.json(200, app.find_switch())

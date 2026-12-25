@@ -1,6 +1,18 @@
-# Face Builder 1.0.0
+# Face Builder 1.0.1
 
-The first public version. It makes characters in **Tomodachi Life: Living the Dream** for you: give it a shared Mii, a
+Fixes for the first public version:
+
+- **Saved characters no longer replace each other** when their names are written in Japanese, Cyrillic or another
+  alphabet. In 1.0.0 every such name was saved to one file, so each new character replaced the last. Items had the
+  same fault. If you use names like these, update before saving another one.
+- **Copy a Mii from a picture** takes detailed pictures. 1.0.0 refused any over 2 MB, without saying why.
+- Choosing the same picture, `.ltd` file or saved character twice in a row works.
+
+To update, replace the old app with the new one. Your characters, runs and parts pictures are kept.
+
+## What Face Builder is
+
+It makes characters in **Tomodachi Life: Living the Dream** for you: give it a shared Mii, a
 photo or a picture of food, and it works the game's Mii creator or Palette House on your Switch.
 
 ## Downloads

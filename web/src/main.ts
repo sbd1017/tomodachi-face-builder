@@ -18,7 +18,7 @@ import { LM, computeProportions, imageMeasures, PROPORTION_LABELS, type Point, t
 import { QUIZ, quizToSliders, voicePositions, type VoiceChoice } from "./quiz";
 import { cleanSpec, emptySpec, guideText, setSchema, validate, type Feature, type Spec } from "./spec";
 import { download, listGallery, loadSpec, removeLocal, saveSpec, type GalleryItem } from "./storage";
-import { h, clear } from "./dom";
+import { h, clear, picked } from "./dom";
 import { makeItemOnSwitch, renderSwitchTab } from "./switchpanel";
 
 setSchema(characterSchema);
@@ -1182,7 +1182,7 @@ function renderSummaryTab(): HTMLElement {
     optionLabel: (cat, i) => category(cat)?.option_labels?.[i],
     typeLabel: (id) => personalities.types.find((t) => t.id === id)?.label,
   });
-  const fileInput = h("input", { type: "file", accept: "application/json,.json", hidden: true, onchange: (e: Event) => void loadFile((e.target as HTMLInputElement).files?.[0]) });
+  const fileInput = h("input", { type: "file", accept: "application/json,.json", hidden: true, onchange: (e: Event) => void loadFile(picked(e)) });
   if (!state.gallery.length) void refreshGallery();
   return h("div", { class: "grid2" },
     h("div", { class: "stack" },

@@ -14,7 +14,14 @@ export interface GalleryItem {
 }
 
 export function slug(name: string): string {
-  return (name || "character").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "character";
+  const plain = (name || "character").toLowerCase().normalize("NFKD");
+  const base = plain.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "character";
+  // letters a file name can't keep (Japanese, Cyrillic...): without a mark of their own, every such name was
+  // saved as character.json, each over the last
+  if (!/[^\x00-\x7f]/.test(plain.replace(/[^\p{L}]/gu, ""))) return base;
+  let n = 0x811c9dc5;
+  for (const ch of plain) n = Math.imul(n ^ ch.codePointAt(0)!, 0x01000193) >>> 0;
+  return `${base}-${n.toString(36)}`;
 }
 
 function readLocal(): Record<string, Spec> {

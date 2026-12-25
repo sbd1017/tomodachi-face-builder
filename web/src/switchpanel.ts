@@ -1,7 +1,7 @@
 // "On the Switch": run things on the console from the window (needs `tfb app`, not the dev server).
 // Jobs are the same tfb commands as in a terminal; their questions come back here as buttons.
 
-import { h } from "./dom";
+import { h, picked } from "./dom";
 import { detectMiiFace } from "./face";
 import { saveSpec, slug } from "./storage";
 import type { Spec } from "./spec";
@@ -321,8 +321,8 @@ export function renderSwitchTab(spec: () => Spec, valid: () => boolean, toast: (
 
   const linkIn = h("input", { type: "text", placeholder: "TomodachiShare link or number", style: "flex:1;min-width:200px" }) as HTMLInputElement;
   const findIn = h("input", { type: "text", placeholder: "Search, e.g. pirate", style: "flex:1;min-width:200px" }) as HTMLInputElement;
-  const fileIn = h("input", { type: "file", accept: ".ltd", hidden: true, onchange: (e: Event) => void upload((e.target as HTMLInputElement).files?.[0]) });
-  const picIn = h("input", { type: "file", accept: "image/*", hidden: true, onchange: (e: Event) => void copyPicture((e.target as HTMLInputElement).files?.[0]) });
+  const fileIn = h("input", { type: "file", accept: ".ltd", hidden: true, onchange: (e: Event) => void upload(picked(e)) });
+  const picIn = h("input", { type: "file", accept: "image/*", hidden: true, onchange: (e: Event) => void copyPicture(picked(e)) });
   const picNote = h("p", { class: "small muted", style: "margin:0" });
   const picSetup = h("span", {});
   const drawPicNote = () => {

@@ -486,3 +486,32 @@ def test_macos_keeping_the_app_off_the_network_is_named(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "platform", "win32")  # the same errno elsewhere is left as it was
     assert not discover.blocked(no_route)
     assert "isn't answering" in app.switch_status()["message"]
+
+
+def test_a_big_picture_is_taken_and_a_bigger_file_is_refused_with_a_reason(tmp_path):
+    """A detailed 1200 px picture is nearly 3 MB as PNG: it was refused, and the connection dropped (25 December)."""
+    import io
+    import os
+
+    from PIL import Image
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), None)
+    port = httpd.server_address[1]
+    httpd.RequestHandlerClass = make_handler(App(tmp_path, tmp_path / "data"), port)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def post(path, data):
+        r = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data, {"X-TFB": "1"})
+        return json.loads(urllib.request.urlopen(r).read())
+
+    try:
+        png = io.BytesIO()
+        Image.frombytes("RGB", (1000, 1000), os.urandom(3_000_000)).save(png, "PNG")
+        assert len(png.getvalue()) > 2_000_000
+        assert post("/api/picture/upload", png.getvalue())["width"] == 1000
+        with pytest.raises(urllib.error.HTTPError) as e:
+            post("/api/shared/upload", b"x" * 5_000_000)
+        assert e.value.code == 400 and "too big" in e.value.read().decode()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
