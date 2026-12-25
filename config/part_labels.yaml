@@ -1,0 +1,859 @@
+# What each creator option looks like, written by looking at the catalogue's pictures of the console
+# on 2026-11-04 (tfb catalogue). Ids are the 0-based option numbers a spec uses. Search: tfb parts.
+# Plain descriptions only; a label can be wrong, so check the picture before relying on one.
+
+face_shape:
+  0: {label: "tall smooth oval, gently rounded chin", tags: [oval, tall, round]}
+  1: {label: "narrow oval tapering to soft chin", tags: [oval, tall, narrow]}
+  2: {label: "broad oval with rounded soft chin", tags: [oval, round, soft]}
+  3: {label: "wide rounded face with broad flat-ish chin", tags: [round, wide-jaw, short]}
+  4: {label: "tapering face ending in small pointed chin", tags: [pointy-chin, tall, narrow]}
+  5: {label: "wide square top with angled flat jaw and slight point", tags: [square, wide-jaw, pointy-chin]}
+  6: {label: "wide rounded face, soft jaw, small chin dip", tags: [round, wide-jaw, short]}
+  7: {label: "boxy face with bulging jowls and flat chin", tags: [jowls, square, wide-jaw, short]}
+  8: {label: "wide boxy face, rounded jowls, flat chin", tags: [square, jowls, wide-jaw, short]}
+  9: {label: "wide square-ish face, flat jaw, rounded corners", tags: [square, wide-jaw, short]}
+  10: {label: "long egg shape, wide forehead narrowing to chin", tags: [oval, tall, narrow]}
+  11: {label: "wide forehead tapering sharply to narrow angled chin", tags: [pointy-chin, tall, narrow]}
+  12: {label: "wide squarish face, rounded flat jaw", tags: [square, wide-jaw, short]}
+  13: {label: "tall straight-sided face tapering to narrow chin", tags: [tall, narrow, pointy-chin]}
+  14: {label: "round-topped face tapering to rounded V chin", tags: [oval, pointy-chin, tall]}
+  15: {label: "round face with small protruding rounded chin nub", tags: [round, pointy-chin, short]}
+hair:
+  0: {label: "bald", tags: [bald, none]}
+  1: {label: "bald with single curl on crown", tags: [bald, curl]}
+  2: {label: "bald top with small tufts at sides", tags: [bald, receding, sides]}
+  3: {label: "bald crown with thin band and side tufts", tags: [bald, receding, sides, fringe]}
+  4: {label: "very short thin hairline with side strips", tags: [short, buzz, receding]}
+  5: {label: "very short cap with sideburns, high hairline", tags: [short, buzz, sideburns]}
+  6: {label: "short tidy hair with slight central peak", tags: [short, neat, volume]}
+  7: {label: "short hair with widow's peak and sideburns", tags: [short, widows-peak, neat]}
+  8: {label: "short hair with centre dip fringe", tags: [short, centre-parting, neat]}
+  9: {label: "short rounded cap with curved hairline", tags: [short, cap, rounded]}
+  10: {label: "short flat straight fringe, cap-like", tags: [short, straight-fringe, cap]}
+  11: {label: "thin flat straight-cut top, tiny sideburns", tags: [short, straight-fringe, flat]}
+  12: {label: "short side-swept fringe with thin parting line", tags: [short, side-parting, swept]}
+  13: {label: "short neat hair, straight hairline, long sideburns", tags: [short, neat, sideburns]}
+  14: {label: "short bowl cut with blunt split fringe", tags: [short, bowl, fringe, straight-fringe]}
+  15: {label: "short fluffy top with ragged fringe", tags: [short, fluffy, fringe, volume]}
+  16: {label: "short rounded hair with heavy straight fringe", tags: [short, straight-fringe, bowl]}
+  17: {label: "short rounded hair, straight cut, pointed back-sides", tags: [short, neat, rounded]}
+  18: {label: "short smooth domed hair with sideburns", tags: [short, smooth, domed]}
+  19: {label: "short pointed dome hair, high peak", tags: [short, pointed, smooth]}
+  20: {label: "short spiky top with long pointed sides", tags: [short, spiky, sideburns]}
+  21: {label: "short boxy flat-top style hair", tags: [short, flat-top, boxy]}
+  22: {label: "short messy angular top, side-swept", tags: [short, messy, angular, side-swept]}
+  23: {label: "short messy textured top with ragged flicks", tags: [short, messy, textured, flicks]}
+  24: {label: "short tousled hair with uneven top", tags: [short, tousled, messy, volume]}
+  25: {label: "short crop with row of small spikes on top", tags: [short, spiky, crop]}
+  26: {label: "short swept-back spiky top", tags: [short, spiky, swept-back]}
+  27: {label: "short spiky hair with pointed centre fringe", tags: [short, spiky, volume, fringe]}
+  28: {label: "short spiky hair with radiating spikes", tags: [short, spiky, wild, volume]}
+  29: {label: "short big spiky messy hair", tags: [short, spiky, messy, volume]}
+  30: {label: "short flat slicked cap with angled fringe", tags: [short, slicked, cap, fringe]}
+  31: {label: "short swept hair, diagonal fringe, rounded back", tags: [short, swept, side-parting, volume]}
+  32: {label: "medium centre-parted hair, flicked ends", tags: [medium, centre-parting, flicked]}
+  33: {label: "medium hair with topknot bun, centre parting", tags: [medium, bun, topknot, centre-parting]}
+  34: {label: "medium hair with puffed crown, flicked ends", tags: [medium, volume, flicked, bob]}
+  35: {label: "short hair with small zigzag fringe", tags: [short, zigzag-fringe, fringe]}
+  36: {label: "short side-swept zigzag fringe", tags: [short, side-swept, zigzag-fringe, fringe]}
+  37: {label: "short bowl hair with jagged fringe", tags: [short, bowl, zigzag-fringe, fringe]}
+  38: {label: "short bowl hair with spiky fringe strands", tags: [short, bowl, spiky, fringe]}
+  39: {label: "short rounded hair with sharp zigzag fringe", tags: [short, bowl, zigzag-fringe, fringe]}
+  40: {label: "medium straight hair with spiky fringe, tapered sides", tags: [medium, straight, spiky, fringe]}
+  41: {label: "short hair with centre dip fringe, side tufts", tags: [short, fringe, centre-parting, neat]}
+  42: {label: "short layered hair with jagged fringe", tags: [short, layered, zigzag-fringe, fringe]}
+  43: {label: "short swept side fringe with jagged edge", tags: [short, side-swept, fringe, jagged]}
+  44: {label: "short hair with sideways flicked fringe", tags: [short, flicked, side-parting, fringe]}
+  45: {label: "short rounded hair, jagged fringe, small tufts", tags: [short, bowl, zigzag-fringe, fringe]}
+  46: {label: "short smooth side-swept hair, big sweeping fringe", tags: [short, side-swept, smooth, volume]}
+  47: {label: "short hair with raised knot on crown, pointed fringe", tags: [short, topknot, fringe, quiff]}
+  48: {label: "short tousled shaggy hair with jagged fringe", tags: [short, shaggy, messy, fringe]}
+  49: {label: "short shaggy layered hair, longer sides", tags: [short, shaggy, layered, messy]}
+  50: {label: "short wavy layered hair, side fringe, flicked ends", tags: [short, wavy, side-swept, flicked]}
+  51: {label: "short hair flicked out at both sides", tags: [short, flicked, bob, side-swept]}
+  52: {label: "short swept spiky hair, sharp side-swept fringe", tags: [short, spiky, side-swept, messy]}
+  53: {label: "short large spiky hair with spikes all round", tags: [short, spiky, wild, volume]}
+  54: {label: "medium shaggy hair, jagged ends, centre fringe", tags: [medium, shaggy, jagged, layered]}
+  55: {label: "medium centre-parted hair, pointed ear tufts on top", tags: [medium, centre-parting, spiky, horns]}
+  56: {label: "medium shaggy hair, spiky fringe, top tufts", tags: [medium, shaggy, spiky, tufts]}
+  57: {label: "medium spiky top with long jagged sides", tags: [medium, spiky, jagged, layered]}
+  58: {label: "short neat hair with curved fringe, high sides", tags: [short, neat, swept, cap]}
+  59: {label: "short smooth side-swept hair, curved fringe", tags: [short, side-swept, smooth, side-parting]}
+  60: {label: "short smooth hair, centre point fringe", tags: [short, centre-parting, smooth, fringe]}
+  61: {label: "short smooth hair, high centre point, curtain fringe", tags: [short, centre-parting, curtains, smooth]}
+  62: {label: "short rounded hair with spiky centre fringe, tapered back", tags: [short, centre-parting, fringe, layered]}
+  63: {label: "short hair, spiky centre parting, side tufts", tags: [short, centre-parting, spiky, fringe]}
+  64: {label: "short boxy hair with raised centre strand, flat fringe", tags: [short, straight-fringe, boxy, centre-parting]}
+  65: {label: "short hair with two big curtain flaps, centre split", tags: [short, curtains, centre-parting, volume]}
+  66: {label: "short smooth hair, diagonal side-swept fringe", tags: [short, side-swept, smooth, volume]}
+  67: {label: "short swept hair with high side quiff", tags: [short, side-swept, quiff, volume]}
+  68: {label: "short bob with centre fringe, longer sides", tags: [short, bob, centre-parting, smooth]}
+  69: {label: "short undercut with big flicked fringe", tags: [short, undercut, flicked, quiff]}
+  70: {label: "swept-up quiff with spiky top, short sides", tags: [short, quiff, spiky, undercut]}
+  71: {label: "short swept quiff with side fringe", tags: [short, quiff, side-swept, volume]}
+  72: {label: "swept-back hair with high rounded pomp, bun-like back", tags: [short, pompadour, swept-back, volume]}
+  73: {label: "side-swept hair with long wavy lock on left", tags: [medium, side-swept, wavy, asymmetric]}
+  74: {label: "short bowl bob, smooth rounded", tags: [short, bob, bowl, smooth]}
+  75: {label: "short smooth bowl cut, curved hairline", tags: [short, bowl, smooth, rounded]}
+  76: {label: "short deep bowl cut, low curved fringe", tags: [short, bowl, smooth, fringe]}
+  77: {label: "short bowl cut with wavy blunt fringe", tags: [short, bowl, straight-fringe, fringe]}
+  78: {label: "wide flat mushroom bowl cut, hat-like", tags: [short, bowl, straight-fringe, mushroom]}
+  79: {label: "chin-length bob with straight fringe", tags: [medium, bob, straight-fringe, fringe]}
+  80: {label: "medium hair, centre parting, framing face", tags: [medium, centre-parting, straight, smooth]}
+  81: {label: "medium bob with curled-out ends, short blunt fringe", tags: [medium, bob, straight-fringe, flicked]}
+  82: {label: "medium smooth bob, centre point, framing face", tags: [medium, bob, centre-parting, smooth]}
+  83: {label: "medium bob with deep diagonal side fringe", tags: [medium, bob, side-swept, asymmetric]}
+  84: {label: "medium rounded bob with straight fringe", tags: [medium, bob, straight-fringe, rounded]}
+  85: {label: "medium bob, deep side parting, sweeping fringe", tags: [medium, bob, side-parting, smooth]}
+  86: {label: "medium bob with zigzag fringe", tags: [medium, bob, zigzag-fringe, fringe]}
+  87: {label: "medium bob, side-swept fringe, curved ends", tags: [medium, bob, side-swept, smooth]}
+  88: {label: "medium hair with swept fringe, flared jagged ends", tags: [medium, side-swept, flared, layered]}
+  89: {label: "short jagged fringe, chin-length sides flicked out", tags: [short, zigzag-fringe, bob, layered]}
+  90: {label: "medium layered hair with side-swept spiky fringe", tags: [medium, layered, side-swept, fringe]}
+  91: {label: "medium bob with zigzag fringe, flicked ends", tags: [medium, bob, zigzag-fringe, flicked]}
+  92: {label: "medium layered hair with swept fringe, flicked ends", tags: [medium, layered, side-swept, flicked]}
+  93: {label: "medium straight centre-parted hair, face-framing", tags: [medium, centre-parting, straight, face-framing]}
+  94: {label: "medium rounded bob with jagged fringe", tags: [medium, bob, zigzag-fringe, fringe]}
+  95: {label: "medium hair with spiky side-swept fringe, smooth sides", tags: [medium, side-swept, spiky, fringe]}
+  96: {label: "medium hair with long diagonal side fringe over eye", tags: [medium, side-swept, long-fringe, asymmetric]}
+  97: {label: "long diagonal side-swept hair across face, tucked right", tags: [long, side-swept, asymmetric, smooth]}
+  98: {label: "medium smooth hair, deep side parting, covering one side", tags: [medium, side-parting, asymmetric, smooth]}
+  99: {label: "medium hair with side-swept fringe, flicked ends", tags: [medium, side-swept, smooth, flicked]}
+  100: {label: "chin-length straight bob, centre parting", tags: [medium, bob, straight, centre-parting]}
+  101: {label: "medium hair, rounded top, pointed ends, high hairline", tags: [medium, smooth, centre-parting, layered]}
+  102: {label: "medium layered hair with jagged side-swept fringe", tags: [medium, layered, zigzag-fringe, fringe]}
+  103: {label: "medium hair, centre fringe, jagged ends", tags: [medium, layered, centre-parting, jagged]}
+  104: {label: "medium wavy hair, centre parting, flicked ends", tags: [medium, wavy, centre-parting, flicked]}
+  105: {label: "short-medium wavy curled hair swept to side", tags: [medium, wavy, curly, volume]}
+  106: {label: "medium bob with blunt straight fringe", tags: [medium, bob, straight-fringe, fringe]}
+  107: {label: "medium hair, deep triangular side fringe", tags: [medium, side-parting, smooth, layered]}
+  108: {label: "medium bob with long swept fringe, volume", tags: [medium, bob, side-swept, volume]}
+  109: {label: "medium bob, wide diagonal fringe", tags: [medium, bob, side-swept, smooth]}
+  110: {label: "medium bob with blunt thick fringe, tapered sides", tags: [medium, bob, straight-fringe, fringe]}
+  111: {label: "medium hair, deep side parting, long smooth sides", tags: [medium, side-parting, smooth, straight]}
+  112: {label: "medium hair with spiky fringe, tapered ends", tags: [medium, layered, spiky, fringe]}
+  113: {label: "medium rounded hair, centre parting, tapered ends", tags: [medium, centre-parting, smooth, layered]}
+  114: {label: "medium layered hair, diagonal fringe, flicked out ends", tags: [medium, layered, side-swept, flicked]}
+  115: {label: "medium bob with zigzag fringe", tags: [medium, bob, zigzag-fringe, fringe]}
+  116: {label: "medium wavy hair, big swept fringe, flicked ends", tags: [medium, wavy, side-swept, flicked]}
+  117: {label: "medium smooth hair, centre point, curved sides", tags: [medium, centre-parting, smooth, bob]}
+  118: {label: "medium hair with spiky side fringe", tags: [medium, side-swept, spiky, fringe]}
+  119: {label: "medium hair, centre parting, rounded crown, long back", tags: [medium, centre-parting, smooth, layered]}
+  120: {label: "long straight hair, deep diagonal side fringe", tags: [long, straight, side-swept, smooth]}
+  121: {label: "long straight hair, short blunt fringe, face-framing", tags: [long, straight, straight-fringe, fringe]}
+  122: {label: "long straight hair, swept side parting", tags: [long, straight, side-parting, smooth]}
+  123: {label: "long straight hair, no fringe, rounded framing face", tags: [long, straight, smooth, face-framing]}
+  124: {label: "medium-long hair, jagged fringe, tapered back", tags: [long, zigzag-fringe, fringe, layered]}
+  125: {label: "long straight hair, high centre hairline, flicked top", tags: [long, straight, centre-parting, smooth]}
+  126: {label: "long straight hair, blunt fringe, blunt ends", tags: [long, straight, straight-fringe, fringe]}
+  127: {label: "long straight hair, diagonal side fringe, blunt ends", tags: [long, straight, side-swept, smooth]}
+  128: {label: "long hair, straight fringe, rounded ends", tags: [long, straight-fringe, fringe, rounded]}
+  129: {label: "long hair, side-swept fringe, rounded ends", tags: [long, side-swept, smooth, rounded]}
+  130: {label: "long straight hair, no fringe, tapered ends", tags: [long, straight, smooth, no-fringe]}
+  131: {label: "long straight hair with short blunt fringe", tags: [long, straight, straight-fringe, fringe]}
+  132: {label: "long straight hair, diagonal side-swept fringe", tags: [long, straight, side-swept, flared]}
+  133: {label: "long straight hair, centre parting, no fringe", tags: [long, straight, centre-parting, smooth]}
+  134: {label: "long straight hair, blunt fringe", tags: [long, straight, straight-fringe, fringe]}
+  135: {label: "long straight hair, deep side parting, sleek", tags: [long, straight, side-parting, sleek]}
+  136: {label: "long hair, side swept fringe, small plait on left", tags: [long, side-swept, braid, asymmetric]}
+  137: {label: "long hair, blunt fringe, braided side buns", tags: [long, straight-fringe, braids, fringe]}
+  138: {label: "medium wavy hair, side-swept fringe", tags: [medium, wavy, side-swept, layered]}
+  139: {label: "medium wavy hair, centre parting", tags: [medium, wavy, centre-parting, layered]}
+  140: {label: "medium wavy hair, deep side fringe, flared sides", tags: [medium, wavy, side-swept, layered]}
+  141: {label: "medium straight hair, flat top, jagged ends", tags: [medium, straight, jagged, layered]}
+  142: {label: "medium wavy hair, centre quiff, rippled ends", tags: [medium, wavy, centre-parting, volume]}
+  143: {label: "medium wavy hair, long angled side fringe", tags: [medium, wavy, side-swept, long-fringe]}
+  144: {label: "long wavy hair, centre dip, ringlet ends", tags: [long, wavy, centre-parting, curly]}
+  145: {label: "long wavy hair, wavy side fringe, ringlet ends", tags: [long, wavy, side-swept, curly]}
+  146: {label: "short hair with wavy side-swept fringe", tags: [short, wavy, side-swept, fringe]}
+  147: {label: "short wavy hair, flat fringe, bumpy top", tags: [short, wavy, curly, volume]}
+  148: {label: "short curly hair, bumpy top, short sideburns", tags: [short, curly, volume, wavy]}
+  149: {label: "short wavy hair, wide wavy top and sides", tags: [short, wavy, curly, volume]}
+  150: {label: "short curly hair with rolled bumpy outline", tags: [short, curly, rolled, volume]}
+  151: {label: "short curly tousled hair, jagged fringe", tags: [short, curly, tousled, fringe]}
+  152: {label: "short curly spiky top, jagged fringe, ear-length", tags: [short, curly, spiky, volume]}
+  153: {label: "medium wavy hair, centre parting, curled under ends", tags: [medium, wavy, centre-parting, bob]}
+  154: {label: "medium curly hair with hairband across top", tags: [medium, curly, headband, volume]}
+  155: {label: "medium curly hair, centre parting, jagged ends", tags: [medium, curly, centre-parting, volume]}
+  156: {label: "short spiky afro with zigzag edge", tags: [short, afro, curly, spiky]}
+  157: {label: "curly zigzag hair swept to side, short", tags: [short, curly, side-swept, jagged]}
+  158: {label: "short curly quiff, swept back, side tuft", tags: [short, curly, quiff, volume]}
+  159: {label: "large jagged afro with zigzag fringe", tags: [medium, afro, curly, volume]}
+  160: {label: "big curly zigzag hair, side-swept, medium", tags: [medium, curly, side-swept, volume]}
+  161: {label: "big curly zigzag hair, centre parting, medium", tags: [medium, curly, centre-parting, volume]}
+  162: {label: "large curly afro with zigzag fringe", tags: [medium, afro, curly, volume]}
+  163: {label: "medium curly zigzag hair with side parting", tags: [medium, curly, side-parting, volume]}
+  164: {label: "long curly zigzag hair, flat top, no fringe", tags: [long, curly, jagged, straight-fringe]}
+  165: {label: "long big curly hair, centre parting, voluminous", tags: [long, curly, centre-parting, volume]}
+  166: {label: "round puffy curled bob, centre parting", tags: [medium, curly, puffy, bob]}
+  167: {label: "large round cloud-like curly afro", tags: [medium, afro, curly, puffy]}
+  168: {label: "large round smooth afro, short fringe", tags: [medium, afro, round, volume]}
+  169: {label: "very large round bob, bowl shaped, flat fringe", tags: [medium, round, bowl, volume]}
+  170: {label: "bowl hat-like hair with bun on top", tags: [medium, bun, bowl, topknot]}
+  171: {label: "short bumpy curled hair, centre parting, rolls", tags: [short, curly, rolled, centre-parting]}
+  172: {label: "high ponytail swept side fringe, short sides", tags: [ponytail, high-ponytail, side-swept, updo]}
+  173: {label: "short curly crop, flat fringe, bumpy top", tags: [short, curly, straight-fringe, crop]}
+  174: {label: "tall boxy flat-top, short sides", tags: [short, flat-top, boxy, tall]}
+  175: {label: "hairline of small rolled curls, short, bare top", tags: [short, rolls, braids, receding]}
+  176: {label: "row of rolled curls, long straight sides", tags: [medium, rolls, straight, braids]}
+  177: {label: "row of rolled curls on top, long straight sides", tags: [long, rolls, straight, braids]}
+  178: {label: "cornrow-like rolled rows, short sides", tags: [short, cornrows, braids, rolls]}
+  179: {label: "short hair with knotted rolls on top, flat fringe", tags: [short, rolls, knots, straight-fringe]}
+  180: {label: "top bun of rolled loops with flat fringe band", tags: [short, bun, topknot, straight-fringe]}
+  181: {label: "flower-like top knot of loops, hair pulled back", tags: [updo, bun, topknot, loops]}
+  182: {label: "short tousled hair with rolled lobes over forehead", tags: [short, messy, rolls, fringe]}
+  183: {label: "short swept-back hair, big side quiff, long left sideburn", tags: [short, quiff, swept-back, undercut]}
+  184: {label: "medium swept hair, side-swept pompadour, thin parting", tags: [medium, side-swept, volume, side-parting]}
+  185: {label: "long hair with rolled curls over forehead, straight sides", tags: [long, rolls, curly, straight]}
+  186: {label: "medium curly hair, rolled curls on top, flat fringe", tags: [medium, curly, rolls, volume]}
+  187: {label: "medium hair in thick sausage curls, centre dip", tags: [medium, curly, ringlets, volume]}
+  188: {label: "long hair in ringlet columns, centre parting", tags: [long, ringlets, centre-parting, curly]}
+  189: {label: "long hair in segmented ringlet columns, centre parting", tags: [long, ringlets, centre-parting, curly]}
+  190: {label: "long ringlet columns with dark flat fringe", tags: [long, ringlets, straight-fringe, curly]}
+  191: {label: "medium hair, curtain fringe, spiral curled ends", tags: [medium, curtains, curly, spiral]}
+  192: {label: "hair in giant spiral coils, wide, curled outward", tags: [medium, spiral, curly, volume]}
+  193: {label: "slicked back hair with tiny topknot", tags: [short, bun, topknot, slicked]}
+  194: {label: "dark band hairline with top bun, shaved sides", tags: [short, bun, topknot, band]}
+  195: {label: "short neat cap hair, curved hairline", tags: [short, cap, neat, rounded]}
+  196: {label: "short smooth cap, flat straight hairline", tags: [short, cap, smooth, straight-fringe]}
+  197: {label: "short rounded bowl cap with straight fringe", tags: [short, bowl, cap, straight-fringe]}
+  198: {label: "short smooth side-swept diagonal fringe", tags: [short, side-swept, smooth, side-parting]}
+  199: {label: "short smooth hair with centre peak fringe", tags: [short, centre-parting, smooth, widows-peak]}
+  200: {label: "medium bob with diagonal side fringe", tags: [medium, bob, side-swept, smooth]}
+  201: {label: "short rounded hair with straight fringe, sideburns", tags: [short, straight-fringe, bowl, fringe]}
+  202: {label: "short side-swept fringe, tidy sides", tags: [short, side-swept, smooth, fringe]}
+  203: {label: "short blunt fringe with tiny top spikes", tags: [short, straight-fringe, spiky, fringe]}
+  204: {label: "short side-swept hair with tiny top spikes", tags: [short, side-swept, spiky, fringe]}
+  205: {label: "short hair with dark centre parting and long sideburns", tags: [short, centre-parting, sideburns, smooth]}
+  206: {label: "medium bob, diagonal side fringe, pointed ends", tags: [medium, bob, side-swept, smooth]}
+  207: {label: "medium hair, centre parting, straight smooth sides", tags: [medium, centre-parting, straight, smooth]}
+  208: {label: "medium hair with flat fringe, small side ponytail", tags: [medium, side-ponytail, ponytail, straight-fringe]}
+  209: {label: "medium hair, centre parting, wavy long side locks", tags: [medium, centre-parting, wavy, side-locks]}
+  210: {label: "medium hair, flat fringe, wavy long side locks", tags: [medium, straight-fringe, wavy, side-locks]}
+  211: {label: "swept-back hair framing face, bumpy braided crown", tags: [medium, updo, braids, centre-parting]}
+  212: {label: "hair with straight fringe, braided crown, side locks", tags: [medium, straight-fringe, braids, fringe]}
+  213: {label: "short hair in two side buns, no fringe", tags: [pigtails, buns, short, smooth]}
+  214: {label: "two short puffs at sides, fringe", tags: [pigtails, buns, short, fringe]}
+  215: {label: "long pigtails high at sides, side-swept fringe", tags: [pigtails, long, side-swept, smooth]}
+  216: {label: "pigtails with jagged fringe, flowing", tags: [pigtails, zigzag-fringe, long, fringe]}
+  217: {label: "low short pigtails with side-swept fringe", tags: [pigtails, short, side-swept, low]}
+  218: {label: "low short pigtails with straight fringe", tags: [pigtails, short, straight-fringe, fringe]}
+  219: {label: "centre-parted hair in two low plaits", tags: [braids, pigtails, centre-parting, plaits]}
+  220: {label: "straight fringe with two low plaits", tags: [braids, pigtails, straight-fringe, plaits]}
+  221: {label: "centre-parted two top buns with two plaits", tags: [braids, buns, pigtails, centre-parting]}
+  222: {label: "bald with single thin wavy hair strand", tags: [bald, strand, novelty]}
+  223: {label: "bald with three-stroke sprout on top", tags: [bald, sprout, novelty]}
+  224: {label: "bald with single curl on top", tags: [bald, curl, novelty]}
+  225: {label: "bald with small triangular tuft", tags: [bald, tuft, triangle]}
+  226: {label: "bald with small bun on top", tags: [bald, bun, topknot]}
+  227: {label: "bald with small spiky tuft on crown", tags: [bald, spiky, tuft]}
+  228: {label: "bald with small flat block of hair on top", tags: [bald, flat-top, block]}
+  229: {label: "bald with narrow vertical strip on forehead", tags: [bald, strip, mohawk, novelty]}
+  230: {label: "bald with tall pointed tuft on top", tags: [bald, tuft, pointed, mohawk]}
+  231: {label: "bald with curved horn-like quiff on crown", tags: [bald, quiff, curl, tuft]}
+  232: {label: "big radiating spiky hair, wild star burst", tags: [spiky, wild, short, volume]}
+  233: {label: "short hair with wide pointed cat-ear side points", tags: [short, spiky, pointed, angular]}
+  234: {label: "tall flat-top with vertical straight sides, widows peak", tags: [short, flat-top, tall, angular]}
+  235: {label: "bald top with large puffy curls at sides", tags: [bald, side-puffs, curly, clown]}
+  236: {label: "bald top with spiky tufts at sides", tags: [bald, spiky, sides, tufts]}
+  237: {label: "bald top with long straight hair at sides", tags: [bald, long, sides, straight]}
+  238: {label: "bald top with wavy sides and small top tuft", tags: [bald, wavy, sides, topknot]}
+  239: {label: "bald top with wavy side hair and curl tuft", tags: [bald, wavy, sides, curl, tuft]}
+  240: {label: "very thin hairline outline, near bald", tags: [bald, thin, buzz, none]}
+  241: {label: "swept-back hair with top bun, pointed sides", tags: [updo, bun, topknot, swept-back]}
+  242: {label: "large top bun with long sides hanging down", tags: [bun, topknot, long, sides]}
+  243: {label: "centre-parted hair with two tied side bunches", tags: [pigtails, side-bunches, centre-parting, long]}
+  244: {label: "centre-parted hair with two round curl buns at sides", tags: [buns, pigtails, side-buns, centre-parting]}
+hair_fringe:
+  0: {label: "short neat hair, high smooth hairline", tags: [short, neat, smooth, cap]}
+  1: {label: "short cap with curved hairline", tags: [short, cap, smooth, rounded]}
+  2: {label: "short cap with thin band across forehead", tags: [short, cap, band, neat]}
+  3: {label: "short flat straight-cut fringe, sideburns", tags: [short, straight-fringe, flat, sideburns]}
+  4: {label: "short hair with small zigzag hairline", tags: [short, zigzag-fringe, jagged, neat]}
+  5: {label: "short hair with single long lock over forehead", tags: [short, lock, side-swept, strand]}
+  6: {label: "short cap with three small slits in fringe", tags: [short, cap, split-fringe, fringe]}
+  7: {label: "short cap with many tiny slit notches", tags: [short, cap, notched, buzz]}
+  8: {label: "short messy spiky top with flicks", tags: [short, spiky, messy, flicks]}
+  9: {label: "short swept spiky top with pointed spikes", tags: [short, spiky, swept-back, pointed]}
+  10: {label: "short swept side fringe with dark underside", tags: [short, side-swept, swept, volume]}
+  11: {label: "short swept hair with curl lock over forehead", tags: [short, side-swept, curl, lock]}
+  12: {label: "short fringe with small ragged tips", tags: [short, jagged, fringe, ragged]}
+  13: {label: "short fringe with curled scalloped tips", tags: [short, scalloped, curly, fringe]}
+  14: {label: "short hair with slight centre dip fringe", tags: [short, centre-parting, neat, fringe]}
+  15: {label: "short bowl hair with zigzag fringe", tags: [short, bowl, zigzag-fringe, fringe]}
+  16: {label: "short fringe with rounded tooth-like tips", tags: [short, fringe, scalloped, layered]}
+  17: {label: "short fringe with long pointed spikes", tags: [short, spiky, zigzag-fringe, fringe]}
+  18: {label: "short messy hair with deep zigzag fringe", tags: [short, messy, zigzag-fringe, volume]}
+  19: {label: "short hair with zigzag fringe, flicked side tuft", tags: [short, zigzag-fringe, flicked, fringe]}
+  20: {label: "swept side fringe with large angular flick on left", tags: [short, side-swept, angular, flicked]}
+  21: {label: "short fringe with wavy curled gap, flared ends", tags: [short, wavy, fringe, flared]}
+  22: {label: "short fringe, gently jagged low line, flared sides", tags: [short, fringe, jagged, flared]}
+  23: {label: "short side-swept fringe over one eyebrow", tags: [short, side-swept, smooth, fringe]}
+  24: {label: "short fringe with centre point, side-swept", tags: [short, centre-parting, side-swept, fringe]}
+  25: {label: "short diagonal fringe, sloped down to right", tags: [short, side-swept, diagonal, fringe]}
+  26: {label: "short fringe, deep triangular side parting", tags: [short, side-parting, smooth, fringe]}
+  27: {label: "short fringe with side parting and small flick", tags: [short, side-parting, flicked, fringe]}
+  28: {label: "short sweeping diagonal fringe, volume", tags: [short, side-swept, volume, fringe]}
+  29: {label: "short smooth diagonal side fringe, sleek", tags: [short, side-swept, smooth, sleek]}
+  30: {label: "short smooth long diagonal fringe across forehead", tags: [short, side-swept, smooth, long-fringe]}
+  31: {label: "short wavy swept fringe, curled left end", tags: [short, wavy, side-swept, curl]}
+  32: {label: "short wavy side fringe with raised ripple", tags: [short, wavy, side-swept, fringe]}
+  33: {label: "big wavy sweeping side fringe, voluminous", tags: [medium, wavy, side-swept, volume]}
+  34: {label: "short fringe with uneven ragged points", tags: [short, jagged, fringe, layered]}
+  35: {label: "short fringe, sharp diagonal side sweep", tags: [short, side-swept, diagonal, smooth]}
+  36: {label: "short heavy fringe with jagged edge", tags: [short, jagged, fringe, heavy]}
+  37: {label: "short bowl fringe with centre zigzag points", tags: [short, bowl, zigzag-fringe, fringe]}
+  38: {label: "short bowl fringe with single centre point", tags: [short, bowl, centre-parting, fringe]}
+  39: {label: "short fringe with flicked-out sides", tags: [short, flicked, fringe, bowl]}
+  40: {label: "centre-parted curtain fringe, tall hairline", tags: [short, centre-parting, curtains, smooth]}
+  41: {label: "wavy centre-parted fringe with curl ends", tags: [short, wavy, centre-parting, curtains]}
+  42: {label: "wavy ripple fringe along hairline, curtain sides", tags: [short, wavy, ripple, curtains]}
+  43: {label: "smooth high centre peak, curtain sides", tags: [short, centre-parting, curtains, smooth]}
+  44: {label: "centre-parted fringe with curved sides", tags: [short, centre-parting, curtains, neat]}
+  45: {label: "blunt fringe with centre gap in the middle", tags: [short, straight-fringe, split-fringe, blocky]}
+  46: {label: "heavy straight centre-dip fringe, dark underside", tags: [short, centre-parting, heavy, fringe]}
+  47: {label: "centre-parted fringe with top peak and curved flaps", tags: [short, centre-parting, curtains, volume]}
+  48: {label: "smooth centre-parted curtain fringe, short sides", tags: [short, centre-parting, curtains, bob]}
+  49: {label: "centre-parted curtain fringe with flared ends", tags: [short, centre-parting, flared, bob]}
+  50: {label: "centre-parted curtains, long sides, straight ends", tags: [medium, centre-parting, curtains, straight]}
+  51: {label: "wavy centre-parted curtain fringe, wavy sides", tags: [medium, wavy, centre-parting, curtains]}
+  52: {label: "short smooth fringe with curved hairline", tags: [short, curved, smooth, bowl]}
+  53: {label: "short straight-cut blunt fringe across forehead", tags: [short, straight-fringe, bowl, blunt]}
+  54: {label: "short blunt fringe with fine strand gaps", tags: [short, straight-fringe, wispy, fringe]}
+  55: {label: "blunt fringe with strands, hairband line on top", tags: [short, straight-fringe, headband, wispy]}
+  56: {label: "wispy fringe with spiky tufts on top", tags: [short, wispy, spiky, straight-fringe]}
+  57: {label: "long wispy straight fringe, long sides", tags: [medium, straight-fringe, wispy, long]}
+  58: {label: "short curved blunt fringe, curved ends", tags: [short, straight-fringe, curved, bowl]}
+  59: {label: "bowl fringe, thick straight cut, chin sides", tags: [short, straight-fringe, bowl, bob]}
+  60: {label: "straight fringe with long side locks", tags: [medium, straight-fringe, side-locks, long]}
+  61: {label: "straight fringe with centre zigzag, bob sides", tags: [medium, zigzag-fringe, bob, fringe]}
+  62: {label: "curly zigzag fringe, voluminous", tags: [short, curly, zigzag-fringe, volume]}
+  63: {label: "side-swept fringe with small low side ponytail", tags: [short, side-swept, side-ponytail, smooth]}
+  64: {label: "wavy swept fringe, side-swept", tags: [short, wavy, side-swept, volume]}
+  65: {label: "curly zigzag swept side fringe", tags: [short, curly, side-swept, jagged]}
+  66: {label: "side parting with long sweep covering left side", tags: [medium, side-parting, side-swept, asymmetric]}
+  67: {label: "wavy side-swept hair with curled outward end", tags: [medium, wavy, side-swept, asymmetric]}
+  68: {label: "curly zigzag side-swept hair on left", tags: [short, curly, side-swept, jagged]}
+  69: {label: "long side-swept hair, deep side parting, long left side", tags: [long, side-parting, side-swept, asymmetric]}
+  70: {label: "side-swept hair with wavy long left lock", tags: [medium, wavy, side-swept, asymmetric]}
+  71: {label: "centre-parted wavy hair, shoulder length", tags: [medium, wavy, centre-parting, flared]}
+  72: {label: "centre-parted long straight hair, no fringe", tags: [long, straight, centre-parting, smooth]}
+  73: {label: "long straight hair, high crown, no fringe", tags: [long, straight, smooth, no-fringe]}
+  74: {label: "side-swept fringe with low plaits", tags: [braids, side-swept, plaits, pigtails]}
+  75: {label: "centre-parted hair with two low plaits", tags: [braids, centre-parting, plaits, pigtails]}
+  76: {label: "zigzag fringe with low tied pigtails", tags: [pigtails, zigzag-fringe, fringe, bunches]}
+  77: {label: "centre-parted wavy long hair, flipped out ends", tags: [long, wavy, centre-parting, flicked]}
+  78: {label: "blunt straight fringe with long straight sides", tags: [long, straight-fringe, straight, fringe]}
+  79: {label: "hair pulled back, small top bump, long", tags: [long, swept-back, bun, straight]}
+  80: {label: "long straight hair, centre parting, rounded sides", tags: [long, straight, centre-parting, smooth]}
+  81: {label: "long wavy hair with side-swept pointed fringe", tags: [long, wavy, side-swept, flicked]}
+  82: {label: "wavy long hair with blunt fringe", tags: [long, wavy, straight-fringe, fringe]}
+hair_back:
+  0: {label: "short back, tapered to nape, smooth", tags: [short, tapered, smooth, nape]}
+  1: {label: "short back with small jagged lower edge", tags: [short, jagged, tapered, nape]}
+  2: {label: "short back, rounded, ends at ear", tags: [short, rounded, smooth, neat]}
+  3: {label: "short back with pointed lower tip", tags: [short, pointed, tapered, neat]}
+  4: {label: "short back with flicked-out lower edge", tags: [short, flicked, tapered, layered]}
+  5: {label: "short back, long smooth sweep to jaw", tags: [short, smooth, swept, tapered]}
+  6: {label: "short back with jagged dark underside", tags: [short, jagged, layered, tapered]}
+  7: {label: "short back with jagged sloped edge", tags: [short, jagged, sloped, layered]}
+  8: {label: "short back with small ragged ends", tags: [short, ragged, layered, messy]}
+  9: {label: "short back with slightly ragged straight edge", tags: [short, ragged, straight, neat]}
+  10: {label: "short back, rounded lower bulge, flicked", tags: [short, rounded, bulge, flicked]}
+  11: {label: "short back, rounded outward bulge at nape", tags: [short, rounded, bulge, smooth]}
+  12: {label: "bob-length back, straight diagonal cut", tags: [medium, bob, straight, diagonal]}
+  13: {label: "bob-length back with rough textured edge", tags: [medium, bob, textured, ragged]}
+  14: {label: "bob-length back, wavy ragged ends", tags: [medium, bob, wavy, ragged]}
+  15: {label: "bob-length back, smooth diagonal cut to nape", tags: [medium, bob, smooth, diagonal]}
+  16: {label: "bob-length back, smooth rounded blunt ends", tags: [medium, bob, smooth, blunt]}
+  17: {label: "bob-length back, rounded, gentle curve under", tags: [medium, bob, rounded, curved-under]}
+  18: {label: "medium-length back, pointed lower tip, sloped", tags: [medium, pointed, sloped, smooth]}
+  19: {label: "medium-length back, long rounded hang", tags: [medium, rounded, smooth, hanging]}
+  20: {label: "medium back with small flicked ends", tags: [medium, flicked, layered, smooth]}
+  21: {label: "medium back, uneven flicked ends", tags: [medium, flicked, layered, uneven]}
+  22: {label: "medium back, straight diagonal cut with pointed tip", tags: [medium, diagonal, pointed, straight]}
+  23: {label: "medium back with wavy bumpy ends", tags: [medium, wavy, bumpy, layered]}
+  24: {label: "medium back, ends curled outward in a flip", tags: [medium, flipped, curled, wavy]}
+  25: {label: "medium back, blunt straight cut at bottom", tags: [medium, straight, blunt, neat]}
+  26: {label: "medium back with curly scalloped rear edge", tags: [medium, curly, scalloped, layered]}
+  27: {label: "medium back, wavy lower edge with pointed tip", tags: [medium, wavy, pointed, layered]}
+  28: {label: "medium back, straight diagonal pointed cut", tags: [medium, diagonal, pointed, straight]}
+  29: {label: "large jagged spiky round back, voluminous", tags: [medium, afro, spiky, curly, volume]}
+  30: {label: "long back with jagged rear edge", tags: [long, jagged, layered, straight]}
+  31: {label: "long back, gently wavy lower edge", tags: [long, wavy, soft, layered]}
+  32: {label: "long back, wavy with flicked-out end", tags: [long, wavy, flicked, layered]}
+  33: {label: "long back, smooth with slight curve outward", tags: [long, smooth, straight, curved]}
+  34: {label: "long straight back, small leaf clip on top", tags: [long, straight, hair-clip, accessory]}
+  35: {label: "long straight smooth back", tags: [long, straight, smooth, sleek]}
+  36: {label: "long straight back, fine strand lines", tags: [long, straight, sleek, strands]}
+  37: {label: "long straight back, curving slightly inward", tags: [long, straight, smooth, curved]}
+  38: {label: "long back, wavy ragged rear edge", tags: [long, wavy, ragged, layered]}
+  39: {label: "long curly jagged back, bushy volume", tags: [long, curly, jagged, volume]}
+  40: {label: "short back with long swept-up spikes", tags: [short, spiky, swept-up, flicks]}
+  41: {label: "short back with many large spikes at rear", tags: [short, spiky, wild, volume]}
+  42: {label: "short back with spikes swept upward", tags: [short, spiky, swept-up, sharp]}
+  43: {label: "short back with small low bun at nape", tags: [short, bun, low-bun, nape]}
+  44: {label: "short back with lumpy rolled curls at nape", tags: [short, curly, rolls, bumpy]}
+  45: {label: "short back with flared pointed locks", tags: [short, flared, pointed, layered]}
+  46: {label: "short back with sharp dark diagonal sweep under", tags: [short, diagonal, sleek, sharp]}
+  47: {label: "short back with small bun low at nape", tags: [short, bun, low-bun, nape]}
+  48: {label: "short back with small low tail", tags: [short, low-ponytail, ponytail, tail]}
+  49: {label: "short back with thin low plait", tags: [short, braid, plait, low]}
+  50: {label: "short back with thick low plait, bulging", tags: [short, braid, thick-braid, low]}
+  51: {label: "short back with long low plait", tags: [short, braid, plait, long]}
+  52: {label: "short back with thin low plait", tags: [short, braid, plait, low]}
+  53: {label: "short rounded back with small low wisp", tags: [short, rounded, tail, wisp]}
+  54: {label: "short back with high ponytail tied at crown, flared", tags: [ponytail, high-ponytail, flared, short]}
+  55: {label: "short back with mid ponytail flaring out", tags: [ponytail, mid-ponytail, flared, flicked]}
+  56: {label: "short back with small curved ponytail tip high up", tags: [ponytail, high-ponytail, small, curved]}
+  57: {label: "short back with thin ponytail wisp", tags: [ponytail, thin, mid-ponytail, wisp]}
+  58: {label: "short back with small low curved tail", tags: [ponytail, low-ponytail, small, curved]}
+  59: {label: "short back with small round bun on top, high", tags: [bun, topknot, high-bun, small]}
+  60: {label: "small round bun high at back of head", tags: [bun, high-bun, small, round]}
+  61: {label: "medium round bun at mid back of head", tags: [bun, mid-bun, round, medium]}
+  62: {label: "short back with tied top tuft, leaf-shaped tip", tags: [ponytail, topknot, high, tuft]}
+  63: {label: "short back with tied tuft ends at mid back", tags: [ponytail, mid, tuft, tied]}
+  64: {label: "short back with low flared tied tail", tags: [ponytail, low-ponytail, flared, tied]}
+  65: {label: "tall high ponytail, smooth, sweeping up and back", tags: [ponytail, high-ponytail, tall, smooth]}
+  66: {label: "mid ponytail hanging straight down", tags: [ponytail, mid-ponytail, straight, hanging]}
+  67: {label: "bun on crown with short tail tip", tags: [bun, high-bun, tail, topknot]}
+  68: {label: "bun at back of head with flicked tail", tags: [bun, mid-bun, tail, flicked]}
+  69: {label: "bun low at back of head with small tail", tags: [bun, low-bun, tail, round]}
+  70: {label: "high tied tail, pointed leaf-like, standing up", tags: [ponytail, high-ponytail, pointed, standing]}
+  71: {label: "low tail flicking out backwards", tags: [ponytail, low-ponytail, flicked, short]}
+  72: {label: "high bun in a ring of beads or rolls", tags: [bun, high-bun, ring, rolls]}
+  73: {label: "mid bun as ring of beads", tags: [bun, mid-bun, ring, rolls]}
+  74: {label: "low bun as ring of beads", tags: [bun, low-bun, ring, rolls]}
+  75: {label: "high ponytail of rolled ribbed curls, falling back", tags: [ponytail, high-ponytail, ribbed, curly]}
+  76: {label: "mid ponytail of rolled ribbed curls", tags: [ponytail, mid-ponytail, ribbed, curly]}
+  77: {label: "high tail with feathered ends pointing back", tags: [ponytail, high-ponytail, feathered, spiky]}
+  78: {label: "mid tail with feathered ends", tags: [ponytail, mid-ponytail, feathered, spiky]}
+  79: {label: "high bun with scalloped edge", tags: [bun, high-bun, scalloped, ruffled]}
+  80: {label: "mid bun with scalloped edge", tags: [bun, mid-bun, scalloped, ruffled]}
+  81: {label: "low bun with scalloped edge", tags: [bun, low-bun, scalloped, ruffled]}
+  82: {label: "high ruffled scalloped bump at rear", tags: [bun, high, ruffled, volume]}
+  83: {label: "mid ruffled scalloped bump at rear", tags: [bun, mid, ruffled, volume]}
+  84: {label: "low ruffled scalloped bump at nape", tags: [bun, low, ruffled, volume]}
+  85: {label: "large round smooth bun, high on head", tags: [bun, high-bun, large, round]}
+  86: {label: "large scalloped round bun, high on head", tags: [bun, high-bun, large, scalloped]}
+  87: {label: "low ponytail in segmented beaded sections", tags: [ponytail, low-ponytail, segmented, beads]}
+  88: {label: "mid ponytail, wavy ends flicking out", tags: [ponytail, mid-ponytail, wavy, flicked]}
+  89: {label: "long mid ponytail, sweeping down smoothly", tags: [ponytail, mid-ponytail, long, smooth]}
+  90: {label: "long high ponytail, broad, hanging straight down", tags: [ponytail, high-ponytail, long, broad]}
+  91: {label: "long plait hanging from high tie, thick", tags: [braid, plait, long, thick-braid]}
+  92: {label: "long high beaded segmented ponytail", tags: [ponytail, long, segmented, beads]}
+  93: {label: "high ponytail with long wavy tail", tags: [ponytail, high-ponytail, wavy, long]}
+  94: {label: "high ponytail of long spiral curls", tags: [ponytail, high-ponytail, spiral, curly]}
+  95: {label: "very tall high ponytail, long and smooth", tags: [ponytail, high-ponytail, tall, long]}
+  96: {label: "long narrow braided ponytail down back", tags: [braid, ponytail, long, narrow]}
+  97: {label: "back swept to a wedge-shaped high knot", tags: [updo, topknot, wedge, swept]}
+  98: {label: "back gathered in a textured ruffled chignon", tags: [updo, chignon, textured, bun]}
+  99: {label: "very tall high ponytail with long pointed end, huge", tags: [ponytail, high-ponytail, long, volume]}
+  100: {label: "bob back with small wispy tail at mid", tags: [bob, medium, tail, wisp]}
+  101: {label: "bob back, tiny tied tuft at crown", tags: [bob, medium, tuft, topknot]}
+  102: {label: "bob back with small low tail, straight cut", tags: [bob, medium, low-ponytail, straight]}
+  103: {label: "medium back with small high bun and tail tip", tags: [medium, bun, high-bun, tail]}
+  104: {label: "medium back with small bun and ragged lower edge", tags: [medium, bun, ragged, layered]}
+  105: {label: "bob back with mid ponytail flick", tags: [bob, medium, ponytail, flicked]}
+  106: {label: "medium back with low ruffled bun, wavy ends", tags: [medium, bun, low-bun, wavy]}
+  107: {label: "long curly jagged back with scalloped bun on top", tags: [long, curly, bun, high-bun]}
+  108: {label: "long back with big scalloped bun high up", tags: [long, bun, high-bun, scalloped]}
+  109: {label: "long straight back with small round bun high up", tags: [long, straight, bun, high-bun]}
+  110: {label: "long straight back with small mid bun", tags: [long, straight, bun, mid-bun]}
+eyebrows:
+  0: {label: "none", tags: [none]}
+  1: {label: "thin gently arched brows, long", tags: [thin, arched, curved]}
+  2: {label: "thin high arched brows, wide curve", tags: [thin, arched, surprised]}
+  3: {label: "thin tall narrow arch brows, short", tags: [thin, arched, short, surprised]}
+  4: {label: "medium arched brows, tapered ends", tags: [curved, arched, medium]}
+  5: {label: "small short arch brows", tags: [short, arched, small]}
+  6: {label: "small U-shaped smile curves, sad drooping", tags: [short, curved, angled-down, thin]}
+  7: {label: "thin long shallow U curves, relaxed", tags: [thin, curved, flat, soft]}
+  8: {label: "thin straight slanted lines angled down toward centre", tags: [thin, angled-down, angry, straight]}
+  9: {label: "thin long wavy brows, slightly arched", tags: [thin, wavy, arched]}
+  10: {label: "tapered brows thicker at outer end, arched", tags: [arched, tapered, thick, curved]}
+  11: {label: "thin wavy S-curve brows", tags: [thin, wavy, curved]}
+  12: {label: "short wavy squiggle brows with curl", tags: [wavy, short, curl, thin]}
+  13: {label: "thick curved brows with rounded inner end", tags: [thick, curved, arched]}
+  14: {label: "thick short rounded bean brows", tags: [thick, short, curved]}
+  15: {label: "thick flat angular brows", tags: [thick, flat, angular]}
+  16: {label: "thin flat brows broken by gaps, scarred", tags: [thin, flat, scar, broken]}
+  17: {label: "thick angular brows with notch cut", tags: [thick, angular, scar, broken]}
+  18: {label: "ragged flat shaggy brows", tags: [bushy, flat, ragged, thick]}
+  19: {label: "thick curved brows thicker at inner end", tags: [thick, curved, short]}
+  20: {label: "thin sharp chevron brows, peaked", tags: [thin, angular, peaked, angled-up]}
+  21: {label: "thick tapering wedges angled down toward centre", tags: [angry, angled-down, thick, angular]}
+  22: {label: "thick triangular wedges angled down toward centre", tags: [angry, angled-down, thick, triangle]}
+  23: {label: "very thick large triangular wedges, fierce", tags: [angry, angled-down, thick, triangle]}
+  24: {label: "thick flat rectangular bars, slightly bent", tags: [thick, flat, straight, blocky]}
+  25: {label: "medium brows peaking at inner side, angled", tags: [angular, angled-down, medium, curved]}
+  26: {label: "thick angular bent brows, peak in middle", tags: [thick, angular, peaked, blocky]}
+  27: {label: "thick comma-shaped brows, curled ends, sad", tags: [thick, curved, curl, angled-down]}
+  28: {label: "medium curved brows, outer ends drooping", tags: [curved, medium, angled-down, soft]}
+  29: {label: "thick crescent brows curving down, heavy", tags: [thick, curved, crescent, angled-down]}
+  30: {label: "small thick semicircle arch brows, hollow", tags: [short, arched, thick, round]}
+  31: {label: "thick flat rectangular bars", tags: [thick, flat, short, blocky]}
+  32: {label: "thick rounded slanted bars angled down toward centre", tags: [thick, angled-down, angry, straight]}
+  33: {label: "thick short U-shaped crescent brows", tags: [thick, short, curved, happy]}
+  34: {label: "thick bold chevron brows, peaked", tags: [thick, angular, peaked, angled-up]}
+  35: {label: "thick lumpy cloud-shaped brows", tags: [thick, bushy, cloud, short]}
+  36: {label: "very thick bracket brows with downturned outer ends", tags: [thick, bushy, bracket, angled-down]}
+  37: {label: "bushy swept brows with pointed flicks", tags: [bushy, thick, swept, angled-up]}
+  38: {label: "two small solid oval dots", tags: [dot, short, small, round]}
+  39: {label: "small thin pointed triangle brows", tags: [short, small, pointed, triangle]}
+  40: {label: "three short vertical tick marks per brow", tags: [ticks, short, stripes, thin]}
+  41: {label: "arc of tiny dots forming brows", tags: [dots, curved, thin, arched]}
+  42: {label: "several thin hair-stroke lines fanned out", tags: [hairs, strokes, bushy, thin]}
+eyes:
+  0: {label: "none", tags: [none]}
+  1: {label: "thick flat lid bar over small round pupil, stern", tags: [heavy-lid, flat, angry, small-pupil, dot]}
+  2: {label: "slanted brow-like lid line over round pupil, angry", tags: [angry, heavy-lid, small-pupil, dot, narrow]}
+  3: {label: "sweeping curved lid line over pupil, fierce", tags: [angry, heavy-lid, curved, small-pupil, dot]}
+  4: {label: "round pupil under wavy lid line", tags: [dot, wavy, big-pupil, curved]}
+  5: {label: "solid black round pupil under thick arc lid", tags: [dot, big-pupil, arc, round]}
+  6: {label: "pupil with double lid lines above", tags: [dot, double-lid, lashes, small-pupil]}
+  7: {label: "pupil under wide thick heavy lid cap", tags: [heavy-lid, sleepy, dot, half-closed]}
+  8: {label: "round pupil with open arc lid, gap on right", tags: [dot, arc, round, big-pupil]}
+  9: {label: "large round pupil under arc with small lashes", tags: [round, lashes, big-pupil, dot]}
+  10: {label: "pupil with arc lid and green eyeshadow, lashes", tags: [lashes, eyeshadow, dot, anime]}
+  11: {label: "small pupil within partial circle outline", tags: [round, small-pupil, outline, staring]}
+  12: {label: "round pupil under thin high arc lid", tags: [dot, arc, big-pupil, thin]}
+  13: {label: "black pupil with white crescent below, arc outline", tags: [round, big-pupil, white-crescent, outline]}
+  14: {label: "large pupil, thick arc lid, white crescent below", tags: [big-pupil, heavy-lid, white-crescent, round]}
+  15: {label: "target ring eye with lashes all around", tags: [round, ring, lashes, wide, staring]}
+  16: {label: "wide thick black ring with small round pupil", tags: [round, wide, staring, ring]}
+  17: {label: "ring eye, broken outline with small lashes", tags: [round, ring, lashes, wide]}
+  18: {label: "big pupil in open circle with lash flicks below", tags: [round, big-pupil, lashes, ring]}
+  19: {label: "solid black dome with white sparkles and lashes", tags: [sparkle, anime, lashes, big-pupil, half-closed]}
+  20: {label: "wide horizontal almond with centred round pupil", tags: [wide, almond, round, outlined]}
+  21: {label: "almond eye with thick lashes on left, feminine", tags: [lashes, almond, anime, outlined]}
+  22: {label: "half-closed dome eye, flat bottom, white sliver", tags: [half-closed, sleepy, heavy-lid, dome]}
+  23: {label: "half-closed outlined eye with thick top lid", tags: [half-closed, sleepy, heavy-lid, outlined]}
+  24: {label: "half-open eye, heavy lid over pupil, white sides", tags: [half-closed, sleepy, heavy-lid, outlined]}
+  25: {label: "dome pupil under thick lid with small lash flick", tags: [heavy-lid, half-closed, lashes, dome]}
+  26: {label: "black dome half-eye with lashes at outer side", tags: [half-closed, lashes, dome, sleepy]}
+  27: {label: "dome pupil with arc brow-line above and lashes", tags: [lashes, double-lid, dome, half-closed]}
+  28: {label: "black dome eye with lashes both sides, flat base", tags: [dome, lashes, half-closed, wide]}
+  29: {label: "boxy outlined eye with big pupil and lash flicks", tags: [boxy, lashes, big-pupil, angular]}
+  30: {label: "narrow slit eye, small pupil, flat line beneath", tags: [narrow, slit, small-pupil, tired]}
+  31: {label: "dome pupil under flat lid with line beneath", tags: [heavy-lid, tired, dome, small-pupil]}
+  32: {label: "big round eye, thick outline and large pupil", tags: [round, big-pupil, wide, staring, outlined]}
+  33: {label: "tall narrow eye with white box below, odd", tags: [tall, narrow, white-box, vertical]}
+  34: {label: "round pupil under arc with lash flicks below", tags: [round, lashes, big-pupil, arc]}
+  35: {label: "half-lidded sideways glance, white and small pupil", tags: [half-closed, suspicious, sideways, narrow]}
+  36: {label: "heavy-lid eye with line below, tired", tags: [heavy-lid, tired, sleepy, half-closed]}
+  37: {label: "angled narrow eye with slanted lid, sly", tags: [narrow, angled, sly, heavy-lid]}
+  38: {label: "rounded bean outline with small pupil", tags: [round, outlined, small-pupil, bean]}
+  39: {label: "solid black dome with white edge beneath", tags: [dome, half-closed, sleepy, solid]}
+  40: {label: "round eye split by flat lid bar", tags: [heavy-lid, round, half-closed, outlined]}
+  41: {label: "flat-topped boxy half-eye with line below", tags: [boxy, half-closed, flat, tired]}
+  42: {label: "thick flat lid bar with white eye, bored", tags: [flat, half-closed, heavy-lid, sleepy, bored]}
+  43: {label: "white half-circle bowl eye, flat top", tags: [half-closed, white, bowl, sleepy]}
+  44: {label: "rounded outlined eye with pupil, thick lower rim", tags: [round, outlined, small-pupil, wide]}
+  45: {label: "angled eye with brow flick over pupil", tags: [angled, narrow, lashes, suspicious]}
+  46: {label: "black almond eye with lashes on both sides", tags: [almond, lashes, anime, wide]}
+  47: {label: "solid black round eye with drooping lashes below", tags: [round, lashes, big-pupil, solid]}
+  48: {label: "rounded black eye with white side crescent", tags: [round, big-pupil, outlined, solid]}
+  49: {label: "pointed almond eye, black pupil, white corner", tags: [almond, pointed, cat, narrow]}
+  50: {label: "narrow almond eye with lashes, white sliver", tags: [narrow, almond, lashes, cat]}
+  51: {label: "sharp slanted cat eye with long upper lash", tags: [cat, narrow, angled-up, lashes]}
+  52: {label: "flat almond eye with lashes on both sides", tags: [narrow, lashes, almond, flat]}
+  53: {label: "heavy dark lid sweeping over white eye", tags: [heavy-lid, half-closed, sleepy, angled]}
+  54: {label: "angular boxy eye with round pupil", tags: [boxy, angular, round, outlined]}
+  55: {label: "slanted angular eye, thick brow-like top", tags: [angry, angled, heavy-lid, angular]}
+  56: {label: "almond eye with vertical slit pupil and lashes", tags: [cat, slit, lashes, almond]}
+  57: {label: "wide flat slanted slits with thick upper edge", tags: [narrow, slit, angry, wide, flat]}
+  58: {label: "narrow pointed slanted eyes, sly, black", tags: [narrow, slit, sly, angled]}
+  59: {label: "two tiny dots, very small", tags: [dot, tiny, small-pupil, minimal]}
+  60: {label: "two medium solid black dots", tags: [dot, round, solid, minimal]}
+  61: {label: "round black dots with single lash flick", tags: [dot, round, lashes, cute]}
+  62: {label: "small solid black ovals", tags: [dot, oval, small, solid]}
+  63: {label: "small solid half-dome shapes", tags: [dome, half-closed, solid, small]}
+  64: {label: "thick arched closed eyes with lash flicks", tags: [happy-closed, lashes, arched, thick]}
+  65: {label: "two short stacked dashes per eye", tags: [dash, minimal, narrow, thin]}
+  66: {label: "single thin short horizontal dash", tags: [dash, flat, minimal, closed]}
+  67: {label: "flat bar with small downward tick", tags: [flat, bar, heavy-lid, tick]}
+  68: {label: "thin gentle downward arc, sleepy closed", tags: [closed, sleepy, thin, curved]}
+  69: {label: "thin dashed line with small slanted ticks", tags: [closed, thin, lashes, tired]}
+  70: {label: "thin U-shaped curve, happy closed eyes", tags: [happy-closed, smile, thin, curved]}
+  71: {label: "closed arch eyes with lash flicks", tags: [happy-closed, lashes, arched, thin]}
+  72: {label: "angle-bracket chevron eyes pointing inward", tags: [chevron, squint, happy-closed, anime]}
+  73: {label: "outlined triangle eyes with small pupil", tags: [triangle, angular, small-pupil, outlined]}
+  74: {label: "big white round eyes with dot pupil and lashes", tags: [round, wide, lashes, small-pupil, staring]}
+  75: {label: "plain white circle eyes, no pupil", tags: [round, white, blank, wide]}
+eyelashes_upper:
+  0: {label: "none, plain eyes without upper lashes", tags: [none]}
+  1: {label: "none visible, plain eyes (identical to default)", tags: [none, plain]}
+  2: {label: "none visible, plain eyes (identical to default)", tags: [none, plain]}
+  3: {label: "small single flick lash on outer top corner", tags: [lashes, small, flick, subtle]}
+  4: {label: "cluster of three upward lashes at outer corner", tags: [lashes, multiple, flick, feminine]}
+  5: {label: "single bold wing lash flaring outward at corner", tags: [lashes, wing, bold, cat]}
+eyelashes_lower:
+  0: {label: "none, plain eyes", tags: [none]}
+  1: {label: "short lashes below outer corner of each eye", tags: [lashes, lower, small, subtle]}
+eyelids:
+  0: {label: "none, plain eyes", tags: [none]}
+  1: {label: "single thin curved line above eye as lid crease", tags: [crease, single, thin]}
+  2: {label: "thin lid arc floating higher above eye, double lid", tags: [crease, double-lid, high, thin]}
+eye_bags:
+  0: {label: "none, plain eyes", tags: [none]}
+  1: {label: "short flat line below each eye", tags: [bags, flat, tired, subtle]}
+  2: {label: "small curved smile line below each eye", tags: [bags, curved, soft, tired]}
+eye_area:
+  0: {label: "none, plain eyes", tags: [none]}
+  1: {label: "green eyeshadow band over each upper lid", tags: [eyeshadow, green, makeup, colour]}
+eye_highlights:
+  0: {label: "plain solid black pupil, no highlight", tags: [none, plain, solid, round]}
+  1: {label: "black pupil with small round white ring highlight", tags: [round, ring, highlight]}
+  2: {label: "pupil with white four-point sparkle star", tags: [sparkle, star, anime, highlight]}
+  3: {label: "pupil with white square highlight", tags: [square, highlight, robotic]}
+  4: {label: "pupil with white triangle highlight", tags: [triangle, highlight, play-icon]}
+  5: {label: "pupil with white diagonal slash highlight", tags: [slash, diagonal, highlight]}
+  6: {label: "pupil with vertical slit highlight, cat-like", tags: [slit, cat, vertical, highlight]}
+  7: {label: "pupil with two white dots, one large one small", tags: [dots, anime, highlight, big-pupil]}
+  8: {label: "pupil with several tiny white sparkles", tags: [sparkle, star, anime, highlight]}
+  9: {label: "large white ring inside pupil with black centre dot", tags: [ring, round, big-pupil, highlight]}
+nose:
+  0: {label: "none", tags: [none]}
+  1: {label: "small angled corner line, pointed to left", tags: [pointed, small, angular]}
+  2: {label: "small open circle ring with highlight", tags: [dot, button, round, small]}
+  3: {label: "long slanted line with small nostril", tags: [long, slanted, pointed, nostrils]}
+  4: {label: "angled hook line with nostril triangle", tags: [hooked, pointed, nostrils, angular]}
+  5: {label: "curved side-profile nose with round tip", tags: [long, curved, button, pointed]}
+  6: {label: "small triangular side nose with flat base", tags: [triangle, pointed, small, hooked]}
+  7: {label: "small V chevron nose", tags: [small, triangle, pointed]}
+  8: {label: "wide U-shaped nose with highlight", tags: [wide, button, round, curved]}
+  9: {label: "shallow wide U arc with highlight", tags: [wide, flat, curved, button]}
+  10: {label: "tall U-shaped nose with round highlight", tags: [button, round, tube, nostrils]}
+  11: {label: "wide wavy nose with nostril bumps", tags: [wide, wavy, nostrils, button]}
+  12: {label: "wide rounded box U nose", tags: [wide, button, round]}
+  13: {label: "small inverted V caret nose", tags: [small, triangle, pointed]}
+  14: {label: "small open ring nose with highlight", tags: [dot, button, round, small]}
+  15: {label: "half-dome nose with flat base", tags: [wide, flat, dome, button]}
+  16: {label: "long nose line down to pointed bulb tip", tags: [long, pointed, hooked, nostrils]}
+  17: {label: "two long parallel lines flaring to nostrils", tags: [long, tube, wide, nostrils]}
+  18: {label: "two vertical lines on wide rounded base", tags: [long, tube, wide, nostrils]}
+  19: {label: "single long tube line with rounded bottom", tags: [long, tube, button]}
+  20: {label: "bulbous nose with nostril wings and tip", tags: [wide, nostrils, button, round]}
+  21: {label: "teardrop outline with tall highlight", tags: [long, tube, button, round]}
+  22: {label: "shield-shaped nose with shaded underside", tags: [wide, shield, pointed, nostrils]}
+  23: {label: "open-top rounded tube nose with highlight", tags: [tube, long, wide, button]}
+  24: {label: "large circle outline with highlight", tags: [round, wide, button, dot]}
+  25: {label: "small solid black narrow triangle, slanted", tags: [triangle, pointed, small, dot]}
+  26: {label: "small solid black oval dot", tags: [dot, round, small, button]}
+  27: {label: "tiny solid black triangle pointing up", tags: [triangle, small, dot, pointed]}
+  28: {label: "small solid black triangle pointing down", tags: [triangle, small, dot, pointed]}
+  29: {label: "two tiny black nostril dots", tags: [dot, nostrils, small, subtle]}
+  30: {label: "two tiny black angled nostril marks", tags: [nostrils, small, subtle, angular]}
+  31: {label: "two small open-circle nostrils facing each other", tags: [nostrils, round, small, wide]}
+mouth:
+  0: {label: "none", tags: [none]}
+  1: {label: "short flat horizontal line", tags: [flat, thin, neutral, short]}
+  2: {label: "short shallow smile curve", tags: [smile, thin, short, subtle]}
+  3: {label: "flat line with angled ends, slight smile", tags: [flat, smile, thin, angular]}
+  4: {label: "wide thick smile curve", tags: [smile, wide, thick]}
+  5: {label: "wide smile with upturned cheek lines at ends", tags: [smile, wide, thin, happy]}
+  6: {label: "flat line with bracketed ends and chin dash", tags: [flat, thin, chin-line, neutral]}
+  7: {label: "line curving up on right, smirk", tags: [smirk, thin, flat, asymmetric]}
+  8: {label: "V-shaped wide frown-smile pointing down", tags: [thin, wide, v-shape, smile]}
+  9: {label: "thin wavy line", tags: [wavy, thin, wide, uneasy]}
+  10: {label: "small cat mouth with white open centre", tags: [open, teeth, cat, wavy]}
+  11: {label: "short thick line with upturned ends, pursed", tags: [smile, thin, short, pursed]}
+  12: {label: "straight line with bracket ends, tight", tags: [flat, thin, wide, brackets]}
+  13: {label: "straight line with tall bracket sides, grim", tags: [flat, wide, brackets, thin]}
+  14: {label: "thin arched frown curve", tags: [frown, thin, curved, sad]}
+  15: {label: "squared trapezoid frown line", tags: [frown, thin, angular, wide]}
+  16: {label: "thin inverted V, mild frown", tags: [frown, thin, angular, wide]}
+  17: {label: "thin cupid-bow wavy line, slight frown", tags: [thin, wavy, frown, smirk]}
+  18: {label: "thin wavy squiggle line", tags: [wavy, thin, wide, uneasy]}
+  19: {label: "thin zigzag line", tags: [wavy, zigzag, thin, uneasy]}
+  20: {label: "small orange-red pursed lips", tags: [lips, small, pursed, kiss]}
+  21: {label: "small lips with dark round open centre", tags: [lips, surprised, open, small]}
+  22: {label: "two separate orange lip pads, slightly parted", tags: [lips, open, wide, parted]}
+  23: {label: "thin brown upper lip line only", tags: [lips, thin, flat, neutral]}
+  24: {label: "small full orange lips, soft smile", tags: [lips, smile, small, full]}
+  25: {label: "thin wide orange lips in slight smile", tags: [lips, thin, wide, smile]}
+  26: {label: "small oval orange lips, brown upper", tags: [lips, small, closed, neutral]}
+  27: {label: "full orange lips with cupid bow", tags: [lips, full, cupid-bow, neutral]}
+  28: {label: "wide brown and orange lips with black centre line", tags: [lips, wide, flat, full]}
+  29: {label: "full orange lips with wavy black line, smirk", tags: [lips, smirk, wavy, full]}
+  30: {label: "wide open smile, white teeth, orange lips", tags: [open, smile, teeth, lips, wide]}
+  31: {label: "small black open mouth with white upper teeth", tags: [open, teeth, small, surprised]}
+  32: {label: "small open mouth with teeth, pointed corners", tags: [open, teeth, small, smile]}
+  33: {label: "open black mouth with white upper teeth row", tags: [open, teeth, smile, wide]}
+  34: {label: "wide thin open grin with upper teeth", tags: [open, teeth, wide, smile]}
+  35: {label: "lopsided black mouth with one white tooth", tags: [open, teeth, smirk, asymmetric]}
+  36: {label: "angular open mouth with white teeth block", tags: [open, teeth, wide, smile]}
+  37: {label: "wide open grin with white teeth, black outline", tags: [open, teeth, smile, wide]}
+  38: {label: "wide open mouth with two fangs", tags: [open, teeth, fangs, smile]}
+  39: {label: "wide toothy grin with teeth segments", tags: [teeth, smile, wide, open]}
+  40: {label: "rounded gritted teeth, outlined box mouth", tags: [teeth, gritted, wide, nervous]}
+  41: {label: "oval outlined mouth with gritted teeth lines", tags: [teeth, gritted, oval, open]}
+  42: {label: "gritted bared teeth in wide rounded box", tags: [teeth, gritted, wide, angry]}
+  43: {label: "flat line with two buck teeth", tags: [teeth, buck, flat, cute]}
+  44: {label: "tiny solid black dot mouth", tags: [dot, small, surprised, open]}
+  45: {label: "solid black tongue-like drop, open", tags: [open, surprised, solid, tongue]}
+  46: {label: "solid black wide-open oval mouth", tags: [open, surprised, solid, wide]}
+  47: {label: "short thick solid black rounded line", tags: [flat, thick, short, neutral]}
+  48: {label: "small sideways 3 shape, cat pout", tags: [cat, wavy, small, pout]}
+  49: {label: "black asterisk star shape", tags: [asterisk, star, funny, symbol]}
+  50: {label: "small cat w-shaped mouth", tags: [cat, smile, small, wavy]}
+  51: {label: "small angled L-shaped line", tags: [angular, small, thin, smirk]}
+  52: {label: "short line with downturned right end", tags: [thin, angular, smirk, frown]}
+ears:
+  0: {label: "none, no ears visible", tags: [none]}
+  1: {label: "small rounded ears low on sides of head", tags: [small, round, low]}
+  2: {label: "tiny barely visible bumps at cheek level", tags: [tiny, small, subtle]}
+  3: {label: "medium rounded ears sticking out low", tags: [medium, round, low]}
+  4: {label: "larger pointed ears flaring outward, elf-like", tags: [pointed, large, elf, flared]}
+glasses:
+  0: {label: "none", tags: [none]}
+  1: {label: "small round thin-frame clear lenses, narrow bridge", tags: [round, thin-frame, clear]}
+  2: {label: "round thin-frame clear lenses, slightly larger", tags: [round, thin-frame, clear]}
+  3: {label: "wide oval thin-frame clear lenses", tags: [oval, thin-frame, clear]}
+  4: {label: "wide oval medium-frame clear lenses, pointed outer corners", tags: [oval, cat-eye, clear]}
+  5: {label: "wide oval thick-frame clear lenses", tags: [oval, thick, clear]}
+  6: {label: "aviator clear lenses with double brow bar", tags: [aviator, thin-frame, clear]}
+  7: {label: "rounded-square thin-frame clear lenses", tags: [square, thin-frame, clear]}
+  8: {label: "wide thick top bar, clear lenses, browline style", tags: [browline, thick, square, clear]}
+  9: {label: "squarish thick-frame clear lenses", tags: [square, thick, clear]}
+  10: {label: "short wide rectangular thin-frame clear lenses", tags: [rectangular, thin-frame, clear]}
+  11: {label: "half-frame, only bottom rims shown, wide", tags: [half-frame, rimless, clear]}
+  12: {label: "half-frame, small top-bar with bridge, narrow rims", tags: [half-frame, thin-frame, clear]}
+  13: {label: "thin sweeping top rim, pointed cat-eye, no lower rim", tags: [half-frame, cat-eye, thin-frame]}
+  14: {label: "thick arched top bar with bridge, half-frame", tags: [half-frame, thick, browline]}
+  15: {label: "thin angular triangular cat-eye frames, pointed down", tags: [cat-eye, angular, thin-frame, clear]}
+  16: {label: "wide visor with notch at nose, clear lens", tags: [goggles, visor, wide, clear]}
+  17: {label: "figure-eight single joined rounded lens, thick rim", tags: [goggles, round, joined, thick]}
+  18: {label: "single small round monocle over one eye, right of centre", tags: [monocle, round, thin-frame, clear]}
+  19: {label: "single small round monocle over one eye, left of centre", tags: [monocle, round, thin-frame, clear]}
+  20: {label: "round dark brown tinted lenses, thin frame", tags: [round, sunglasses, tinted, thin-frame]}
+  21: {label: "round-oval dark brown tinted lenses", tags: [round, sunglasses, tinted]}
+  22: {label: "wide oval dark brown tinted lenses", tags: [oval, sunglasses, tinted]}
+  23: {label: "wide oval brown tinted lenses, thick frame", tags: [oval, sunglasses, tinted, thick]}
+  24: {label: "brown tinted wide oval lenses, pointed outer corners, thick", tags: [cat-eye, sunglasses, tinted, thick]}
+  25: {label: "brown tinted aviator sunglasses with brow bar", tags: [aviator, sunglasses, tinted]}
+  26: {label: "rounded-square brown tinted lenses, thick frame", tags: [square, sunglasses, tinted, thick]}
+  27: {label: "brown tinted lenses with thick top bar, browline", tags: [browline, sunglasses, tinted, thick]}
+  28: {label: "squarish brown tinted lenses, thick frame", tags: [square, sunglasses, tinted, thick]}
+  29: {label: "short rectangular brown tinted lenses, thick frame", tags: [rectangular, sunglasses, tinted, thick]}
+  30: {label: "very short wide rectangular brown tinted lenses", tags: [rectangular, sunglasses, tinted, narrow]}
+  31: {label: "short wide brown tinted lenses, thin frame", tags: [rectangular, sunglasses, tinted, thin-frame]}
+  32: {label: "large brown teardrop lenses, pointed outer corners, thin rim", tags: [cat-eye, sunglasses, tinted, oval]}
+  33: {label: "large brown tinted aviator lenses with thick brow bar", tags: [aviator, sunglasses, tinted, thick]}
+  34: {label: "brown tinted angular triangular cat-eye lenses", tags: [cat-eye, angular, sunglasses, tinted]}
+  35: {label: "wide brown tinted visor with nose notch", tags: [goggles, visor, sunglasses, tinted]}
+  36: {label: "figure-eight joined brown tinted lens, thick rim", tags: [goggles, sunglasses, tinted, joined]}
+  37: {label: "single brown tinted round monocle, right of centre", tags: [monocle, round, sunglasses, tinted]}
+  38: {label: "single brown tinted round monocle, left of centre", tags: [monocle, round, sunglasses, tinted]}
+  39: {label: "round black lenses, thin bridge", tags: [round, sunglasses, black]}
+  40: {label: "round-oval black lenses", tags: [round, sunglasses, black]}
+  41: {label: "wide oval black lenses", tags: [oval, sunglasses, black]}
+  42: {label: "wide oval black lenses, thick, lenses nearly joined", tags: [oval, sunglasses, black, thick]}
+  43: {label: "tilted oval black lenses, pointed outer corners", tags: [cat-eye, sunglasses, black]}
+  44: {label: "black aviator sunglasses with brow bar", tags: [aviator, sunglasses, black]}
+  45: {label: "rounded-square black lenses, thick frame", tags: [square, sunglasses, black, thick]}
+  46: {label: "black lenses with thick flat top bar, browline", tags: [browline, sunglasses, black, thick]}
+  47: {label: "squarish black lenses, thick frame", tags: [square, sunglasses, black, thick]}
+  48: {label: "short rectangular black lenses, thick frame", tags: [rectangular, sunglasses, black, thick]}
+  49: {label: "very short wide black lenses, narrow slits", tags: [rectangular, sunglasses, black, narrow]}
+  50: {label: "short wide black lenses, thin frame, slightly curved", tags: [rectangular, sunglasses, black, thin-frame]}
+  51: {label: "black teardrop lenses, pointed outer corners", tags: [cat-eye, sunglasses, black]}
+  52: {label: "large black aviator lenses with brow bar", tags: [aviator, sunglasses, black]}
+  53: {label: "black angular triangular cat-eye lenses", tags: [cat-eye, angular, sunglasses, black]}
+  54: {label: "wide black visor with nose notch", tags: [goggles, visor, sunglasses, black]}
+  55: {label: "figure-eight joined black lens, thick", tags: [goggles, sunglasses, black, joined]}
+  56: {label: "single black round monocle, right of centre", tags: [monocle, round, sunglasses, black]}
+  57: {label: "single black round monocle, left of centre", tags: [monocle, round, sunglasses, black]}
+face_features:
+  0: {label: "none", tags: [none]}
+  1: {label: "two short curved lines between eyebrows, frown lines", tags: [lines, frown, wrinkles, forehead]}
+  2: {label: "faint curved lines at outer eye edges, crow's feet", tags: [wrinkles, lines, crows-feet]}
+  3: {label: "two curved arcs under eyes, bags", tags: [wrinkles, lines, eye-bags]}
+  4: {label: "tiny double dashes at outer eye corners", tags: [lines, wrinkles, crows-feet]}
+  5: {label: "arcs under eyes plus dashes at outer corners", tags: [wrinkles, lines, eye-bags, crows-feet]}
+  6: {label: "soft brown shaded patches around eyes, almond shape", tags: [eyeshadow, shading, dark-circles]}
+  7: {label: "two wavy horizontal lines across forehead", tags: [wrinkles, lines, forehead]}
+  8: {label: "small paired vertical lines at nose bridge, between eyes", tags: [lines, wrinkles, frown]}
+face_features_lower:
+  0: {label: "none", tags: [none]}
+  1: {label: "short faint curved lines beside mouth", tags: [lines, wrinkles, smile-lines]}
+  2: {label: "long curved lines down both sides of mouth, jowls", tags: [wrinkles, lines, smile-lines]}
+  3: {label: "medium curved lines around mouth sides, nasolabial", tags: [wrinkles, lines, smile-lines]}
+  4: {label: "double curved lines each side of mouth", tags: [wrinkles, lines, smile-lines]}
+  5: {label: "wide U-shaped arc lines around chin", tags: [lines, wrinkles, chin, jowls]}
+  6: {label: "two short slanted lines above chin sides", tags: [lines, wrinkles]}
+  7: {label: "two small curved cups beside mouth", tags: [lines, wrinkles, smile-lines]}
+  8: {label: "two larger round cup curves around mouth sides", tags: [lines, wrinkles, smile-lines]}
+  9: {label: "Y-shaped branching lines beside mouth sides", tags: [lines, wrinkles]}
+  10: {label: "single short vertical line on chin centre", tags: [line, chin, cleft]}
+  11: {label: "small smile-shaped curve on chin", tags: [lines, chin, crease]}
+  12: {label: "tiny wavy marks along chin edge", tags: [lines, chin, wrinkles]}
+  13: {label: "small downturned arc under mouth on chin", tags: [lines, chin, crease]}
+  14: {label: "three short vertical dashes on chin", tags: [lines, chin, stubble]}
+facial_hair:
+  0: {label: "none", tags: [none]}
+  1: {label: "faint grey shadow along jaw and chin, light stubble", tags: [stubble, light, jaw]}
+  2: {label: "light grey stubble beard with empty ring around mouth", tags: [stubble, full-beard, light]}
+  3: {label: "soft grey oval stubble patch over chin", tags: [stubble, chin, patch]}
+  4: {label: "small black vertical strip under lip, soul patch", tags: [soul-patch, goatee, chin]}
+  5: {label: "small black rectangular patch on chin", tags: [goatee, chin, patch, solid]}
+  6: {label: "black sideburns running along jaw, chin clear", tags: [sideburns, jaw, chin-strap]}
+  7: {label: "thin black chin-strap along jaw with small chin patch", tags: [chin-strap, goatee, jaw]}
+  8: {label: "chin strap with broken jaw dashes and chin patch", tags: [chin-strap, goatee, sideburns]}
+  9: {label: "thin black chin-strap along jaw with chin patch", tags: [chin-strap, goatee, jaw]}
+  10: {label: "black chin-strap with stubble ring around mouth", tags: [chin-strap, stubble, goatee]}
+  11: {label: "thick black jawline beard with chin patch", tags: [chin-strap, full-beard, thick]}
+  12: {label: "full black beard around mouth, thick jawline", tags: [full-beard, circle-beard, solid]}
+  13: {label: "full black beard with moustache gap around mouth, jagged", tags: [full-beard, circle-beard, solid]}
+  14: {label: "solid black rounded patch covering the chin", tags: [chin, solid, patch]}
+facial_hair_b:
+  0: {label: "none", tags: [none]}
+  1: {label: "tiny black triangular soul patch under lip", tags: [soul-patch, small, chin]}
+  2: {label: "four short vertical black lines, stubble marks", tags: [stubble, lines, small]}
+  3: {label: "fan of thin radial black lines across lower face", tags: [stubble, lines, wide]}
+  4: {label: "two short thin curved eyebrow-like black strokes", tags: [moustache, thin, split]}
+  5: {label: "single thin curved black arc, thin moustache", tags: [moustache, thin, arched]}
+  6: {label: "thin flat black pencil moustache", tags: [moustache, thin, pencil]}
+  7: {label: "thick flat rectangular black moustache", tags: [moustache, thick, rectangular]}
+  8: {label: "small black jagged-bottom moustache", tags: [moustache, small, spiky]}
+  9: {label: "black curled handlebar moustache with upturned tips", tags: [moustache, handlebar, curled]}
+  10: {label: "large solid black domed moustache covering upper lip", tags: [moustache, thick, solid, wide]}
+  11: {label: "wide wavy black moustache, scalloped lower edge", tags: [moustache, wide, wavy, thick]}
+  12: {label: "wide spiky black moustache, jagged edges", tags: [moustache, spiky, thick, wide]}
+  13: {label: "two thin black dashes, split moustache with pointed ends", tags: [moustache, thin, split]}
+  14: {label: "black horseshoe loop from lip down the chin", tags: [horseshoe, moustache, goatee, loop]}
+  15: {label: "thin curved fu manchu strands drooping from lip", tags: [moustache, fu-manchu, thin, long]}
+facial_hair_c:
+  0: {label: "none", tags: [none]}
+  1: {label: "small black diamond patch on chin point", tags: [goatee, small, chin, solid]}
+  2: {label: "small black wedge patch at chin bottom", tags: [goatee, small, chin]}
+  3: {label: "small black rounded patch along bottom of chin", tags: [goatee, chin, patch]}
+  4: {label: "black chin patch with slightly jagged lower edge", tags: [goatee, chin, patch]}
+  5: {label: "wider black chin beard with zigzag top edge", tags: [goatee, wide, spiky]}
+  6: {label: "black chin beard hanging below jaw, zigzag edge", tags: [goatee, long, spiky]}
+  7: {label: "full black beard sideburn to chin, wide, pointed bottom", tags: [full-beard, sideburns, thick]}
+  8: {label: "full black beard from sideburns, rounded bottom", tags: [full-beard, sideburns, thick]}
+  9: {label: "full black beard with pointed jaw corners", tags: [full-beard, sideburns, angular]}
+  10: {label: "full black beard, angular chunky with jagged edges", tags: [full-beard, sideburns, angular, thick]}
+  11: {label: "full black beard with flat curved top, wide", tags: [full-beard, sideburns, thick, wide]}
+  12: {label: "very large black full beard reaching high cheeks", tags: [full-beard, thick, large]}
+  13: {label: "largest black full beard, covers jaw and neck", tags: [full-beard, thick, long, large]}
+mole:
+  0: {label: "none", tags: [none]}
+  1: {label: "single small black dot on left cheek near jaw", tags: [mole, dot, cheek]}
+makeup:
+  0: {label: "none", tags: [none]}
+  1: {label: "light soft peach eyeshadow patches around eyes", tags: [eyeshadow, light, soft]}
+  2: {label: "darker brown eyeshadow patches around eyes", tags: [eyeshadow, dark, brown]}
+  3: {label: "brown eyeshadow arcs just above eyes, like thin brow shading", tags: [eyeshadow, eyeliner, arc]}
+cheeks:
+  0: {label: "none", tags: [none]}
+  1: {label: "faint soft pink blush on cheeks, slanted", tags: [blush, light, soft]}
+  2: {label: "light pink oval blush on cheeks", tags: [blush, light, oval]}
+  3: {label: "pink slanted blush, soft edges, stronger", tags: [blush, pink, soft]}
+  4: {label: "strong bright pink-red oval blush on cheeks", tags: [blush, strong, oval, red]}
+  5: {label: "medium pink soft-edged oval blush", tags: [blush, pink, oval, soft]}
+  6: {label: "tiny brown freckle dots on both cheeks", tags: [freckles, dots, cheek]}
+  7: {label: "freckles on pink oval blush on cheeks", tags: [freckles, blush, dots]}

@@ -1,0 +1,167 @@
+# Face proportions -> creator suggestions: words that pick an option, and slider values.
+
+# How it was calibrated (2026-11-03): 39 portraits from Wikimedia Commons were measured with the
+# app and labelled by eye, and every slider was swept on the console to measure how far one step
+# moves or scales the Mii's part on screen (1280x720; the Mii's face is 259 px wide at eye level).
+#
+# gain: how strongly a face's differences from the average show on the Mii. 1 = to scale (most
+#   people would sit on the defaults, Miis being stylised), 2 = a mild caricature, which reads
+#   as the person more clearly. Per-slider `gain` overrides it.
+gain: 2
+
+# expression: the first matching rule names the photo's expression. Smiles stretch the mouth and
+#   narrow the eyes, so `offsets` correct those measures (from the labelled set: teeth smiles had
+#   mouths 0.12 wider and eyes 0.046 less open than neutral faces), and `skip` drops measures a
+#   smile makes meaningless. The mouth words below use the expression.
+expression:
+  teeth: {when: {teeth: [10, 999], mouthGap: [0.01, 9]}, offsets: {mouthWidth: -0.12, eyeOpenness: 0.046}, skip: [lipFullness]}
+  smile: {when: {mouthLift: [0.055, 9]}, offsets: {mouthWidth: -0.05}}
+  open: {when: {mouthGap: [0.05, 9]}}
+
+# descriptors: pick a word for a feature (first matching rule wins), then map the word to a
+#   0-based option index in `options`. The indices were picked by eye from the console's option
+#   grids on 2026-11-03: a starting point the app pre-selects, not a fact about the game.
+#   On the labelled set, face-shape and nose words from landmarks were only a little better than
+#   always guessing the commonest answer, so they only fire for clear cases.
+descriptors:
+  # Face shape: faceAspect for round and long, then jawTaper (how wide the outline stays near the
+  # chin, compared on the console's 16 face-shape icons and the labelled set: tapered chins sat
+  # below 0.43, square jaws above 0.52; population median 0.47).
+  face_shape:
+    rules:
+      - {label: round, when: {faceAspect: [0.88, 9], jawTaper: [0, 0.5]}}
+      - {label: round with a broad jaw, when: {faceAspect: [0.88, 9]}}
+      - {label: long with a pointed chin, when: {faceAspect: [0, 0.79], jawTaper: [0, 0.43]}}
+      - {label: long with a square jaw, when: {faceAspect: [0, 0.79], jawTaper: [0.52, 9]}}
+      - {label: long, when: {faceAspect: [0, 0.79]}}
+      - {label: square, when: {jawTaper: [0.52, 9]}}
+      - {label: square, when: {jawAngle: [118, 180], jawWidthRatio: [0.83, 9]}}
+      - {label: pointed, when: {jawTaper: [0, 0.42]}}
+      - {label: oval}
+    options: {round: 2, round with a broad jaw: 5, long with a pointed chin: 14, long with a square jaw: 11, long: 10, square: 9, pointed: 1, oval: 3}
+  # Eyes: built on six faces on the Switch on 2026-11-05 with 12 plain shapes each, and judged beside the photos by
+  # me and separately in a blind check. 22, the soft half-moon, suited most people. 24 looks too big on most, but suits
+  # eyes that are really wide open. 23 has a small wing, so it only goes with lipstick (lipRed only fired on women in
+  # testing); lashes are otherwise left to you. 21 has lashes, and 32 and 44 stare; 30, 49 and 58 look hostile. 53 is
+  # heavy, kept for clearly downturned eyes. A photo's eye tilt goes on the rotation slider, not on the shape.
+  eyes:
+    rules:
+      - {label: wide open, when: {eyeOpenness: [0.40, 9]}}
+      - {label: downturned, when: {eyeTilt: [-90, 1]}}
+      - {label: winged, when: {lipRed: [10.5, 99]}}
+      - {label: soft}
+    options: {wide open: 24, downturned: 53, winged: 23, soft: 22}
+  # Nose: also built on six faces with 14 shapes on 2026-11-05. The wide curves (8, 9, 15) read as a second mouth,
+  # 22 is oversized and 7 looks like a moustache. 10 suits broad noses, and 5 and 2 are small single strokes that sit
+  # quietly. Nose length made no clear difference, and the sliders already make a long nose longer.
+  nose:
+    rules:
+      - {label: wide, when: {noseWidth: [0.34, 9]}}
+      - {label: small, when: {noseWidth: [0, 0.28]}}
+      - {label: medium}
+    options: {wide: 10, small: 2, medium: 5}
+  # Brows: browWeight (thickness x contrast) separated thin, medium and thick on the labelled set
+  # (means 1.2, 2.0, 2.7). browArch picks the shape; the landmarks only roughly follow the brow, so
+  # it only splits arched from flatter ones. 15 and 9, the old flatter ones, slope down to the nose and
+  # made people scowl.
+  eyebrows:
+    rules:
+      - {label: thick arched, when: {browWeight: [2.45, 99], browArch: [0.155, 9]}}
+      - {label: thick, when: {browWeight: [2.45, 99]}}
+      - {label: thin, when: {browWeight: [0, 1.25]}}
+      - {label: medium arched, when: {browArch: [0.155, 9]}}
+      - {label: medium}
+    options: {thick arched: 14, thick: 19, medium arched: 4, medium: 10, thin: 1}
+  # Ears: small plain ones. Option 0 has no ears at all, which looks odd on a bald head.
+  ears:
+    rules:
+      - {label: small}
+    options: {small: 1}
+  # Glasses, from lines across the places a frame goes. Fitted by eye on 137 portraits on 2026-11-04.
+  # A strong line means a thick frame, set to black; anything else gets a thin dark grey frame. Sunglasses
+  # and the frame's shape are left to you.
+  glasses:
+    rules:
+      - {label: thick frame, when: {glassesPeak: [30, 999]}}
+      - {label: thin frame, when: {glassesPeak: [11, 999]}}
+      - {label: thin frame, when: {glassesBridge: [25, 999]}}
+      - {label: none}
+    options: {thick frame: 9, thin frame: 7, none: 0}
+  # Facial hair, fitted by eye on 55 portraits on 2026-11-04, 12 of them with facial hair. Hair is less
+  # colourful than skin and shadow isn't, which is what separates a moustache from the shadow under
+  # a nose. Dark and grey beards both go on tab C (beard) and B (moustache), a goatee on C and B,
+  # and light stubble on A. The colour comes from the moustache or chin, not the hair on the head.
+  facial_hair_c:
+    rules:
+      - {label: full beard, when: {beardJawTexture: [1.75, 99], beardJawChroma: [8, 999]}}
+      - {label: full beard, when: {beardJawChroma: [20, 999]}}
+      - {label: goatee, when: {beardChinChroma: [15, 999]}}
+      - {label: none}
+    options: {full beard: 7, goatee: 5, none: 0}
+  facial_hair_b:
+    rules:
+      - {label: moustache, when: {beardJawTexture: [1.75, 99], beardJawChroma: [8, 999]}}
+      - {label: moustache, when: {beardJawChroma: [20, 999]}}
+      - {label: moustache, when: {beardChinChroma: [15, 999]}}
+      - {label: moustache, when: {beardBandChroma: [9.8, 999]}}
+      - {label: moustache, when: {beardBandDark: [12, 999], beardBandChroma: [3, 999], beardBandSide: [13, 999], mouthLift: [-9, 0.15]}}
+      - {label: moustache, when: {beardBandDark: [12, 999], beardBandChroma: [8, 999], mouthLift: [-9, 0.15]}}
+      - {label: none}
+    options: {moustache: 7, none: 0}
+  facial_hair:
+    rules:
+      - {label: none (full beard on C), when: {beardJawTexture: [1.75, 99], beardJawChroma: [8, 999]}}
+      - {label: none (full beard on C), when: {beardJawChroma: [20, 999]}}
+      - {label: stubble, when: {beardJawTexture: [1.75, 99], beardJawChroma: [4, 999]}}
+      - {label: none}
+    options: {none (full beard on C): 0, stubble: 2, none: 0}
+  # Lips redder than the cheeks by 10.5 or more: nearly all lipstick, seen on 176 portraits sorted by this
+  # measure on 2026-11-05. The line parts ignore colour, so lipstick needs a part with coloured lips.
+  # Dark or plum lipstick on darker skin mostly falls below it and gets the plain mouths.
+  mouth:
+    rules:
+      - {label: lips and teeth, when: {expression: teeth, lipRed: [10.5, 99]}}
+      - {label: lips smiling, when: {lipRed: [10.5, 99], mouthLift: [0.03, 9]}}
+      - {label: lips, when: {lipRed: [10.5, 99]}}
+      - {label: smiling with teeth, when: {expression: teeth}}
+      - {label: smiling, when: {expression: smile}}
+      - {label: open, when: {expression: open}}
+      - {label: full lips, when: {lipFullness: [0.37, 9]}}
+      - {label: neutral}
+    options: {lips and teeth: 30, lips smiling: 24, lips: 26, smiling with teeth: 34, smiling: 4, open: 31, full lips: 27, neutral: 1}
+
+# sliders (feature.slider): `mean` is the labelled set's average (after the expression
+#   correction); unit_px is the Mii's face in screen pixels for the measure's unit (259 wide; 309
+#   high for measures over face height, i.e. 259 / the average width/height 0.837); step_px or
+#   step_rel is what one step does on the console. invert: the measure grows downwards.
+sliders:
+  eyes.spacing: {from: eyeSpacing, mean: 0.2416, unit_px: 259, step_px: 13.4}
+  eyes.size: {from: eyeSize, mean: 0.1963, step_rel: 0.16}
+  eyes.vertical: {from: eyeHeight, mean: 0.3027, unit_px: 309, step_px: 8.1, invert: true}
+  # part_steps: some parts are already bigger than the usual one, so the slider shouldn't enlarge them again. From the
+  # catalogue pictures, nose 10 is 1.5 times as wide as nose 5 and eyes 24 are 1.2 times as tall as eyes 22. Stepped
+  # down on the console, two steps looked right on each: at the full size, nose 10 reads as a ring and eyes 24 stare.
+  eyes.stretch: {from: eyeOpenness, mean: 0.3139, step_rel: 0.124, part_steps: {24: -2}}
+  eyes.rotation: {from: eyeTilt, mean: 4.92, unit_px: 1, step_px: 13, gain: 1}  # degrees; 13 per step, too coarse to exaggerate
+  # Brows sit at an absolute height in the game, so they follow the eyes' move too.
+  eyebrows.vertical: {from: browHeight, mean: 0.1267, unit_px: 309, step_px: 7.0, follow: eyes.vertical}
+  eyebrows.spacing: {from: browGap, mean: 0.2099, unit_px: 259, step_px: 13.0}
+  eyebrows.stretch: {from: browThickness, mean: 0.0387, step_rel: 0.11, gain: 0.7}
+  nose.vertical: {from: noseLength, mean: 0.2952, unit_px: 309, step_px: 7.1, invert: true}  # longer nose -> sits lower
+  nose.size: {from: noseWidth, mean: 0.3095, step_rel: 0.165, part_steps: {10: -2}}
+  mouth.vertical: {from: mouthHeight, mean: 0.7261, unit_px: 309, step_px: 8.1, invert: true}
+  mouth.size: {from: mouthWidth, mean: 0.367, step_rel: 0.159}
+  mouth.stretch: {from: lipFullness, mean: 0.3086, step_rel: 0.14, gain: 0.7}
+
+# mole: where a mole clicked on the photo goes on the Mii. Measured on the console 2026-11-03:
+#   the mole's screen position is x = x0 + x_step * horizontal, y = y0 - y_step * vertical, and
+#   `face` is the Mii's face on the same screen (midline, half width at eye level, eye line and
+#   mouth line, in screen pixels). The photo point is placed at the same spot relative to the eyes,
+#   mouth and face width. The Mii's eye and mouth heights change with their sliders, so treat it
+#   as a starting point.
+mole:
+  x0: 180
+  x_step: 13.25
+  y0: 557
+  y_step: 7.9
+  face: {centre_x: 288, half_width: 118, eye_y: 408, mouth_y: 517}

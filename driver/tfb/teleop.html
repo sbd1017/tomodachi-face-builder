@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFB Teleop</title>
+<style>
+  :root { --bg:#111317; --panel:#1b1e24; --line:#2a2f38; --text:#e6e8ec; --muted:#9097a3; --accent:#6cc4ff; --rec:#ff5d5d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 300px; gap:16px; padding:16px; max-width:1500px; margin:0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .screen { position:relative; background:#000; border:1px solid var(--line); border-radius:8px; overflow:hidden; aspect-ratio:16/9; }
+  .screen img { width:100%; height:100%; object-fit:contain; display:block; cursor:crosshair; }
+  .screen .empty { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); }
+  .marker { position:absolute; width:14px; height:14px; border:2px solid var(--accent); border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; display:none; }
+  aside { display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  h2 { margin:0 0 8px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  #status { white-space:pre-wrap; }
+  #error { color:var(--rec); white-space:pre-wrap; }
+  .rec { color:var(--rec); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td { padding:2px 0; } td:first-child { color:var(--muted); width:55%; }
+  kbd { background:#262a32; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font:12px ui-monospace, monospace; }
+  .pad { display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; }
+  button { background:#262a32; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 0; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  .swatch { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; border:1px solid var(--line); margin-right:6px; }
+  code { font:12px ui-monospace, monospace; color:var(--accent); }
+  #history { font:12px ui-monospace, monospace; color:var(--muted); word-break:break-word; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="screen" id="screen">
+      <img id="shot" alt="Switch screen">
+      <div class="empty" id="empty">Waiting for a screenshot…</div>
+      <div class="marker" id="marker"></div>
+    </div>
+    <p style="color:var(--muted)">Last shot: <span id="age">–</span>. <kbd>Space</kbd> refreshes now. Click the image to read a position and colour.</p>
+  </section>
+  <aside>
+    <div class="card"><h2>Wizard</h2><div id="status"></div><div id="error"></div><div id="rec"></div></div>
+    <div class="card"><h2>Last click</h2><div id="click">–</div></div>
+    <div class="card">
+      <h2>Keys</h2>
+      <table>
+        <tr><td>D-pad</td><td><kbd>←↑→↓</kbd> / <kbd>WASD</kbd></td></tr>
+        <tr><td>A / B</td><td><kbd>K</kbd> or <kbd>Enter</kbd> / <kbd>J</kbd> or <kbd>⌫</kbd></td></tr>
+        <tr><td>X / Y</td><td><kbd>I</kbd> / <kbd>U</kbd></td></tr>
+        <tr><td>L / R</td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+        <tr><td>ZL / ZR</td><td><kbd>Z</kbd> / <kbd>C</kbd></td></tr>
+        <tr><td>+ / −</td><td><kbd>=</kbd> / <kbd>-</kbd></td></tr>
+        <tr><td>Home</td><td><kbd>H</kbd></td></tr>
+        <tr><td>Reconnect controller</td><td><kbd>G</kbd></td></tr>
+        <tr><td>Left stick nudge</td><td><kbd>⇧</kbd>+arrows</td></tr>
+        <tr><td>Right stick nudge</td><td><kbd>⌥</kbd>+arrows</td></tr>
+        <tr><td>Hold last D-pad 1 s</td><td><kbd>⇧</kbd>+<kbd>WASD</kbd></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Buttons</h2>
+      <div class="pad">
+        <button data-t="ZL">ZL</button><button data-t="L">L</button><button data-t="R">R</button><button data-t="ZR">ZR</button>
+        <button data-t="MINUS">−</button><button data-t="DUP">↑</button><button data-t="X">X</button><button data-t="PLUS">+</button>
+        <button data-t="DLEFT">←</button><button data-t="DRIGHT">→</button><button data-t="Y">Y</button><button data-t="A">A</button>
+        <button data-t="HOME">Home</button><button data-t="DDOWN">↓</button><button data-t="B">B</button><button data-t="CAPTURE">Cap</button>
+      </div>
+    </div>
+    <div class="card"><h2>Sent</h2><div id="history"></div></div>
+  </aside>
+</main>
+<script>
+const KEYS = {
+  ArrowUp:"DUP", ArrowDown:"DDOWN", ArrowLeft:"DLEFT", ArrowRight:"DRIGHT",
+  w:"DUP", s:"DDOWN", a:"DLEFT", d:"DRIGHT",
+  k:"A", Enter:"A", j:"B", Backspace:"B", i:"X", u:"Y",
+  q:"L", e:"R", z:"ZL", c:"ZR", "=":"PLUS", "+":"PLUS", "-":"MINUS", h:"HOME",
+};
+const STICK = { ArrowUp:[0,32767], ArrowDown:[0,-32768], ArrowLeft:[-32768,0], ArrowRight:[32767,0] };
+const HOLD = { W:"DUP", S:"DDOWN", A:"DLEFT", D:"DRIGHT" };
+let queue = Promise.resolve();
+function send(token) {
+  queue = queue.then(() => fetch("/input", {method:"POST", body: JSON.stringify({token})})
+    .then(r => r.json()).then(j => { if (!j.ok) showError(j.error); }).catch(e => showError(String(e))));
+}
+function showError(msg) { document.getElementById("error").textContent = msg || ""; }
+document.addEventListener("keydown", (ev) => {
+  if (ev.metaKey || ev.ctrlKey) return;
+  if (ev.key === " ") { fetch("/refresh", {method:"POST", body:"{}"}); ev.preventDefault(); return; }
+  if (ev.key === "g" || ev.key === "G") { queue = queue.then(() => fetch("/reattach", {method:"POST", body:"{}"})); ev.preventDefault(); return; }
+  if (ev.shiftKey && STICK[ev.key]) { const [x,y] = STICK[ev.key]; send(`stick:LEFT:${x}:${y}:0.15`); ev.preventDefault(); return; }
+  if (ev.altKey && STICK[ev.key]) { const [x,y] = STICK[ev.key]; send(`stick:RIGHT:${x}:${y}:0.15`); ev.preventDefault(); return; }
+  if (ev.shiftKey && HOLD[ev.key]) { send(`hold:${HOLD[ev.key]}:1.0`); ev.preventDefault(); return; }
+  const key = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
+  const t = KEYS[key];
+  if (t) { send(t); ev.preventDefault(); }
+});
+document.querySelectorAll("button[data-t]").forEach(b => b.addEventListener("click", () => send(b.dataset.t)));
+
+const img = document.getElementById("shot");
+img.addEventListener("click", (ev) => {
+  const r = img.getBoundingClientRect();
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  const scale = Math.min(r.width / nw, r.height / nh);
+  const ox = (r.width - nw * scale) / 2, oy = (r.height - nh * scale) / 2;
+  const x = Math.round((ev.clientX - r.left - ox) / scale), y = Math.round((ev.clientY - r.top - oy) / scale);
+  if (x < 0 || y < 0 || x >= nw || y >= nh) return;
+  const m = document.getElementById("marker");
+  m.style.left = (ev.clientX - r.left) + "px"; m.style.top = (ev.clientY - r.top) + "px"; m.style.display = "block";
+  fetch("/click", {method:"POST", body: JSON.stringify({x, y})}).then(r => r.json()).then(renderClick);
+});
+function renderClick(c) {
+  if (!c) return;
+  document.getElementById("click").innerHTML = `<span class="swatch" style="background:${c.hex}"></span><code>x=${c.x} y=${c.y}</code> <code>${c.hex}</code>`;
+}
+let lastShot = 0;
+async function tick() {
+  try {
+    const s = await (await fetch("/state")).json();
+    document.getElementById("status").textContent = s.status;
+    if (s.error) showError(s.error);
+    document.getElementById("rec").innerHTML = s.recording ? `<p class="rec">● Recording: ${s.recording.join(" ") || "(nothing yet)"}</p>` : "";
+    document.getElementById("history").textContent = s.history.join(" ");
+    if (s.shot_time && s.shot_time !== lastShot) {
+      lastShot = s.shot_time;
+      img.src = "/screen.jpg?t=" + s.shot_time;
+      document.getElementById("empty").style.display = "none";
+    }
+    if (s.shot_time) document.getElementById("age").textContent = Math.max(0, Math.round(Date.now()/1000 - s.shot_time)) + " s ago";
+  } catch (e) { showError("Lost contact with tfb (is it still running?)"); }
+  setTimeout(tick, 400);
+}
+tick();
+</script>
+</body>
+</html>

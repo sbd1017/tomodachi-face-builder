@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "name": "Alex",
+  "nickname": "Al",
+  "subject_type": "person",
+  "mode": "person",
+  "created": "2026-10-30T12:00:00Z",
+  "birthday": {
+    "month": 3,
+    "day": 14
+  },
+  "samples": {
+    "skin": {
+      "hex": "#e6b498",
+      "source": "auto",
+      "photo": 0,
+      "x": 312,
+      "y": 418,
+      "radius": 7
+    },
+    "hair": {
+      "hex": "#3a2618",
+      "source": "manual",
+      "photo": 0,
+      "x": 330,
+      "y": 140,
+      "radius": 9
+    },
+    "eyes": {
+      "hex": "#4a2f1d",
+      "source": "auto",
+      "photo": 0
+    },
+    "lips": {
+      "hex": "#c06a63",
+      "source": "auto",
+      "photo": 0
+    }
+  },
+  "features": {
+    "face_shape": {
+      "option": 4,
+      "source": "manual"
+    },
+    "skin": {
+      "colour": {
+        "hex": "#e6b498",
+        "palette_index": 102
+      },
+      "source": "auto"
+    },
+    "hair": {
+      "option": 37,
+      "colour": {
+        "hex": "#3a2618",
+        "palette_index": 91
+      },
+      "source": "manual"
+    },
+    "eyebrows": {
+      "option": 6,
+      "colour": {
+        "hex": "#3a2618",
+        "palette_index": 91
+      },
+      "sliders": {
+        "vertical": 7
+      }
+    },
+    "eyes": {
+      "option": 12,
+      "colour": {
+        "hex": "#4a2f1d",
+        "palette_index": 91
+      },
+      "sliders": {
+        "spacing": 6,
+        "size": 5,
+        "vertical": 9
+      }
+    },
+    "nose": {
+      "option": 3,
+      "sliders": {
+        "size": 7
+      }
+    },
+    "mouth": {
+      "option": 9,
+      "colour": {
+        "hex": "#c06a63",
+        "palette_index": 61
+      },
+      "sliders": {
+        "size": 8
+      }
+    },
+    "glasses": {
+      "option": 2,
+      "note": "Thin black frames; check the frame colour"
+    }
+  },
+  "body": {
+    "height": 60,
+    "build": 45
+  },
+  "voice": {
+    "pitch": 5,
+    "speed": 6,
+    "depth": 5,
+    "rise_fall": 5
+  },
+  "personality": {
+    "sliders": {
+      "movement": 6,
+      "speech": 5,
+      "energy": 5,
+      "thinking": 5,
+      "overall": 4
+    },
+    "type": "energetic_bubbly",
+    "group": "energetic"
+  },
+  "notes": "Example spec for tests: option numbers are illustrative, not checked against the game."
+}

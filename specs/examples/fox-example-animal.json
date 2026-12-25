@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "name": "Rusty",
+  "subject_type": "animal",
+  "mode": "animal",
+  "animal_preset": "fox",
+  "created": "2026-10-30T12:00:00Z",
+  "samples": {
+    "fur_primary": {
+      "hex": "#d4652a",
+      "source": "manual",
+      "photo": 0,
+      "x": 410,
+      "y": 260,
+      "radius": 9
+    },
+    "fur_secondary": {
+      "hex": "#f6efe4",
+      "source": "manual",
+      "photo": 0,
+      "x": 400,
+      "y": 520,
+      "radius": 9
+    },
+    "fur_markings": {
+      "hex": "#2b211c",
+      "source": "preset"
+    },
+    "nose": {
+      "hex": "#1f1a18",
+      "source": "preset"
+    },
+    "eye_colour": {
+      "hex": "#b8861c",
+      "source": "preset"
+    }
+  },
+  "features": {
+    "face_shape": {
+      "option": 11,
+      "source": "manual",
+      "note": "Most pointed chin"
+    },
+    "skin": {
+      "colour": {
+        "hex": "#d4652a",
+        "palette_index": 108
+      },
+      "source": "preset"
+    },
+    "hair": {
+      "option": 120,
+      "colour": {
+        "hex": "#d4652a",
+        "palette_index": 59
+      },
+      "note": "Two-tuft style as ears"
+    },
+    "eyebrows": {
+      "colour": {
+        "hex": "#2b211c",
+        "palette_index": 80
+      }
+    },
+    "eyes": {
+      "option": 30,
+      "colour": {
+        "hex": "#b8861c",
+        "palette_index": 21
+      },
+      "sliders": {
+        "rotation": 5
+      }
+    },
+    "nose": {
+      "skip": true,
+      "note": "Painted on instead"
+    },
+    "mouth": {
+      "option": 2
+    }
+  },
+  "face_paint": {
+    "enabled": true,
+    "layers": [
+      {
+        "kind": "muzzle_patch",
+        "tool": "fill/shape",
+        "colour": {
+          "hex": "#f6efe4",
+          "palette_index": 0
+        },
+        "description": "White cheeks and muzzle, pointed upwards towards the eyes on each side",
+        "x": 0.5,
+        "y": 0.68,
+        "size": 0.55
+      },
+      {
+        "kind": "eye_mask",
+        "tool": "pen",
+        "colour": {
+          "hex": "#2b211c",
+          "palette_index": 80
+        },
+        "description": "Thin dark line from the inner eye down to the nose (tear marks)",
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.3
+      },
+      {
+        "kind": "nose",
+        "tool": "fill/shape",
+        "colour": {
+          "hex": "#1f1a18",
+          "palette_index": 80
+        },
+        "description": "Small black nose at the tip of the muzzle",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 0.08
+      }
+    ]
+  },
+  "voice": {
+    "pitch": 5,
+    "speed": 8,
+    "depth": 5,
+    "rise_fall": 5
+  },
+  "personality": {
+    "sliders": {
+      "movement": 7,
+      "speech": 6,
+      "energy": 6,
+      "thinking": 7,
+      "overall": 7
+    },
+    "type": "energetic_adventurer",
+    "group": "energetic"
+  },
+  "notes": "Example spec for tests. Paint the face after the automated part."
+}

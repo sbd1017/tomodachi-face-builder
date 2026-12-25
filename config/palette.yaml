@@ -1,0 +1,191 @@
+# The game's colours, sampled from the console's screenshots on 2026-11-03 (JPEG, so within a
+# few units of the true values). Format reference: docs/menu-map.md (Palettes).
+#
+# palette_index 0-99: the shared 10x10 colour grid, row by row (row = index // 10, col = index % 10).
+# palette_index 100+: a category's own presets (100 = the first). Only skin has presets that
+# aren't also in the grid; the hair, eyebrow, eye and mouth presets are shortcuts to grid colours.
+
+meta:
+  mode: palette
+  sampled: 2026-11-03
+
+palettes:
+  grid:
+    calibrated: true
+    source: hair palette screen, 10x10 grid
+    entries:
+      - {index: 0, hex: "#ffffff", row: 0, col: 0}
+      - {index: 1, hex: "#e6cfb0", row: 0, col: 1}
+      - {index: 2, hex: "#fbf89b", row: 0, col: 2}
+      - {index: 3, hex: "#d7fa9c", row: 0, col: 3}
+      - {index: 4, hex: "#bcf1a9", row: 0, col: 4}
+      - {index: 5, hex: "#88e5b6", row: 0, col: 5}
+      - {index: 6, hex: "#a1e4ff", row: 0, col: 6}
+      - {index: 7, hex: "#d3c4ed", row: 0, col: 7}
+      - {index: 8, hex: "#fec8d6", row: 0, col: 8}
+      - {index: 9, hex: "#febfb8", row: 0, col: 9}
+      - {index: 10, hex: "#dbd7ce", row: 1, col: 0}
+      - {index: 11, hex: "#e7bb7a", row: 1, col: 1}
+      - {index: 12, hex: "#f6eb9b", row: 1, col: 2}
+      - {index: 13, hex: "#d5e783", row: 1, col: 3}
+      - {index: 14, hex: "#97de7e", row: 1, col: 4}
+      - {index: 15, hex: "#7fd4bd", row: 1, col: 5}
+      - {index: 16, hex: "#7ac5dc", row: 1, col: 6}
+      - {index: 17, hex: "#efbdfa", row: 1, col: 7}
+      - {index: 18, hex: "#fcacc7", row: 1, col: 8}
+      - {index: 19, hex: "#ffa5a4", row: 1, col: 9}
+      - {index: 20, hex: "#bdbdbb", row: 2, col: 0}
+      - {index: 21, hex: "#cfa048", row: 2, col: 1}
+      - {index: 22, hex: "#fde348", row: 2, col: 2}
+      - {index: 23, hex: "#d6d970", row: 2, col: 3}
+      - {index: 24, hex: "#9fe143", row: 2, col: 4}
+      - {index: 25, hex: "#63c787", row: 2, col: 5}
+      - {index: 26, hex: "#83befa", row: 2, col: 6}
+      - {index: 27, hex: "#c4ade5", row: 2, col: 7}
+      - {index: 28, hex: "#fa7495", row: 2, col: 8}
+      - {index: 29, hex: "#ff7366", row: 2, col: 9}
+      - {index: 30, hex: "#9b9b9b", row: 3, col: 0}
+      - {index: 31, hex: "#d09b69", row: 3, col: 1}
+      - {index: 32, hex: "#f9df82", row: 3, col: 2}
+      - {index: 33, hex: "#d9cd83", row: 3, col: 3}
+      - {index: 34, hex: "#92bf0c", row: 3, col: 4}
+      - {index: 35, hex: "#79c49d", row: 3, col: 5}
+      - {index: 36, hex: "#56b4f1", row: 3, col: 6}
+      - {index: 37, hex: "#bf83cb", row: 3, col: 7}
+      - {index: 38, hex: "#c7556e", row: 3, col: 8}
+      - {index: 39, hex: "#f54949", row: 3, col: 9}
+      - {index: 40, hex: "#787880", row: 4, col: 0}
+      - {index: 41, hex: "#a85f00", row: 4, col: 1}
+      - {index: 42, hex: "#ffc28b", row: 4, col: 2}
+      - {index: 43, hex: "#cdbf38", row: 4, col: 3}
+      - {index: 44, hex: "#4bad1c", row: 4, col: 4}
+      - {index: 45, hex: "#4fafae", row: 4, col: 5}
+      - {index: 46, hex: "#8aa6fa", row: 4, col: 6}
+      - {index: 47, hex: "#a793c8", row: 4, col: 7}
+      - {index: 48, hex: "#b05380", row: 4, col: 8}
+      - {index: 49, hex: "#f10d0c", row: 4, col: 9}
+      - {index: 50, hex: "#786f66", row: 5, col: 0}
+      - {index: 51, hex: "#a74d1b", row: 5, col: 1}
+      - {index: 52, hex: "#ff960c", row: 5, col: 2}
+      - {index: 53, hex: "#cdb987", row: 5, col: 3}
+      - {index: 54, hex: "#34996f", row: 5, col: 4}
+      - {index: 55, hex: "#327e8b", row: 5, col: 5}
+      - {index: 56, hex: "#2982d4", row: 5, col: 6}
+      - {index: 57, hex: "#845bb7", row: 5, col: 7}
+      - {index: 58, hex: "#c81c56", row: 5, col: 8}
+      - {index: 59, hex: "#d7530b", row: 5, col: 9}
+      - {index: 60, hex: "#6b6f6e", row: 6, col: 0}
+      - {index: 61, hex: "#8c4e3f", row: 6, col: 1}
+      - {index: 62, hex: "#ffb167", row: 6, col: 2}
+      - {index: 63, hex: "#a59562", row: 6, col: 3}
+      - {index: 64, hex: "#427a00", row: 6, col: 4}
+      - {index: 65, hex: "#216663", row: 6, col: 5}
+      - {index: 66, hex: "#4655a8", row: 6, col: 6}
+      - {index: 67, hex: "#6e42b1", row: 6, col: 7}
+      - {index: 68, hex: "#991c3c", row: 6, col: 8}
+      - {index: 69, hex: "#b53c41", row: 6, col: 9}
+      - {index: 70, hex: "#404040", row: 7, col: 0}
+      - {index: 71, hex: "#7e4500", row: 7, col: 1}
+      - {index: 72, hex: "#f19973", row: 7, col: 2}
+      - {index: 73, hex: "#999228", row: 7, col: 3}
+      - {index: 74, hex: "#007462", row: 7, col: 4}
+      - {index: 75, hex: "#0c4f58", row: 7, col: 5}
+      - {index: 76, hex: "#164066", row: 7, col: 6}
+      - {index: 77, hex: "#4b164e", row: 7, col: 7}
+      - {index: 78, hex: "#8a163d", row: 7, col: 8}
+      - {index: 79, hex: "#a80c0d", row: 7, col: 9}
+      - {index: 80, hex: "#2e2526", row: 8, col: 0}
+      - {index: 81, hex: "#663d29", row: 8, col: 1}
+      - {index: 82, hex: "#885816", row: 8, col: 2}
+      - {index: 83, hex: "#605f31", row: 8, col: 3}
+      - {index: 84, hex: "#386f58", row: 8, col: 4}
+      - {index: 85, hex: "#003c3a", row: 8, col: 5}
+      - {index: 86, hex: "#223266", row: 8, col: 6}
+      - {index: 87, hex: "#38263c", row: 8, col: 7}
+      - {index: 88, hex: "#842626", row: 8, col: 8}
+      - {index: 89, hex: "#7b3b17", row: 8, col: 9}
+      - {index: 90, hex: "#000000", row: 9, col: 0}
+      - {index: 91, hex: "#40210c", row: 9, col: 1}
+      - {index: 92, hex: "#61370d", row: 9, col: 2}
+      - {index: 93, hex: "#4d3d0c", row: 9, col: 3}
+      - {index: 94, hex: "#0b4934", row: 9, col: 4}
+      - {index: 95, hex: "#0c2d34", row: 9, col: 5}
+      - {index: 96, hex: "#161c40", row: 9, col: 6}
+      - {index: 97, hex: "#311b3f", row: 9, col: 7}
+      - {index: 98, hex: "#722e3b", row: 9, col: 8}
+      - {index: 99, hex: "#5a160d", row: 9, col: 9}
+  skin:
+    calibrated: true
+    source: face palette screen, 14 presets in 2 columns (read across, then down)
+    extends: grid           # the grid's 100 colours can be used for skin too
+    # A photo's skin sample is matched to the 14 presets only, with its lightness mapped
+    # (L' = -20 + 1.4 L) from a sample already corrected for shine, a lit side and exposure (see
+    # skinColour in web/src/face.ts). Fitted on 55 portraits against my reading of each person's
+    # tone, then checked on 82 other portraits: 80% within one preset row (72% before), and darker
+    # skin too light by 0.6 of a row on average (1.9 before). Still a lean to too light on darker
+    # skin, and these labels are one reader's: pick by eye when it looks wrong.
+    # `also` adds grid colours that are less orange than the nearby presets: tan 31 and 11, peach 72,
+    # browns 61 and 81. Same accuracy on lightness in that test (9.2 against 9.1), but closer in colour by eye.
+    # Reworked on 137 labelled portraits on 2026-11-05 (half held back), then checked on the Switch. Weighting
+    # lightness 3 times looked better in the numbers but sent pale people to tan 31 by eye, so the measure now counts
+    # misses over 10 and pale people given a tan or darker. A steeper lightness map with colour at nine tenths:
+    # pale people too dark 12 to 7, darker people too light 23 to 16, average miss 9.5 to 9.1. A pink sample is mostly
+    # pale skin that's flushed rather than brown skin, so it goes lighter. A photo's patches still can't tell every
+    # flash-lit dark face from a pale one (Sanford Bishop and Angus King measure the same): pick by eye when it's wrong.
+    photo: {presets_only: true, also: [11, 31, 61, 72, 81], lightness: [-52.2, 1.9], chroma: 0.9, plain_distance: true, pink_lift: [0.8, 50]}
+    entries:
+      - {index: 100, hex: "#fcd8be", preset: 0, row: 0, col: 0}
+      - {index: 101, hex: "#fad2ac", preset: 1, row: 0, col: 1}
+      - {index: 102, hex: "#ffbda5", preset: 2, row: 1, col: 0}
+      - {index: 103, hex: "#ffc38d", preset: 3, row: 1, col: 1}
+      - {index: 104, hex: "#ffaa8b", preset: 4, row: 2, col: 0}
+      - {index: 105, hex: "#ffb669", preset: 5, row: 2, col: 1}
+      - {index: 106, hex: "#ee9166", preset: 6, row: 3, col: 0}
+      - {index: 107, hex: "#e29454", preset: 7, row: 3, col: 1}
+      - {index: 108, hex: "#de7941", preset: 8, row: 4, col: 0}
+      - {index: 109, hex: "#ad512a", preset: 9, row: 4, col: 1}
+      - {index: 110, hex: "#8c3c21", preset: 10, row: 5, col: 0}
+      - {index: 111, hex: "#583521", preset: 11, row: 5, col: 1}
+      - {index: 112, hex: "#622915", preset: 12, row: 6, col: 0}
+      - {index: 113, hex: "#3c2e21", preset: 13, row: 6, col: 1}
+
+# Slots that use the shared grid.
+aliases:
+  hair: grid
+  hair_sub_colour: grid
+  eyebrows: grid
+  eyes: grid
+  lips: grid
+  mouth: grid
+  glasses: grid
+  glasses_lens: grid
+  facial_hair: grid
+  facial_hair_b: grid
+  facial_hair_c: grid
+  makeup: grid
+  cheeks: grid
+  eye_area: grid
+  face_paint: grid
+  fur_primary: grid
+  fur_secondary: grid
+  eye_colour: grid
+  nose: grid
+
+# Each part's preset column, top to bottom, as the grid colours they are. Read off the console on
+# 2026-11-08 (every swatch within 2 of its grid colour) and agreeing with every preset number typed
+# by uploaders whose file is known. Skin's presets are its own colours (palettes.skin above).
+# Eyebrows and facial hair also have a "same as hair" box below their eight.
+presets:
+  hair: [90, 40, 93, 91, 99, 89, 82, 21]
+  hair_sub_colour: [90, 40, 93, 91, 99, 89, 82, 21]
+  eyebrows: [90, 40, 93, 91, 99, 89, 82, 21]
+  facial_hair: [90, 40, 93, 91, 99, 89, 82, 21]
+  facial_hair_b: [90, 40, 93, 91, 99, 89, 82, 21]
+  facial_hair_c: [90, 40, 93, 91, 99, 89, 82, 21]
+  eyes: [90, 60, 81, 83, 84, 66]
+  eye_area: [51, 81, 72, 52, 28, 39, 5, 67]
+  makeup: [51, 81, 72, 52, 28, 39, 5, 67]
+  mouth: [59, 49, 39, 72, 61]
+  glasses: [90, 50, 92, 41, 79, 86]
+  glasses_lens: [90, 50, 92, 41, 79, 86]
+  cheeks: [72, 19, 28, 39, 52]

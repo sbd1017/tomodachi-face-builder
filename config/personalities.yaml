@@ -1,0 +1,798 @@
+# Personality system for Tomodachi Life: Living the Dream (Nintendo Switch, April 2026).
+# Researched 2026-10-30 from fan guides (no official Nintendo table exists). Slider positions are
+# numbered 1-8 from the left, as the game's eight notches; the hidden score per notch is in `scores`.
+# The `rules` lists are generated from `formula` (one rectangle per contiguous slider range) and were
+# checked to cover all 8^4 = 4096 combinations of the four type sliders exactly once.
+
+meta:
+  researched: 2026-10-30
+  confidence: high
+  notes: >-
+    Five sliders with eight notches each (s9, s10, s2, s1). Only Movement, Speech, Energy and Thinking
+    decide the type; Overall does not (s3, s5, s7, s11, s1). Hidden scores per notch: Movement and
+    Energy 0-7; Speech and Thinking 0,1,2,3,5,6,7,8, skipping 4 (s2 publishes the table; s1, s4, s7
+    describe the skip). Type = cell of a 4x4 grid: column from Movement+Speech, row from
+    Energy+Thinking, each total banded 0-3 / 4-7 / 8-11 / 12-15 (s1, s2). All 16 of Destructoid's
+    published slider combinations (s3) land in the expected cell under this formula; without the
+    skip-4 rule, 4 of the 16 do not (Optimist, Adventurer, Hot-Blooded, Busy Bee; e.g. Optimist 8/1/6/7 would give Energy+Thinking 11, not 12+),
+    so the skip is treated as confirmed.
+    Disagreements: (1) s4, s7 and s8 give totals 0-14 with a top band of 12-14 (they ignore the skip
+    in the range, although s4 and s7 mention it); bands here use 12-15. (2) UK name of Maverick:
+    Headstrong per s1, s3, s6, s8; Nintendo Life (s5) and Axeetech (s4) give "Individualist" for both
+    Rogue and Maverick, which looks like an error; Headstrong is used. (3) English slider end labels
+    differ by guide (Speech Polite-Honest vs Polite-Direct; Energy Flat-Varied vs Flat-Intense;
+    Thinking Serious-Chill vs Serious-Relaxed; Thinking is also called Attitude; Energy is called
+    Expressiveness in 3DS-era guides). Which wording the UK release uses is TODO(calibrate) on screen.
+    (4) Pocket Tactics (s6) gives only coarse end/middle settings and lists identical settings for
+    Softie and Carer, so it was used for names only. (5) games.gg (s2) says the formula comes from the
+    pre-release demo and could change with patches; no later source reports a change.
+    Versus the 3DS Tomodachi Life: guides say the 16 types and hidden numbers are the same and only the
+    names changed (s1, s4, s5); group names now differ by region: UK/PAL Easy-going, Energetic,
+    Confident, Reserved; North America Considerate, Outgoing, Ambitious, Reserved (s1, s5). Japanese
+    slider names (s9): 動作 ゆっくり-きびきび, 話し方 やんわり-きっぱり, 表現 クール-ゆたか,
+    考え方 マジメ-お気楽, 全体 常識人-個性的. Labels below use UK/PAL type and group names, with the
+    North American name in label_us.
+  sources:
+    - {id: s1, url: "https://designbeep.com/2026/10/07/tomodachi-life-living-the-dream-personality-chart/", title: "Tomodachi Life Living the Dream Personality Chart (Designbeep)"}
+    - {id: s2, url: "https://games.gg/de/tomodachi-life-living-the-dream/guides/tomodachi-life-living-the-dream-mii-anpassungs-guide/", title: "Tomodachi Life: Living the Dream Mii-Anpassungs-Guide (games.gg, German)"}
+    - {id: s3, url: "https://www.destructoid.com/tomodachi-life-living-the-dream-personality-chart-how-to-get-all-personalities/", title: "Tomodachi Life Living the Dream personality chart: how to get all personalities (Destructoid)"}
+    - {id: s4, url: "https://axeetech.com/tomodachi-life-personality-chart/", title: "Tomodachi Life Personality Chart: All 16 Types, Slider Values, and US/UK Names (Axeetech)"}
+    - {id: s5, url: "https://www.nintendolife.com/guides/tomodachi-life-living-the-dream-all-personality-types", title: "Tomodachi Life: Living the Dream - all personality types (Nintendo Life)"}
+    - {id: s6, url: "https://www.pockettactics.com/tomodachi-life-living-the-dream/personality", title: "Tomodachi Life: Living the Dream personality guide (Pocket Tactics)"}
+    - {id: s7, url: "https://livingthegrid.com/guides/tomodachi-life-personality-guide-sliders", title: "Tomodachi Life Personality Guide: How to Set Sliders That Actually Fit (Living The Grids)"}
+    - {id: s8, url: "https://nerdschalk.com/tomodachi-life-living-the-dream-how-to-get-all-16-personalities-with-precise-slider-settings-personality-guide/", title: "How to get all 16 personalities with precise slider settings (Nerdschalk)"}
+    - {id: s9, url: "https://lushgreengame.com/tomocole3-character-create/", title: "トモコレ キャラクリでできること (lushgreengame, Japanese)"}
+    - {id: s10, url: "https://gamewith.jp/tomodachicollection/551325", title: "トモコレ キャラクリのコツとやり直し方 (GameWith, Japanese)"}
+    - {id: s11, url: "https://tomolingo.com/generators/personality-calculator", title: "Tomodachi Life Personality Calculator (Tomolingo)"}
+
+formula:
+  description: >-
+    For each slider, convert the notch position (1-8, left to right) to a score with that slider's
+    `scores` list (score = scores[position - 1]). Let ms = movement_score + speech_score and
+    et = energy_score + thinking_score (each 0-15). Band each total: 0-3 -> 0, 4-7 -> 1, 8-11 -> 2,
+    12-15 -> 3. The type is grid[et_band][ms_band] below. Overall is ignored.
+  bands: [[0, 3], [4, 7], [8, 11], [12, 15]]
+  axes:
+    columns: [movement, speech]   # ms, low = slow/polite
+    rows: [energy, thinking]      # et, low = flat/serious
+  grid:   # grid[et_band][ms_band]
+    - [reserved_introvert, reserved_thinker, confident_individualist, confident_headstrong]      # et 0-3
+    - [reserved_patient, reserved_perfectionist, confident_busy_bee, confident_leader]           # et 4-7
+    - [easygoing_carer, easygoing_dreamer, energetic_bubbly, energetic_hot_blooded]              # et 8-11
+    - [easygoing_softie, easygoing_optimist, energetic_charmer, energetic_adventurer]            # et 12-15
+
+sliders:
+  - id: movement
+    label: Movement
+    low_label: Slow
+    high_label: Quick
+    min: 1
+    max: 8
+    scores: [0, 1, 2, 3, 4, 5, 6, 7]
+    affects_type: true
+  - id: speech
+    label: Speech
+    low_label: Polite
+    high_label: Honest      # "Direct" in some guides
+    min: 1
+    max: 8
+    scores: [0, 1, 2, 3, 5, 6, 7, 8]
+    affects_type: true
+  - id: energy
+    label: Energy
+    low_label: Flat
+    high_label: Varied      # "Intense" in some guides; "Expressiveness" was the 3DS-era name
+    min: 1
+    max: 8
+    scores: [0, 1, 2, 3, 4, 5, 6, 7]
+    affects_type: true
+  - id: thinking
+    label: Thinking
+    low_label: Serious
+    high_label: Chill       # "Relaxed" in some guides; also called "Attitude"
+    min: 1
+    max: 8
+    scores: [0, 1, 2, 3, 5, 6, 7, 8]
+    affects_type: true
+  - id: overall
+    label: Overall
+    low_label: Normal
+    high_label: Quirky
+    min: 1
+    max: 8
+    affects_type: false     # changes speaking style/conversation only, not the type
+
+groups:
+  - {id: easygoing, label: Easy-going, label_us: Considerate, colour: yellow, description: "Friendly, dreamy, puts friends first; slow/polite but expressive and relaxed."}
+  - {id: energetic, label: Energetic, label_us: Outgoing, colour: red, description: "Energetic, busy, passionate; quick/direct and expressive and relaxed."}
+  - {id: reserved, label: Reserved, label_us: Reserved, colour: green, description: "Calm, cautious, thoughtful; slow/polite and flat/serious."}
+  - {id: confident, label: Confident, label_us: Ambitious, colour: blue, description: "Straight-talking, gets to the point; quick/direct and flat/serious."}
+types:
+  - id: easygoing_softie
+    label: Softie
+    label_us: Sweetie
+    group: easygoing
+    description: "Easy-going: slow, polite; very expressive and relaxed (Movement+Speech 0-3, Energy+Thinking 12-15)."
+    example_values: {movement: 2, speech: 1, energy: 7, thinking: 7}   # Destructoid (s3)
+    rules:   # generated from the formula; 16 rectangles
+      - {movement: [1, 1], speech: [1, 4], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [1, 1], speech: [1, 4], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [1, 1], speech: [1, 4], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [1, 1], speech: [1, 4], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [8, 8], thinking: [5, 8]}
+  - id: easygoing_optimist
+    label: Optimist
+    label_us: Cheerleader
+    group: easygoing
+    description: "Easy-going: fairly slow/polite; very expressive and relaxed (M+S 4-7, E+T 12-15)."
+    example_values: {movement: 8, speech: 1, energy: 6, thinking: 7}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [1, 1], speech: [5, 7], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [1, 1], speech: [5, 7], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [1, 1], speech: [5, 7], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [1, 1], speech: [5, 7], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [8, 8], thinking: [5, 8]}
+  - id: easygoing_carer
+    label: Carer
+    label_us: Buddy
+    group: easygoing
+    description: "Easy-going: slow, polite; fairly expressive and relaxed (M+S 0-3, E+T 8-11)."
+    example_values: {movement: 1, speech: 2, energy: 6, thinking: 6}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [1, 1], speech: [1, 4], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [1, 1], speech: [1, 4], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [1, 1], speech: [1, 4], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [1, 1], speech: [1, 4], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [1, 1], speech: [1, 4], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [1, 1], speech: [1, 4], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [1, 1], speech: [1, 4], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [1, 1], speech: [1, 4], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [2, 2], speech: [1, 3], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [2, 2], speech: [1, 3], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [2, 2], speech: [1, 3], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [2, 2], speech: [1, 3], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [2, 2], speech: [1, 3], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [3, 3], speech: [1, 2], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [3, 3], speech: [1, 2], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [3, 3], speech: [1, 2], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [3, 3], speech: [1, 2], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [3, 3], speech: [1, 2], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [4, 4], speech: [1, 1], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [4, 4], speech: [1, 1], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [4, 4], speech: [1, 1], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [4, 4], speech: [1, 1], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [4, 4], speech: [1, 1], energy: [8, 8], thinking: [2, 4]}
+  - id: easygoing_dreamer
+    label: Dreamer
+    label_us: Daydreamer
+    group: easygoing
+    description: "Easy-going: middling on every axis, leaning slow/polite (M+S 4-7, E+T 8-11)."
+    example_values: {movement: 5, speech: 4, energy: 5, thinking: 5}   # Destructoid (s3)
+    rules:   # generated from the formula; 64 rectangles
+      - {movement: [1, 1], speech: [5, 7], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [1, 1], speech: [5, 7], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [1, 1], speech: [5, 7], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [1, 1], speech: [5, 7], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [1, 1], speech: [5, 7], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [1, 1], speech: [5, 7], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [1, 1], speech: [5, 7], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [1, 1], speech: [5, 7], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [2, 2], speech: [4, 6], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [2, 2], speech: [4, 6], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [2, 2], speech: [4, 6], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [2, 2], speech: [4, 6], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [2, 2], speech: [4, 6], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [3, 3], speech: [3, 5], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [3, 3], speech: [3, 5], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [3, 3], speech: [3, 5], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [3, 3], speech: [3, 5], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [3, 3], speech: [3, 5], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [4, 4], speech: [2, 4], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [4, 4], speech: [2, 4], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [4, 4], speech: [2, 4], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [4, 4], speech: [2, 4], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [4, 4], speech: [2, 4], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [5, 5], speech: [1, 4], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [5, 5], speech: [1, 4], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [5, 5], speech: [1, 4], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [5, 5], speech: [1, 4], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [5, 5], speech: [1, 4], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [6, 6], speech: [1, 3], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [6, 6], speech: [1, 3], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [6, 6], speech: [1, 3], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [6, 6], speech: [1, 3], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [6, 6], speech: [1, 3], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [7, 7], speech: [1, 2], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [7, 7], speech: [1, 2], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [7, 7], speech: [1, 2], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [7, 7], speech: [1, 2], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [7, 7], speech: [1, 2], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [8, 8], speech: [1, 1], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [8, 8], speech: [1, 1], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [8, 8], speech: [1, 1], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [8, 8], speech: [1, 1], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [8, 8], speech: [1, 1], energy: [8, 8], thinking: [2, 4]}
+  - id: energetic_charmer
+    label: Charmer
+    label_us: Charmer
+    group: energetic
+    description: "Energetic: fairly quick/direct; very expressive and relaxed (M+S 8-11, E+T 12-15)."
+    example_values: {movement: 3, speech: 7, energy: 7, thinking: 7}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [1, 1], speech: [8, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [1, 1], speech: [8, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [1, 1], speech: [8, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [1, 1], speech: [8, 8], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [8, 8], thinking: [5, 8]}
+  - id: energetic_adventurer
+    label: Adventurer
+    label_us: Go-Getter
+    group: energetic
+    description: "Energetic: quick, direct; very expressive and relaxed (M+S 12-15, E+T 12-15)."
+    example_values: {movement: 8, speech: 6, energy: 7, thinking: 6}   # Destructoid (s3)
+    rules:   # generated from the formula; 16 rectangles
+      - {movement: [5, 5], speech: [8, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [5, 5], speech: [8, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [5, 5], speech: [8, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [5, 5], speech: [8, 8], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [8, 8], thinking: [5, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [5, 5], thinking: [8, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [6, 6], thinking: [7, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [7, 7], thinking: [6, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [8, 8], thinking: [5, 8]}
+  - id: energetic_bubbly
+    label: Bubbly
+    label_us: Merrymaker
+    group: energetic
+    description: "Energetic: middling on every axis, leaning quick/expressive (M+S 8-11, E+T 8-11)."
+    example_values: {movement: 6, speech: 6, energy: 6, thinking: 6}   # Destructoid (s3)
+    rules:   # generated from the formula; 64 rectangles
+      - {movement: [1, 1], speech: [8, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [1, 1], speech: [8, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [1, 1], speech: [8, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [1, 1], speech: [8, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [1, 1], speech: [8, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [1, 1], speech: [8, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [1, 1], speech: [8, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [1, 1], speech: [8, 8], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [2, 2], speech: [7, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [2, 2], speech: [7, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [2, 2], speech: [7, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [2, 2], speech: [7, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [2, 2], speech: [7, 8], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [3, 3], speech: [6, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [3, 3], speech: [6, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [3, 3], speech: [6, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [3, 3], speech: [6, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [3, 3], speech: [6, 8], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [4, 4], speech: [5, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [4, 4], speech: [5, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [4, 4], speech: [5, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [4, 4], speech: [5, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [4, 4], speech: [5, 8], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [5, 5], speech: [5, 7], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [5, 5], speech: [5, 7], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [5, 5], speech: [5, 7], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [5, 5], speech: [5, 7], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [5, 5], speech: [5, 7], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [6, 6], speech: [4, 6], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [6, 6], speech: [4, 6], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [6, 6], speech: [4, 6], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [6, 6], speech: [4, 6], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [6, 6], speech: [4, 6], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [7, 7], speech: [3, 5], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [7, 7], speech: [3, 5], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [7, 7], speech: [3, 5], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [7, 7], speech: [3, 5], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [7, 7], speech: [3, 5], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [8, 8], speech: [2, 4], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [8, 8], speech: [2, 4], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [8, 8], speech: [2, 4], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [8, 8], speech: [2, 4], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [8, 8], speech: [2, 4], energy: [8, 8], thinking: [2, 4]}
+  - id: energetic_hot_blooded
+    label: Hot-Blooded
+    label_us: Dynamo
+    group: energetic
+    description: "Energetic: quick, direct; fairly expressive and relaxed (M+S 12-15, E+T 8-11)."
+    example_values: {movement: 8, speech: 8, energy: 1, thinking: 8}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [5, 5], speech: [8, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [5, 5], speech: [8, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [5, 5], speech: [8, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [5, 5], speech: [8, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [5, 5], speech: [8, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [5, 5], speech: [8, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [5, 5], speech: [8, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [5, 5], speech: [8, 8], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [6, 6], speech: [7, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [6, 6], speech: [7, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [6, 6], speech: [7, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [6, 6], speech: [7, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [6, 6], speech: [7, 8], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [7, 7], speech: [6, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [7, 7], speech: [6, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [7, 7], speech: [6, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [7, 7], speech: [6, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [7, 7], speech: [6, 8], energy: [8, 8], thinking: [2, 4]}
+      - {movement: [8, 8], speech: [5, 8], energy: [1, 1], thinking: [8, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [2, 2], thinking: [7, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [3, 3], thinking: [6, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [4, 4], thinking: [5, 8]}
+      - {movement: [8, 8], speech: [5, 8], energy: [5, 5], thinking: [5, 7]}
+      - {movement: [8, 8], speech: [5, 8], energy: [6, 6], thinking: [4, 6]}
+      - {movement: [8, 8], speech: [5, 8], energy: [7, 7], thinking: [3, 5]}
+      - {movement: [8, 8], speech: [5, 8], energy: [8, 8], thinking: [2, 4]}
+  - id: reserved_patient
+    label: Patient
+    label_us: Strategist
+    group: reserved
+    description: "Reserved: slow, polite; fairly flat and serious (M+S 0-3, E+T 4-7)."
+    example_values: {movement: 1, speech: 1, energy: 8, thinking: 1}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [1, 1], speech: [1, 4], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [1, 1], speech: [1, 4], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [1, 1], speech: [1, 4], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [1, 1], speech: [1, 4], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [1, 1], speech: [1, 4], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [1, 1], speech: [1, 4], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [1, 1], speech: [1, 4], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [1, 1], speech: [1, 4], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [2, 2], speech: [1, 3], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [2, 2], speech: [1, 3], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [2, 2], speech: [1, 3], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [2, 2], speech: [1, 3], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [2, 2], speech: [1, 3], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [2, 2], speech: [1, 3], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [2, 2], speech: [1, 3], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [2, 2], speech: [1, 3], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [3, 3], speech: [1, 2], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [3, 3], speech: [1, 2], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [3, 3], speech: [1, 2], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [3, 3], speech: [1, 2], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [3, 3], speech: [1, 2], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [3, 3], speech: [1, 2], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [3, 3], speech: [1, 2], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [3, 3], speech: [1, 2], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [4, 4], speech: [1, 1], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [4, 4], speech: [1, 1], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [4, 4], speech: [1, 1], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [4, 4], speech: [1, 1], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [4, 4], speech: [1, 1], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [4, 4], speech: [1, 1], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [4, 4], speech: [1, 1], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [4, 4], speech: [1, 1], energy: [8, 8], thinking: [1, 1]}
+  - id: reserved_perfectionist
+    label: Perfectionist
+    label_us: Perfectionist
+    group: reserved
+    description: "Reserved: middling on every axis, leaning slow/serious (M+S 4-7, E+T 4-7)."
+    example_values: {movement: 4, speech: 4, energy: 5, thinking: 4}   # Destructoid (s3)
+    rules:   # generated from the formula; 64 rectangles
+      - {movement: [1, 1], speech: [5, 7], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [1, 1], speech: [5, 7], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [1, 1], speech: [5, 7], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [1, 1], speech: [5, 7], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [1, 1], speech: [5, 7], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [1, 1], speech: [5, 7], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [1, 1], speech: [5, 7], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [1, 1], speech: [5, 7], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [2, 2], speech: [4, 6], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [2, 2], speech: [4, 6], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [2, 2], speech: [4, 6], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [2, 2], speech: [4, 6], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [2, 2], speech: [4, 6], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [2, 2], speech: [4, 6], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [2, 2], speech: [4, 6], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [2, 2], speech: [4, 6], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [3, 3], speech: [3, 5], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [3, 3], speech: [3, 5], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [3, 3], speech: [3, 5], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [3, 3], speech: [3, 5], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [3, 3], speech: [3, 5], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [3, 3], speech: [3, 5], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [3, 3], speech: [3, 5], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [3, 3], speech: [3, 5], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [4, 4], speech: [2, 4], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [4, 4], speech: [2, 4], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [4, 4], speech: [2, 4], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [4, 4], speech: [2, 4], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [4, 4], speech: [2, 4], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [4, 4], speech: [2, 4], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [4, 4], speech: [2, 4], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [4, 4], speech: [2, 4], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [5, 5], speech: [1, 4], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [5, 5], speech: [1, 4], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [5, 5], speech: [1, 4], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [5, 5], speech: [1, 4], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [5, 5], speech: [1, 4], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [5, 5], speech: [1, 4], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [5, 5], speech: [1, 4], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [5, 5], speech: [1, 4], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [6, 6], speech: [1, 3], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [6, 6], speech: [1, 3], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [6, 6], speech: [1, 3], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [6, 6], speech: [1, 3], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [6, 6], speech: [1, 3], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [6, 6], speech: [1, 3], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [6, 6], speech: [1, 3], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [6, 6], speech: [1, 3], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [7, 7], speech: [1, 2], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [7, 7], speech: [1, 2], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [7, 7], speech: [1, 2], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [7, 7], speech: [1, 2], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [7, 7], speech: [1, 2], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [7, 7], speech: [1, 2], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [7, 7], speech: [1, 2], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [7, 7], speech: [1, 2], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [8, 8], speech: [1, 1], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [8, 8], speech: [1, 1], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [8, 8], speech: [1, 1], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [8, 8], speech: [1, 1], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [8, 8], speech: [1, 1], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [8, 8], speech: [1, 1], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [8, 8], speech: [1, 1], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [8, 8], speech: [1, 1], energy: [8, 8], thinking: [1, 1]}
+  - id: reserved_introvert
+    label: Introvert
+    label_us: Observer
+    group: reserved
+    description: "Reserved: slow, polite, flat and serious (M+S 0-3, E+T 0-3)."
+    example_values: {movement: 1, speech: 1, energy: 1, thinking: 4}   # Destructoid (s3)
+    rules:   # generated from the formula; 16 rectangles
+      - {movement: [1, 1], speech: [1, 4], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [1, 1], speech: [1, 4], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [1, 1], speech: [1, 4], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [1, 1], speech: [1, 4], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [2, 2], speech: [1, 3], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [2, 2], speech: [1, 3], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [2, 2], speech: [1, 3], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [2, 2], speech: [1, 3], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [3, 3], speech: [1, 2], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [3, 3], speech: [1, 2], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [3, 3], speech: [1, 2], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [3, 3], speech: [1, 2], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [4, 4], speech: [1, 1], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [4, 4], speech: [1, 1], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [4, 4], speech: [1, 1], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [4, 4], speech: [1, 1], energy: [4, 4], thinking: [1, 1]}
+  - id: reserved_thinker
+    label: Thinker
+    label_us: Thinker
+    group: reserved
+    description: "Reserved: fairly slow/polite; flat and serious (M+S 4-7, E+T 0-3)."
+    example_values: {movement: 6, speech: 3, energy: 1, thinking: 1}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [1, 1], speech: [5, 7], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [1, 1], speech: [5, 7], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [1, 1], speech: [5, 7], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [1, 1], speech: [5, 7], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [2, 2], speech: [4, 6], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [2, 2], speech: [4, 6], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [2, 2], speech: [4, 6], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [2, 2], speech: [4, 6], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [3, 3], speech: [3, 5], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [3, 3], speech: [3, 5], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [3, 3], speech: [3, 5], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [3, 3], speech: [3, 5], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [4, 4], speech: [2, 4], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [4, 4], speech: [2, 4], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [4, 4], speech: [2, 4], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [4, 4], speech: [2, 4], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [5, 5], speech: [1, 4], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [5, 5], speech: [1, 4], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [5, 5], speech: [1, 4], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [5, 5], speech: [1, 4], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [6, 6], speech: [1, 3], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [6, 6], speech: [1, 3], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [6, 6], speech: [1, 3], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [6, 6], speech: [1, 3], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [7, 7], speech: [1, 2], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [7, 7], speech: [1, 2], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [7, 7], speech: [1, 2], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [7, 7], speech: [1, 2], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [8, 8], speech: [1, 1], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [8, 8], speech: [1, 1], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [8, 8], speech: [1, 1], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [8, 8], speech: [1, 1], energy: [4, 4], thinking: [1, 1]}
+  - id: confident_busy_bee
+    label: Busy Bee
+    label_us: Achiever
+    group: confident
+    description: "Confident: fairly quick/direct; fairly flat and serious (M+S 8-11, E+T 4-7)."
+    example_values: {movement: 1, speech: 8, energy: 7, thinking: 2}   # Destructoid (s3)
+    rules:   # generated from the formula; 64 rectangles
+      - {movement: [1, 1], speech: [8, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [1, 1], speech: [8, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [1, 1], speech: [8, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [1, 1], speech: [8, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [1, 1], speech: [8, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [1, 1], speech: [8, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [1, 1], speech: [8, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [1, 1], speech: [8, 8], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [2, 2], speech: [7, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [2, 2], speech: [7, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [2, 2], speech: [7, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [2, 2], speech: [7, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [2, 2], speech: [7, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [2, 2], speech: [7, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [2, 2], speech: [7, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [2, 2], speech: [7, 8], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [3, 3], speech: [6, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [3, 3], speech: [6, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [3, 3], speech: [6, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [3, 3], speech: [6, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [3, 3], speech: [6, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [3, 3], speech: [6, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [3, 3], speech: [6, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [3, 3], speech: [6, 8], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [4, 4], speech: [5, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [4, 4], speech: [5, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [4, 4], speech: [5, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [4, 4], speech: [5, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [4, 4], speech: [5, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [4, 4], speech: [5, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [4, 4], speech: [5, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [4, 4], speech: [5, 8], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [5, 5], speech: [5, 7], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [5, 5], speech: [5, 7], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [5, 5], speech: [5, 7], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [5, 5], speech: [5, 7], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [5, 5], speech: [5, 7], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [5, 5], speech: [5, 7], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [5, 5], speech: [5, 7], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [5, 5], speech: [5, 7], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [6, 6], speech: [4, 6], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [6, 6], speech: [4, 6], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [6, 6], speech: [4, 6], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [6, 6], speech: [4, 6], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [6, 6], speech: [4, 6], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [6, 6], speech: [4, 6], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [6, 6], speech: [4, 6], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [6, 6], speech: [4, 6], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [7, 7], speech: [3, 5], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [7, 7], speech: [3, 5], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [7, 7], speech: [3, 5], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [7, 7], speech: [3, 5], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [7, 7], speech: [3, 5], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [7, 7], speech: [3, 5], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [7, 7], speech: [3, 5], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [7, 7], speech: [3, 5], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [8, 8], speech: [2, 4], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [8, 8], speech: [2, 4], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [8, 8], speech: [2, 4], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [8, 8], speech: [2, 4], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [8, 8], speech: [2, 4], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [8, 8], speech: [2, 4], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [8, 8], speech: [2, 4], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [8, 8], speech: [2, 4], energy: [8, 8], thinking: [1, 1]}
+  - id: confident_leader
+    label: Leader
+    label_us: Visionary
+    group: confident
+    description: "Confident: quick, direct; fairly flat and serious (M+S 12-15, E+T 4-7)."
+    example_values: {movement: 8, speech: 8, energy: 8, thinking: 1}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [5, 5], speech: [8, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [5, 5], speech: [8, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [5, 5], speech: [8, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [5, 5], speech: [8, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [5, 5], speech: [8, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [5, 5], speech: [8, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [5, 5], speech: [8, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [5, 5], speech: [8, 8], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [6, 6], speech: [7, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [6, 6], speech: [7, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [6, 6], speech: [7, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [6, 6], speech: [7, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [6, 6], speech: [7, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [6, 6], speech: [7, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [6, 6], speech: [7, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [6, 6], speech: [7, 8], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [7, 7], speech: [6, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [7, 7], speech: [6, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [7, 7], speech: [6, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [7, 7], speech: [6, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [7, 7], speech: [6, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [7, 7], speech: [6, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [7, 7], speech: [6, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [7, 7], speech: [6, 8], energy: [8, 8], thinking: [1, 1]}
+      - {movement: [8, 8], speech: [5, 8], energy: [1, 1], thinking: [5, 7]}
+      - {movement: [8, 8], speech: [5, 8], energy: [2, 2], thinking: [4, 6]}
+      - {movement: [8, 8], speech: [5, 8], energy: [3, 3], thinking: [3, 5]}
+      - {movement: [8, 8], speech: [5, 8], energy: [4, 4], thinking: [2, 4]}
+      - {movement: [8, 8], speech: [5, 8], energy: [5, 5], thinking: [1, 4]}
+      - {movement: [8, 8], speech: [5, 8], energy: [6, 6], thinking: [1, 3]}
+      - {movement: [8, 8], speech: [5, 8], energy: [7, 7], thinking: [1, 2]}
+      - {movement: [8, 8], speech: [5, 8], energy: [8, 8], thinking: [1, 1]}
+  - id: confident_individualist
+    label: Individualist
+    label_us: Rogue
+    group: confident
+    description: "Confident: fairly quick/direct; flat and serious (M+S 8-11, E+T 0-3)."
+    example_values: {movement: 4, speech: 8, energy: 1, thinking: 2}   # Destructoid (s3)
+    rules:   # generated from the formula; 32 rectangles
+      - {movement: [1, 1], speech: [8, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [1, 1], speech: [8, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [1, 1], speech: [8, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [1, 1], speech: [8, 8], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [2, 2], speech: [7, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [2, 2], speech: [7, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [2, 2], speech: [7, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [2, 2], speech: [7, 8], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [3, 3], speech: [6, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [3, 3], speech: [6, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [3, 3], speech: [6, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [3, 3], speech: [6, 8], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [4, 4], speech: [5, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [4, 4], speech: [5, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [4, 4], speech: [5, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [4, 4], speech: [5, 8], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [5, 5], speech: [5, 7], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [5, 5], speech: [5, 7], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [5, 5], speech: [5, 7], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [5, 5], speech: [5, 7], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [6, 6], speech: [4, 6], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [6, 6], speech: [4, 6], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [6, 6], speech: [4, 6], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [6, 6], speech: [4, 6], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [7, 7], speech: [3, 5], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [7, 7], speech: [3, 5], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [7, 7], speech: [3, 5], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [7, 7], speech: [3, 5], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [8, 8], speech: [2, 4], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [8, 8], speech: [2, 4], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [8, 8], speech: [2, 4], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [8, 8], speech: [2, 4], energy: [4, 4], thinking: [1, 1]}
+  - id: confident_headstrong
+    label: Headstrong
+    label_us: Maverick
+    group: confident
+    description: "Confident: quick, direct, flat and serious (M+S 12-15, E+T 0-3)."
+    example_values: {movement: 8, speech: 6, energy: 2, thinking: 2}   # Destructoid (s3)
+    rules:   # generated from the formula; 16 rectangles
+      - {movement: [5, 5], speech: [8, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [5, 5], speech: [8, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [5, 5], speech: [8, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [5, 5], speech: [8, 8], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [6, 6], speech: [7, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [6, 6], speech: [7, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [6, 6], speech: [7, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [6, 6], speech: [7, 8], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [7, 7], speech: [6, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [7, 7], speech: [6, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [7, 7], speech: [6, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [7, 7], speech: [6, 8], energy: [4, 4], thinking: [1, 1]}
+      - {movement: [8, 8], speech: [5, 8], energy: [1, 1], thinking: [1, 4]}
+      - {movement: [8, 8], speech: [5, 8], energy: [2, 2], thinking: [1, 3]}
+      - {movement: [8, 8], speech: [5, 8], energy: [3, 3], thinking: [1, 2]}
+      - {movement: [8, 8], speech: [5, 8], energy: [4, 4], thinking: [1, 1]}

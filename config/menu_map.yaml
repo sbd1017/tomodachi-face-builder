@@ -1,0 +1,440 @@
+# Menu map for the Living the Dream Mii creator (format 2). Format reference: docs/menu-map.md.
+# Layout observed on the console on 2026-11-03 (docs/creator-layout.md). Values still
+# TODO(calibrate) turn into hand steps in `tfb plan`; `tfb calibrate` measures them.
+
+format: 2
+
+meta:
+  input_delay: 0.15        # seconds between clicks (tfb run --speed scales it)
+  button_hold_ms: 90       # each click holds the button this long (the game drops 50 ms presses)
+  settle: 0.5              # wait after opening a screen before reading it
+  stick_nudge: 0.2         # seconds: one step with the left stick
+  stick_hold: 3.0          # seconds: hold the left stick to reach the edge of the palette
+  slider_gap: 0.3          # seconds between adjustment-button presses (faster ones get dropped)
+  move_gap: 0.25           # seconds between moves in the palette and towards the right-hand column
+  # What this map was made on. tfb asks before driving anything else (tfb/game.py).
+  game:
+    title_id: 010051F0207B2000   # Tomodachi Life: Living the Dream
+    builds: [b39fef373fb12154]   # getBuildID; title version 4
+    languages: [12]              # getSystemLanguage: 12 is British English
+
+# Where things are on the 1280x720 screenshot (used by tfb.vision).
+screen:
+  bar_slots_y: [88, 150, 213, 276, 339, 402, 464, 527, 590, 652]
+  grid:
+    cols_x: [577, 680, 783, 887, 990]
+    rows_y: {untabbed: 197, tabbed: 213}
+    row_pitch: 104.7
+    visible_rows: 5
+    scrollbar_x: 1057
+    track: {untabbed: [165, 646], tabbed: [183, 664]}
+  palette_button: [1210, 188]
+  palette_pitch: 69        # a second palette button (glasses lens) sits this far below the first
+  tick_box: [1120, 269]    # hair's Sub colour box
+  buttons:                 # the 5x2 adjustment buttons, with one palette button above them
+    cols_x: [1134, 1220]
+    rows_y: [290, 355, 420, 487, 553]
+    shift_per_extra_palette: 47   # glasses have two palette buttons, which pushes the buttons down
+  palette_screen:          # the palette that opens from the palette button
+    grid_x: [704, 1221]    # centres of the first and last swatch columns
+    grid_y: [122, 650]
+    presets_x: [566, 622]  # one preset column sits at the second x
+    corners: ["#ffffff", "#5a160d"]   # first and last grid swatch: how tfb tells the palette is open
+    preset_y0: 122
+    preset_pitch: 58.7
+
+bar:
+  focus: Y                 # cursor to the open category's icon (works from anywhere outside a palette)
+  open: A
+  wraps: true
+  order: [face, hair, eyebrows, eyes, nose, mouth, ears, glasses, extras, face_paint]
+
+palette:
+  open: A                  # on the palette button
+  select: A                # picks a colour; the palette stays open
+  close: B
+  grid: {rows: 10, cols: 10}   # palette_index 0-99 = this grid, row by row
+  # palette_index 100+ = the category's own presets (100 = first preset)
+
+# Order of a run, by spec feature.
+order: [face_shape, skin, hair, hair_fringe, hair_back, hair_sub_colour, eyebrows, eyes, eyelashes_upper,
+        eyelashes_lower, eyelids, eye_bags, eye_area, eye_highlights, nose, mouth, ears, glasses, glasses_lens,
+        face_features, face_features_lower, facial_hair, facial_hair_b, facial_hair_c, mole, makeup, cheeks,
+        face_paint]
+
+# Each feature: which bar icon, which tab (index, of how many, tab centres x on screen),
+# the option grid (count; 5 columns; extra = non-option items after them, e.g. an Undo item;
+# first_is_none = the first option removes the part, so it has no colour or buttons to set),
+# colour (presets in the palette: count and columns) and the adjustment buttons (row in the 5x2 button grid; values count right-button presses
+# from the left limit: 0 = lowest / closest / smallest / flattest). A slider with wraps: true has
+# no limit: the planner presses Reset first and counts presses from the default instead.
+features:
+  face_shape:
+    label: Face shape
+    bar: face
+    options: {count: 16}
+  skin:
+    label: Skin colour
+    bar: face
+    grid_count: 16            # the face-shape grid on the same screen (used to reach the palette)
+    colour: {presets: 14, preset_cols: 2}
+  hair:
+    label: Hairstyle (sets)
+    bar: hair
+    tab: {index: 0, count: 3, xs: [668, 880, 1037]}
+    options: {count: 245}
+    colour: {presets: 8, preset_cols: 1}
+  hair_fringe:
+    label: Fringe
+    bar: hair
+    tab: {index: 1, count: 3, xs: [668, 880, 1037]}
+    options: {count: 83}
+  hair_back:
+    label: Back hair
+    bar: hair
+    tab: {index: 2, count: 3, xs: [668, 880, 1037]}
+    options: {count: 111}
+    flip_below: 4             # the tying styles come before the mirror button here
+  hair_sub_colour:            # streaks or ombre tips, depending on the hair
+    label: Hair sub colour
+    bar: hair
+    tab: {index: 0, count: 3, xs: [668, 880, 1037]}   # the planner picks the live tab
+    options: {count: 245}
+    colour: {presets: 8, preset_cols: 1}
+    tick_box: true
+    palette_button: 2
+  eyebrows:
+    label: Eyebrows
+    bar: eyebrows
+    options: {count: 43, first_is_none: true}
+    colour: {presets: 9, preset_cols: 1}   # 8 hair colours + "same as hair"
+    sliders:
+      vertical: {row: 0, max: 15, default: 8}
+      spacing: {row: 1, max: 14, default: 4}
+      rotation: {row: 2, max: 11, default: 5}
+      size: {row: 3, max: 8, default: 4}
+      stretch: {row: 4, max: 6, default: 3}
+  eyes:
+    label: Eyes
+    bar: eyes
+    tab: {index: 0, count: 7, xs: [550, 628, 706, 786, 864, 943, 1022]}
+    options: {count: 76, first_is_none: true}
+    colour: {presets: 6, preset_cols: 1}
+    sliders:
+      vertical: {row: 0, max: 18, default: 6}
+      spacing: {row: 1, max: 12, default: 2}
+      rotation: {row: 2, max: 7, default: 3}
+      size: {row: 3, max: 7, default: 4}
+      stretch: {row: 4, max: 6, default: 3}
+  eyelashes_upper:
+    label: Upper eyelashes
+    bar: eyes
+    tab: {index: 1, count: 7, xs: [550, 628, 706, 786, 864, 943, 1022]}
+    options: {count: 6, extra: 1, first_is_none: true}   # plus an Undo item after the options
+    sliders:
+      vertical: {row: 0, max: 31, default: 18}
+      spacing: {row: 1, max: 31, default: 19}
+      rotation: {row: 2, wraps: true}
+      size: {row: 3, max: 14, default: 8}
+      stretch: {row: 4, max: 6, default: 3}
+  eyelashes_lower:
+    label: Lower eyelashes
+    bar: eyes
+    tab: {index: 2, count: 7, xs: [550, 628, 706, 786, 864, 943, 1022]}
+    options: {count: 2, extra: 1, first_is_none: true}   # plus an Undo item after the options
+    sliders:
+      vertical: {row: 0, max: 31, default: 6}
+      spacing: {row: 1, max: 31, default: 12}
+      rotation: {row: 2, wraps: true}
+      size: {row: 3, max: 14, default: 6}
+      stretch: {row: 4, max: 6, default: 3}
+  eyelids:
+    label: Eyelid creases
+    bar: eyes
+    tab: {index: 3, count: 7, xs: [550, 628, 706, 786, 864, 943, 1022]}
+    options: {count: 3, extra: 1, first_is_none: true}   # plus an Undo item after the options
+    sliders:
+      vertical: {row: 0, max: 36, default: 26}
+      spacing: {row: 1, max: 31, default: 12}
+      rotation: {row: 2, wraps: true}
+      size: {row: 3, max: 14, default: 8}
+      stretch: {row: 4, max: 6, default: 3}
+  eye_bags:
+    label: Eye bags
+    bar: eyes
+    tab: {index: 4, count: 7, xs: [550, 628, 706, 786, 864, 943, 1022]}
+    options: {count: 3, extra: 1, first_is_none: true}   # plus an Undo item after the options
+    sliders:
+      vertical: {row: 0, max: 36, default: 11}
+      spacing: {row: 1, max: 31, default: 12}
+      rotation: {row: 2, wraps: true}
+      size: {row: 3, max: 14, default: 3}
+      stretch: {row: 4, max: 6, default: 4}
+  eye_area:
+    label: Eye area
+    bar: eyes
+    tab: {index: 5, count: 7, xs: [550, 628, 706, 786, 864, 943, 1022]}
+    options: {count: 2, extra: 1, first_is_none: true}   # plus an Undo item after the options
+    colour: {presets: 8, preset_cols: 1}   # no adjustment buttons
+  eye_highlights:
+    label: Eye highlights
+    bar: eyes
+    tab: {index: 6, count: 7, xs: [550, 628, 706, 786, 864, 943, 1022]}
+    options: {count: 10, extra: 1, first_is_none: true}   # plus an Undo item after the options
+    sliders:
+      vertical: {row: 0, max: 32, default: 16}
+      spacing: {row: 1, max: 32, default: 16}
+      rotation: {row: 2, wraps: true}
+      size: {row: 3, max: 14, default: 4}
+      stretch: {row: 4, max: 6, default: 3}
+  nose:
+    label: Nose
+    bar: nose
+    options: {count: 32, first_is_none: true}
+    sliders:
+      vertical: {row: 0, max: 18, default: 9}
+      size: {row: 3, max: 8, default: 4}
+  mouth:
+    label: Mouth
+    bar: mouth
+    options: {count: 53, first_is_none: true}
+    colour: {presets: 5, preset_cols: 1}
+    lip_below: 7              # the lip toggle, under Reset: this many down from the palette button
+    sliders:
+      vertical: {row: 0, max: 18, default: 5}
+      rotation: {row: 2, wraps: true}   # turns all the way round: value = presses from the default (+ right, - left)
+      size: {row: 3, max: 8, default: 4}
+      stretch: {row: 4, max: 6, default: 3}
+  ears:
+    label: Ears
+    bar: ears
+    options: {count: 5}
+    sliders:                  # greyed out while the first option is chosen
+      vertical: {row: 0, max: 7, default: 3}
+      size: {row: 3, max: 4, default: 2}
+  glasses:
+    label: Glasses
+    bar: glasses
+    options: {count: 58, first_is_none: true, short_rows: {7: 4}}   # row 8 has 4, then 5 per row again
+    palettes_above: 2         # frame colour and lens colour buttons sit above the adjustment buttons
+    colour: {presets: 6, preset_cols: 1}
+    sliders:
+      vertical: {row: 0, max: 20, default: 9}
+      size: {row: 3, max: 7, default: 4}
+      stretch: {row: 4, max: 4, default: 3}
+  glasses_lens:
+    label: Glasses lens colour
+    bar: glasses
+    grid_count: 58            # the glasses grid on the same screen (used to reach the palette)
+    palettes_above: 2
+    palette_button: 1         # the second palette button; greyed out unless the glasses have tinted lenses
+    colour: {presets: 6, preset_cols: 1}
+  face_features:
+    label: Wrinkles and lines (upper)
+    bar: extras
+    tab: {index: 0, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    options: {count: 9, first_is_none: true}
+    sliders:
+      vertical: {row: 0, max: 23, default: 9}
+      spacing: {row: 1, max: 12, default: 2}
+      size: {row: 3, max: 7, default: 6}
+      stretch: {row: 4, max: 6, default: 3}
+  face_features_lower:
+    label: Wrinkles and lines (lower)
+    bar: extras
+    tab: {index: 1, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    options: {count: 15, first_is_none: true}
+    sliders:
+      vertical: {row: 0, max: 23, default: 4}
+      spacing: {row: 1, max: 13, default: 6}
+      size: {row: 3, max: 7, default: 6}
+      stretch: {row: 4, max: 6, default: 3}
+  facial_hair:
+    label: Facial hair A (chin)
+    bar: extras
+    tab: {index: 2, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    # Options 2-4 (0-based 1-3) are grey stubble shading: their palette button is greyed out.
+    options: {count: 15, first_is_none: true, no_colour: [1, 2, 3]}
+    colour: {presets: 8, preset_cols: 1}
+  facial_hair_b:
+    label: Facial hair B (around the mouth)
+    bar: extras
+    tab: {index: 3, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    options: {count: 16, first_is_none: true}
+    colour: {presets: 8, preset_cols: 1}
+    flip_row: 2               # the third row's right button turns it upside down, the left one back
+    sliders:
+      vertical: {row: 0, max: 16, default: 6}
+      size: {row: 3, max: 8, default: 4}
+      stretch: {row: 4, max: 4, default: 3}
+  facial_hair_c:
+    label: Facial hair C (chin tip)
+    bar: extras
+    tab: {index: 4, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    options: {count: 14, first_is_none: true}
+    colour: {presets: 8, preset_cols: 1}
+  mole:
+    label: Mole
+    bar: extras
+    tab: {index: 5, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    options: {count: 2, first_is_none: true}
+    sliders:
+      vertical: {row: 0, max: 30, default: 10}
+      horizontal: {row: 1, max: 16, default: 2}
+      size: {row: 3, max: 8, default: 4}
+  makeup:
+    label: Eye makeup
+    bar: extras
+    tab: {index: 6, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    options: {count: 4, first_is_none: true}
+    colour: {presets: 8, preset_cols: 1}
+    sliders:
+      vertical: {row: 0, max: 17, default: 12}
+      spacing: {row: 1, max: 6, default: 1}
+      size: {row: 3, max: 7, default: 6}
+      stretch: {row: 4, max: 6, default: 3}
+  cheeks:
+    label: Cheeks, freckles and facial details
+    bar: extras
+    tab: {index: 7, count: 8, xs: [510, 589, 668, 746, 825, 904, 982, 1061]}
+    options: {count: 8, first_is_none: true}
+    colour: {presets: 5, preset_cols: 1}
+    sliders:
+      vertical: {row: 0, max: 13, default: 5}
+      spacing: {row: 1, max: 6, default: 6}
+      size: {row: 3, max: 7, default: 5}
+      stretch: {row: 4, max: 6, default: 3}
+  face_paint:
+    label: Face paint
+    manual: true              # a drawing screen; far easier by touch
+
+# The face paint drawing screen (Face paint > Add face paint), drawn on by touch. Measured on the
+# console 2026-11-03; see docs/creator-layout.md. Screen pixels, 1280x720.
+paint:
+  canvas: {x0: 384, y0: 154, scale: 2, size: 256}   # canvas pixel (x, y) = screen (x0 + 2x, y0 + 2y)
+  slots_x: 1230                                     # the 9 colour slots down the right edge
+  slots_y: [166, 229, 291, 354, 416, 478, 540, 603, 666]
+  swatch: {dx: 10, dy: 4}                           # where a slot's colour is read (matches the paint)
+  selected_x: 1203                                  # orange ring here = the selected slot
+  item_shift: 40                                    # the colour editor sits this far right on Palette House screens
+  item:                                             # the screens after a Palette House canvas's I'm done!
+    plural: [843, 364]                              # tap: the d-pad goes to Okay on this screen, so its choices need a touch
+    plural_tick: [690, 345]                         # orange once Plural is chosen
+    screens:
+      dialog: [[559, 354, 255, 255, 255], [883, 344, 255, 255, 255], [883, 371, 237, 244, 252], [693, 357, 255, 255, 255], [555, 385, 255, 255, 255], [428, 349, 255, 255, 255]]
+      name: [[442, 49, 170, 142, 69], [355, 44, 194, 175, 73], [389, 55, 152, 128, 42], [477, 39, 190, 158, 55], [409, 44, 162, 138, 50], [425, 58, 153, 124, 48]]
+      describe: [[575, 92, 12, 27, 68], [586, 171, 146, 119, 32], [535, 359, 13, 38, 16], [573, 356, 14, 35, 62], [543, 268, 0, 35, 64], [527, 171, 185, 179, 81]]
+      describe_pet: [[100, 458, 247, 99, 0], [125, 458, 242, 103, 12], [320, 458, 168, 168, 168], [1114, 648, 251, 129, 0], [1180, 648, 227, 131, 19], [1000, 648, 255, 254, 237]]
+      describe_treasure: [[1114, 648, 251, 129, 0], [1180, 648, 227, 131, 19], [1000, 648, 255, 254, 237], [1200, 258, 255, 194, 0], [1250, 700, 255, 217, 116]]
+      choice: [[400, 590, 255, 255, 255], [880, 590, 255, 255, 255], [600, 590, 255, 255, 255], [700, 590, 255, 255, 255], [500, 340, 255, 133, 0], [780, 340, 255, 133, 0]]   # its name, Go shopping!, Keep creating, Finish
+      done: [[643, 577, 255, 133, 0], [671, 583, 255, 131, 2], [488, 580, 252, 134, 0], [536, 575, 255, 133, 0], [513, 570, 255, 133, 0], [589, 585, 255, 133, 0]]
+  controller_prompt: [[510, 250, 49, 84, 240], [606, 250, 49, 84, 240], [100, 400, 255, 253, 240]]  # the system's "Press L + R" screen
+  pen_tool: [753, 60]                               # tap: selects the pen; tap again: its menu
+  pen_menu:
+    marker: [395, 398]                              # "Line options" strip, yellow while the menu is open
+    hard_pen: [482, 183]
+    size_1px: [446, 331]                            # smallest square
+    sizes:                                          # bigger squares paint 3, 7, 13... canvas px, centred on the touch
+      3: {at: [540, 345]}                           # a spot in the button clear of its icon, so it reads orange when chosen
+    unticked: [[414, 442], [414, 491], [673, 442], [673, 491], [673, 540], [414, 629], [673, 629]]
+  dim_probe: [640, 12]                              # the toolbar dims while the colour editor or a dialog is open
+  colour_editor:
+    marker: [430, 181]                              # the "L" key icon, dark while it's open
+    picker_tab: [823, 178]
+    picker_marker: [730, 165]                       # the Colour picker tab, orange while it shows
+  picker:
+    hue_y: 609
+    # The bar is uneven, runs from about hue 335 at the left to 23 at the right, and its handle is
+    # wide: a tap on the handle doesn't move it, so tap far away first. ZL raises the hue a few
+    # degrees per press, ZR lowers it, and the swatch only updates after a tap on the square.
+    hue: [[464, 335], [488, 318], [512, 308], [536, 300], [560, 292], [584, 281], [608, 264], [632, 214], [656, 198],
+          [680, 187], [704, 180], [728, 171], [752, 160], [776, 142], [800, 93], [824, 77], [848, 67], [872, 59],
+          [896, 50], [920, 39], [940, 25], [942, 23]]
+    far: [480, 900]
+    vivid: [985, 256]       # a tap on the square's top right corner: full colour, to read the hue
+    # x -> saturation and y -> brightness, the same at every hue. Taps outside x 420-985 are ignored.
+    saturation: [[420, 0.0], [439, 0.02], [487, 0.055], [535, 0.098], [583, 0.142], [631, 0.194], [679, 0.24], [727, 0.29],
+                 [775, 0.352], [823, 0.431], [871, 0.52], [919, 0.622], [943, 0.697], [967, 0.811], [985, 1.0]]
+    brightness: [[256, 1.0], [262, 0.988], [286, 0.949], [310, 0.914], [334, 0.871], [358, 0.824], [382, 0.776], [406, 0.729],
+                 [430, 0.667], [454, 0.6], [478, 0.529], [502, 0.439], [514, 0.384], [526, 0.318], [538, 0.216], [546, 0.1],
+                 [550, 0.0]]
+  stroke:
+    poll_ms: 17          # sys-botbase pollRate while drawing; at 11 ms taps start to get lost
+    ui_poll_ms: 34       # the pollRate to leave behind: keyboard keys get lost at 17
+    point_ms: 44         # what a touch point in a drag really takes at that rate (about 2 x poll_ms + 8)
+    max_step: 96         # screen px between drag samples
+    min_drag: 7          # canvas px: a stroke must get this far from touch-down (the game's 12 px dead zone), or only its first pixel draws
+    tap_gap: 0.05        # seconds between taps; about 0.058 is the fastest they actually land
+    stroke_gap: 0.06     # seconds after a drag finishes
+    sync_every: 1.5      # seconds of strokes sent before waiting for sys-botbase to catch up
+  done: PLUS             # "I'm done!" in the paint editor (applies the paint; the Mii isn't saved)
+  quit: MINUS            # "Quit", then A on "Yeah, I'll stop"
+
+
+# The screens after the face (docs/creator-layout.md, 'After the face'). Each screen is told apart
+# by a few sample points [x, y, r, g, b], measured on the console on 2026-11-03.
+after_face:
+  screens:
+    body: [[460, 168, 150, 112, 41], [836, 136, 153, 137, 60], [452, 132, 171, 145, 71], [436, 144, 144, 111, 60], [848, 164, 0, 27, 72], [448, 180, 5, 26, 71]]
+    keyboard: [[890, 320, 70, 70, 70], [860, 320, 70, 70, 70], [960, 280, 70, 70, 70], [840, 310, 70, 70, 70], [740, 280, 70, 70, 70], [730, 270, 70, 70, 70]]
+    name: [[52, 24, 140, 132, 60], [44, 32, 151, 139, 67], [32, 44, 169, 126, 58], [590, 300, 181, 133, 49], [60, 40, 111, 93, 57], [72, 20, 211, 165, 67]]
+    gender: [[56, 68, 99, 89, 30], [64, 56, 67, 56, 38], [48, 56, 140, 131, 56], [56, 48, 18, 35, 19], [1030, 215, 255, 255, 255], [1030, 330, 255, 255, 255], [1030, 442, 255, 255, 255]]   # the lit pill is yellow
+    pronouns: [[1060, 450, 255, 255, 255], [1080, 480, 255, 255, 255], [1060, 470, 255, 255, 255], [860, 240, 136, 122, 73], [1120, 470, 255, 255, 255], [1080, 460, 255, 255, 255]]
+    dating: [[64, 36, 130, 104, 47], [840, 560, 255, 249, 250], [860, 570, 255, 253, 244], [770, 560, 255, 253, 242], [840, 580, 255, 251, 240], [480, 100, 59, 73, 99]]
+    outfit: [[520, 240, 148, 145, 140], [490, 240, 149, 146, 141], [510, 330, 121, 118, 225], [530, 330, 135, 128, 221], [530, 310, 134, 131, 244], [540, 350, 135, 135, 221]]
+    birthday: [[1010, 100, 255, 255, 255], [1030, 160, 254, 255, 255], [990, 100, 251, 255, 251], [980, 160, 254, 255, 255], [1020, 130, 255, 255, 251], [1020, 110, 255, 255, 255]]
+    voice: [[735, 50, 255, 129, 0], [850, 50, 255, 129, 0], [905, 50, 255, 218, 121], [1030, 50, 255, 218, 121], [670, 62, 42, 38, 37], [1088, 62, 5, 35, 71]]
+    family: [[1060, 400, 255, 255, 255], [64, 44, 123, 107, 47], [68, 32, 142, 122, 61], [840, 250, 0, 32, 57], [32, 48, 123, 94, 60], [840, 390, 2, 34, 59]]
+    personality: [[640, 140, 8, 40, 51], [480, 150, 1, 29, 68], [710, 140, 116, 208, 145], [650, 150, 5, 29, 63], [710, 160, 117, 214, 143], [740, 460, 109, 214, 145]]
+    summary: [[1040, 540, 248, 252, 253], [1000, 530, 255, 255, 255], [980, 540, 255, 255, 255], [550, 100, 255, 255, 255], [900, 660, 242, 123, 0], [680, 610, 252, 123, 0]]
+    child_adult: [[880, 348, 184, 198, 209], [912, 348, 102, 114, 128], [904, 356, 146, 147, 151], [912, 356, 108, 111, 118], [888, 364, 9, 30, 47], [776, 436, 203, 181, 121]]   # after a birthday with no age; Down, A = Adult
+    verdict: [[550, 120, 19, 87, 194], [510, 130, 22, 85, 201], [540, 130, 31, 85, 211], [530, 120, 26, 85, 205], [480, 130, 30, 84, 208], [1260, 130, 133, 185, 245]]
+  match: 0.9            # share of a screen's points that must match
+  loose: {summary: 0.5, gender: 0.85} # the summary's lit button (Edit face, Pronouns...) covers up to 3 of its points;
+                        # no other screen matches any of them. Gender: one of its pills is lit
+  tolerance: 45         # summed RGB difference allowed at a point
+  gap: 0.28             # seconds between presses
+  dating_rows_y: [212, 325, 437]   # Male, Female, Non-binary
+  quick_gap: 0.08       # repeated presses on one control (none lost at 0.04 s, measured 2026-11-07)
+  voice_custom:         # R on the voice screen; four sliders of 51 positions, then Melody 1-6
+    rows: {speed: 164, pitch: 244, depth: 324, rise: 404}   # thumb centre y
+    x0: 667.37          # thumb centre x at 0 (top half, above the hand), measured end to end
+    step: 10.513        # px per position (largest error 0.4 px over 50 presses)
+    melody_x: [687, 787, 882, 978, 1073, 1170]
+    melody_y: 490
+    presets:            # Simple tab [row, col] and the Custom values it sets: speed, pitch, depth, rise, melody
+      - [0, 0, 25, 28, 28, 30, 1]
+      - [0, 1, 28, 16, 20, 30, 1]
+      - [0, 2, 12, 14, 25, 30, 1]
+      - [0, 3, 22, 13, 6, 30, 1]
+      - [0, 4, 22, 10, 33, 25, 1]
+      - [1, 0, 25, 39, 31, 30, 1]
+      - [1, 1, 28, 34, 25, 30, 1]
+      - [1, 2, 12, 27, 30, 30, 1]
+      - [1, 3, 35, 45, 40, 40, 1]
+      - [1, 4, 32, 45, 50, 25, 4]
+  keyboard:             # the system keyboard, measured by touch (pictured 2026-11-08)
+    pitch: 96             # 11 keys a row, from x0; the rows at row_y
+    x0: 100
+    row_y: [364, 428, 492, 556]
+    shift: [195, 620]     # lasts one key, on the accent pages too (Shift then á typed Á)
+    space: [867, 620]     # on every page
+    # Tabs along the bottom. It always opens on ABC, and a page stays until another tab is tapped.
+    # Keys of two letters (dž, dz, ij) are left out; "" is an empty key.
+    pages:
+      abc:
+        tab: [292, 620]
+        rows: ["1234567890-", "qwertyuiop/", "asdfghjkl:'", "zxcvbnm,.?!"]
+      symbols:
+        tab: [388, 620]
+        rows: ["1234567890-", "!@#$%^&*()_", "~`=\\+{}|[]", "<>;:\"',.?/"]
+      accents:
+        tab: [484, 620]
+        rows: ["àáâãäåæāăąç", ["ć", "ċ", "č", "ð", "ď", "", "", "è", "é", "ê", "ë"], "ēęěğġģħìíîï", ["ī", "į", "ı", "", "ķ", "ĺ", "ļ", "ľ", "ł"]]
+      accents2:
+        tab: [580, 620]
+        rows: ["ñńņňòóôõöøœ", "őōŕřšßśşþťţ", "ùúûüūůűųýÿź", "żž"]
+
+# After the face: "I'm done!" (+) leads on to the rest of the character (after_face above).
+finish:
+  path: [PLUS]                # tfb run always asks before pressing it

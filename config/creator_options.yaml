@@ -1,0 +1,583 @@
+# Mii creator options for Tomodachi Life: Living the Dream (Nintendo Switch, April 2026).
+# Researched 2026-10-30 from guides and Nintendo's developer interview. Nothing here is invented:
+# counts are only filled in where a source states them, everything else is TODO(calibrate).
+# Slider ranges, defaults and colour preset counts were measured on the console on 2026-11-03
+# (config/menu_map.yaml holds the same values as the driver uses them).
+# Option counts are as the source counted them; whether a "None" entry is included is not always
+# clear, so check option_count against the screen during calibration before trusting it as a hard limit.
+# Slider ids used: vertical, horizontal (single parts), spacing (paired parts), rotation, size, stretch.
+
+meta:
+  game: "Tomodachi Life: Living the Dream"
+  researched: 2026-10-30
+  colour_mode: palette
+  colour_mode_notes: >-
+    Fixed swatches, not a free hue/saturation/brightness picker. The colour screen shows a 10x10 grid of
+    100 colours on the right; each part also offers a short row of preset colours picked from those 100
+    (hair, eyebrows and facial hair 8; eyes 6; eyeshadow/eye area 8; lips 5; glasses frame and lens 6
+    each; cheeks 5). Skin has its own 14 presets (7x2) that are not in the 100, so 114 skin colours in
+    total (s4, a fan who sampled the screen; colour codes in that post are approximate). s4 does not say
+    outright that every part can pick from the full 100-colour grid rather than just its preset row:
+    TODO(calibrate). No source describes a free colour picker; Nintendo only says there is "more freedom
+    to adjust skin tone and the colour of individual facial features" (s1). One fan guide (s16) mentions a
+    "custom skin-colour picker", which most likely means the 100-colour grid. Face paint uses its own
+    palette (see face_paint), whose leftmost slot holds the Mii's current skin and hair colours (s13).
+    For colours outside the palette, s4 suggests painting them with face paint.
+  notes: >-
+    Creation routes: question-based ("Get Help"), part-based ("From Scratch"), from a Mii saved on the
+    console, or based on a Mii already on the island (s7, s9). The final check screen also holds the
+    event outfit choice (s7). Clothes and hats are not part of the creator; a Mii's starting outfit and
+    house colour follow its personality group (s6). Gender: 3 options, with romantic attraction set
+    separately (multiple choice) (s2, s5). Name limits differ by source (s2: 31 characters; s9: 10
+    full-width / 14 half-width in the Japanese version). Most parts can be removed ("None") (s5, s6),
+    and s3 notes features can be moved up/down and closer/further apart and rotated from the right-hand
+    sidebar. Japanese guides s5, s6 give totals per part; s2 gives counts of parts new to this game
+    (not totals), so the two disagree in places and s5 is preferred for option_count.
+  sources:
+    - id: s1
+      url: https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-21-tomodachi-life-living-the-dream-chapter-2/
+      title: "Ask the Developer Vol. 21, Tomodachi Life: Living the Dream, Chapter 2 (Nintendo)"
+    - id: s2
+      url: https://simscommunity.info/2026/05/27/tomodachi-mii-maker-improvements/
+      title: "Mii Maker Comparison: From Miitopia to Tomodachi Life (SimsCommunity)"
+    - id: s3
+      url: https://simscommunity.info/2026/05/07/custom-mii-details-hairs-tomodachi-life-ltd/
+      title: "Making Custom Mii Details and Hairs In Tomodachi Life: Living The Dream (SimsCommunity)"
+    - id: s4
+      url: https://note.com/sugamore/n/n884a352e43a2
+      title: "トモコレのカラーコード目安表（Mii顔作成画面） (note, Japanese)"
+    - id: s5
+      url: https://lushgreengame.com/tomocole3-character-create/
+      title: "トモコレ キャラクリでできること (lushgreengame, Japanese)"
+    - id: s6
+      url: https://note.com/utsukinoel/n/n510a2477c562
+      title: "トモダチコレクション わくわく生活 キャラメイク・感想・解説 (note, Japanese)"
+    - id: s7
+      url: https://game8.jp/tomodachicollection/776245
+      title: "トモコレ キャラクリのコツとやり方 (Game8, Japanese)"
+    - id: s8
+      url: https://game8.jp/tomodachicollection/780053
+      title: "トモコレ フェイスペイントのコツとやり方 (Game8, Japanese)"
+    - id: s9
+      url: https://gamewith.jp/tomodachicollection/551325
+      title: "トモコレ キャラクリのコツとやり直し方 (GameWith, Japanese)"
+    - id: s10
+      url: https://gamewith.jp/tomodachicollection/556005
+      title: "トモコレ フェイスペイントのコツとやり方 (GameWith, Japanese)"
+    - id: s11
+      url: https://hyperts.net/tomocolle/makemii/
+      title: "トモダチコレクション わくわく生活 理想のMiiを作るには (hyperts, Japanese)"
+    - id: s12
+      url: https://skypenguin.net/2026/04/17/post-143075/
+      title: "髪を描くコツとテクニック スタンプ・透明度ロック Miiフェイスペイント (skypenguin, Japanese)"
+    - id: s13
+      url: https://skypenguin.net/2026/03/29/post-140479/
+      title: "前髪が突き抜ける問題の対策 Miiフェイスペイント (skypenguin, Japanese)"
+    - id: s14
+      url: https://www.thegamer.com/tomodachi-life-living-the-dream-complete-mii-creation-guide-edit-facepaint/
+      title: "Tomodachi Life: Living The Dream - Complete Mii Creation Guide (TheGamer)"
+    - id: s15
+      url: https://en.wikipedia.org/wiki/Tomodachi_Life:_Living_the_Dream
+      title: "Tomodachi Life: Living the Dream (Wikipedia)"
+    - id: s16
+      url: https://www.itechguides.com/tomodachi-life-living-the-dream-mii-creation-every-path-and-customization-option/
+      title: "How to Create and Edit Miis in Tomodachi Life: Living the Dream (iTechGuides)"
+    - id: s17
+      url: https://livingthegrid.com/guides/tomodachi-life-face-paint-guide-pro-tools
+      title: "Tomodachi Life Face Paint Guide: Pro Tools, Layers & Alpha Lock (Living The Grids; reads as machine-written, low weight)"
+    - id: s18
+      url: https://livingthegrid.com/guides/tomodachi-life-mii-voice-guide
+      title: "Tomodachi Life Mii Voice Guide (Living The Grids; low weight)"
+    - id: s19
+      url: https://miiwiki.org/wiki/Tomodachi_Life:_Living_the_Dream
+      title: "Tomodachi Life: Living the Dream (MiiWiki)"
+    - id: s20
+      url: https://livingthegrid.com/guides/living-on-the-grid-tomodachi-life-palette-house-guide
+      title: "Living on the Grid: Tomodachi Life Pixel Art Made Easy (Palette House canvas and palette)"
+
+categories:
+  # ---------------------------------------------------------------- face
+  - id: face_shape
+    label: Face shape
+    group: face
+    confidence: high
+    sources: [s5, s16, s2]
+    option_count: 16
+    option_labels: []
+    sliders: []
+    notes: "16 face shapes (s5; s16 cites the same figure). s2 says 4 of them are new to this game. No position/size sliders reported for the face outline."
+
+  - id: skin
+    label: Skin colour
+    group: face
+    confidence: high
+    sources: [s4, s1, s2, s6]
+    option_count: 0             # colour only
+    option_labels: []
+    colour:
+      slot: skin
+      mode: palette
+      count: 14
+    sliders: []
+    notes: "Colour-only category. 14 skin presets (7x2) plus the shared 100-colour grid = 114 skin colours (s4). s2: four extra natural tones versus the system Mii Maker; non-human tones (blue, green, grey etc.) are possible (s1, s6). On the console it sits beside the face shapes on the Face screen."
+
+  - id: face_features
+    label: Wrinkles and lines (upper)
+    group: face
+    confidence: medium
+    sources: [s5, s2]
+    option_count: 9
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 23, default: 9}
+      - {id: spacing, label: Spacing, min: 0, max: 12, default: 2}
+      - {id: size, label: Size, min: 0, max: 7, default: 6}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "Wrinkles are split into upper and lower sets (s2, s5). s5 counts 9 upper; s2 counts 10 new wrinkles in total plus 1 separated set. Position, size and stretch/shrink are adjustable (s2). Lower set is face_features_lower."
+
+  - id: face_features_lower
+    label: Wrinkles and lines (lower)
+    group: face
+    confidence: medium
+    sources: [s5, s2]
+    option_count: 15
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 23, default: 4}
+      - {id: spacing, label: Spacing, min: 0, max: 13, default: 6}
+      - {id: size, label: Size, min: 0, max: 7, default: 6}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "15 lower wrinkle/line options (s5). Same adjustments as the upper set (s2)."
+
+  - id: makeup
+    label: Eye makeup
+    group: face
+    confidence: medium
+    sources: [s5, s2]
+    option_count: 4
+    option_labels: []
+    colour:
+      slot: other
+      mode: palette
+      count: 8
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 17, default: 12}
+      - {id: spacing, label: Spacing, min: 0, max: 6, default: 1}
+      - {id: size, label: Size, min: 0, max: 7, default: 6}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "s5 lists 4 eye-makeup options in the wrinkles/facial-hair/mole menu. s2 says upper and lower makeup categories were added, with changeable colour. Adjustments not described."
+
+  - id: cheeks
+    label: Cheeks, freckles and facial details
+    group: face
+    confidence: medium
+    sources: [s5, s4, s2, s6]
+    option_count: 8
+    option_labels: []
+    colour:
+      slot: other
+      mode: palette
+      count: 5
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 13, default: 5}
+      - {id: spacing, label: Spacing, min: 0, max: 6, default: 6}
+      - {id: size, label: Size, min: 0, max: 7, default: 5}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "s5: 8 options for cheek redness, freckles etc. Cheek colour presets: 5 (s4). Colour, position, size and stretch/shrink adjustable (s2, s6). Fans stack cheek parts to make eye whites and lid shadows (s11), and use blush as eyeshadow (s3)."
+
+  - id: mole
+    label: Mole
+    group: face
+    confidence: medium
+    sources: [s5, s6, s14]
+    option_count: 2
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 30, default: 10}
+      - {id: horizontal, label: Horizontal position, min: 0, max: 16, default: 2}
+      - {id: size, label: Size, min: 0, max: 8, default: 4}
+    notes: "2 mole options (s5). s6 groups moles with the one-point details that take vertical/horizontal position, scale and stretch. TheGamer calls them beauty marks (s14)."
+
+  # ---------------------------------------------------------------- hair
+  - id: hair
+    label: Hairstyle (full sets)
+    group: hair
+    confidence: high
+    sources: [s5, s2, s1, s6]
+    option_count: 245
+    option_labels: []
+    colour:
+      slot: hair
+      mode: palette
+      count: 8
+    sliders: []
+    notes: "245 complete hairstyles (s5); s2 counts 115 new full styles. Fringe and back can instead be chosen separately (hair_fringe, hair_back); some styles exist only as sets (s6). Hair-flip: styles can be flipped left/right and the parting changed (s5, s6). Tied styles let you change the number of ties (one or two) and their angle (s5, s6, s2). 8 preset hair colours from the shared 100 (s4); hair, eyebrows and facial hair share the same 8 presets. Two-tone hair via hair_sub_colour (s1)."
+
+  - id: hair_fringe
+    label: Fringe
+    group: hair
+    confidence: high
+    sources: [s5, s2, s13]
+    option_count: 83
+    option_labels: []
+    colour:
+      slot: hair
+      mode: palette
+      count: 8
+    sliders: []
+    notes: "83 fringes, counted on the console on 2026-11-04 (s2 also says 83; s5 says 85). Fringe and back share one base colour but toggle the sub-colour separately (s2). Forward-sticking fringes poke through face paint, so a flat fringe is better under painted hair (s13)."
+
+  - id: hair_back
+    label: Back hair
+    group: hair
+    confidence: high
+    sources: [s5, s2]
+    option_count: 111
+    option_labels: []
+    colour:
+      slot: hair
+      mode: palette
+      count: 8
+    sliders: []
+    notes: "111 backs (s5 and s2 agree). Some backs allow a different tying style (s2)."
+
+  - id: hair_sub_colour
+    label: Hair sub-colour (two-tone)
+    group: hair
+    confidence: high
+    sources: [s1, s2, s6, s19]
+    option_count: TODO(calibrate)
+    option_labels: []
+    colour:
+      slot: other
+      mode: palette
+      count: TODO(calibrate)
+    sliders: []
+    notes: "New: a second hair colour gives two-tone hair (s1). On styles with a hair tie only the tie changes colour (s6). Sub-colour can be switched on separately for fringe and back (s2). Highlights and unnatural colours no longer need hair spray (s3). Sample a second hair colour from the photo for it; there is no dedicated sampled slot, so it uses 'other'."
+
+  # ---------------------------------------------------------------- features
+  - id: eyebrows
+    label: Eyebrows
+    group: features
+    confidence: high
+    sources: [s5, s4, s6, s3]
+    option_count: 43
+    option_labels: []
+    colour:
+      slot: eyebrows
+      mode: palette
+      count: 9
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 15, default: 8}
+      - {id: spacing, label: Spacing, min: 0, max: 14, default: 4}
+      - {id: rotation, label: Rotation, min: 0, max: 11, default: 5}
+      - {id: size, label: Size, min: 0, max: 8, default: 4}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "43 eyebrows (s5). Vertical and horizontal position, angle, scale, stretch and colour (s6). 8 preset colours shared with hair (s4). Can be removed."
+
+  - id: eyes
+    label: Eyes
+    group: features
+    confidence: high
+    sources: [s5, s4, s6, s1, s7]
+    option_count: 76
+    option_labels: []
+    colour:
+      slot: eyes
+      mode: palette
+      count: 6
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 18, default: 6}
+      - {id: spacing, label: Spacing, min: 0, max: 12, default: 2}
+      - {id: rotation, label: Rotation, min: 0, max: 7, default: 3}
+      - {id: size, label: Size, min: 0, max: 7, default: 4}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "76 eye shapes (s5); 6 preset eye colours (s4). Position, angle, scale and stretch (s6; s7 lists placement, size and tilt). Eye sub-parts are separate categories below (lashes, lids, bags, eye area, pupils). s6 warns extreme adjustments distort during animation. Heterochromia is only reported for Miitopia (s2), not here."
+
+  - id: eyelashes_upper
+    label: Upper eyelashes
+    group: features
+    confidence: medium
+    sources: [s5, s6, s1]
+    option_count: 6
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 31, default: 18}
+      - {id: spacing, label: Spacing, min: 0, max: 31, default: 19}
+      - {id: rotation, label: Rotation, min: -10, max: 10, default: 0, wraps: true}
+      - {id: size, label: Size, min: 0, max: 14, default: 8}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "6 upper-lash options (s5). Black only; same adjustment controls as the eyes (s6). Lashes can be angled (s1); on the console the rotation turns all the way round."
+
+  - id: eyelashes_lower
+    label: Lower eyelashes
+    group: features
+    confidence: medium
+    sources: [s5, s6]
+    option_count: 2
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 31, default: 6}
+      - {id: spacing, label: Spacing, min: 0, max: 31, default: 12}
+      - {id: rotation, label: Rotation, min: -10, max: 10, default: 0, wraps: true}
+      - {id: size, label: Size, min: 0, max: 14, default: 6}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "2 lower-lash options (s5). Black only (s6)."
+
+  - id: eyelids
+    label: Eyelid creases
+    group: features
+    confidence: medium
+    sources: [s5, s1, s6]
+    option_count: 3
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 36, default: 26}
+      - {id: spacing, label: Spacing, min: 0, max: 31, default: 12}
+      - {id: rotation, label: Rotation, min: -10, max: 10, default: 0, wraps: true}
+      - {id: size, label: Size, min: 0, max: 14, default: 8}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "3 double-eyelid/crease options (s5). Creases can be set to different angles (s1)."
+
+  - id: eye_bags
+    label: Eye bags
+    group: features
+    confidence: medium
+    sources: [s5, s2, s6]
+    option_count: 3
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 36, default: 11}
+      - {id: spacing, label: Spacing, min: 0, max: 31, default: 12}
+      - {id: rotation, label: Rotation, min: -10, max: 10, default: 0, wraps: true}
+      - {id: size, label: Size, min: 0, max: 14, default: 3}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 4}
+    notes: "3 under-eye options (s5)."
+
+  - id: eye_area
+    label: Eye area / eyeshadow
+    group: features
+    confidence: low
+    sources: [s5, s4, s2]
+    option_count: 2
+    option_labels: []
+    colour:
+      slot: other
+      mode: palette
+      count: 8
+    sliders: []
+    notes: "s5 lists 2 'eye area' options; s4 gives 8 preset colours for eyeshadow/eye area; s2 says eyeshadow colour is changeable. On the console the second option is a shaded lid in the chosen colour, with 8 presets and no adjustment buttons."
+
+  - id: eye_highlights
+    label: Pupils and eye highlights
+    group: features
+    confidence: low
+    sources: [s5, s16, s2]
+    option_count: 10
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 32, default: 16}
+      - {id: spacing, label: Spacing, min: 0, max: 32, default: 16}
+      - {id: rotation, label: Rotation, min: -10, max: 10, default: 0, wraps: true}
+      - {id: size, label: Size, min: 0, max: 14, default: 4}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "s5 lists 10 pupil options; s2 mentions a sparkle option and s16 an adjustable catchlight position. Treat as one category until calibrated."
+
+  - id: nose
+    label: Nose
+    group: features
+    confidence: high
+    sources: [s5, s6, s16]
+    option_count: 32
+    option_labels: []
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 18, default: 9}
+      - {id: size, label: Size, min: 0, max: 8, default: 4}
+    notes: "32 noses (s5). Height and scale adjustable; can be removed (s6)."
+
+  - id: mouth
+    label: Mouth
+    group: features
+    confidence: high
+    sources: [s5, s4, s6, s1, s2]
+    option_count: 53
+    option_labels: []
+    colour:
+      slot: lips
+      mode: palette
+      count: 5
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 18, default: 5}
+      - {id: rotation, label: Rotation, min: -10, max: 10, default: 0, wraps: true}
+      - {id: size, label: Size, min: 0, max: 8, default: 4}
+      - {id: stretch, label: Stretch, min: 0, max: 6, default: 3}
+    notes: "53 mouths (s5). Vertical position, angle, scale, stretch (s6); rotation is new (s1, s2). Lipstick toggle adds lips even to line-only mouths, with changeable lip colour (s2, s6); 5 preset lip colours (s4). Can be removed."
+
+  - id: ears
+    label: Ears
+    group: features
+    confidence: high
+    sources: [s5, s2, s16, s19]
+    option_count: 5
+    option_labels: [Oval, Round, Large, Pointy]
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 7, default: 3}
+      - {id: size, label: Size, min: 0, max: 4, default: 2}
+    notes: "New category: no earlier Mii Maker had ears (s19). s5 counts 5 options; s2 says 4 types (likely 4 + None); labels from s16. s2 gives 8 height options and 5 sizes; min/max here number those positions 1-8 and 1-5 (our numbering). Ear colour presumably follows skin: TODO(calibrate)."
+
+  - id: facial_hair
+    label: Facial hair A (chin)
+    group: features
+    confidence: medium
+    sources: [s5, s2, s4, s6]
+    option_count: 15
+    option_labels: []
+    colour:
+      slot: facial_hair
+      mode: palette
+      count: 8
+    sliders: []
+    notes: "Facial hair is split into three slots: s5 counts A (chin centre) 15, B (around the mouth) 16, C (chin tip) 14; s2 describes the split as stubble, beard and moustache, with flip and stretch/shrink. 8 preset colours shared with hair (s4). Which slot is the moustache is TODO(calibrate)."
+
+  - id: facial_hair_b
+    label: Facial hair B (around the mouth)
+    group: features
+    confidence: medium
+    sources: [s5, s2]
+    option_count: 16
+    option_labels: []
+    colour:
+      slot: facial_hair
+      mode: palette
+      count: 8
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 16, default: 6}
+      - {id: size, label: Size, min: 0, max: 8, default: 4}
+      - {id: stretch, label: Stretch, min: 0, max: 4, default: 3}
+    notes: "16 options (s5). Probably the moustache slot (s2's split), unconfirmed. Flip and stretch (s2)."
+
+  - id: facial_hair_c
+    label: Facial hair C (chin tip)
+    group: features
+    confidence: medium
+    sources: [s5, s2]
+    option_count: 14
+    option_labels: []
+    colour:
+      slot: facial_hair
+      mode: palette
+      count: 8
+    sliders: []
+    notes: "14 options (s5)."
+
+  - id: glasses
+    label: Glasses
+    group: features
+    confidence: high
+    sources: [s5, s2, s4, s6, s16]
+    option_count: 58
+    option_labels: []
+    colour:
+      slot: glasses
+      mode: palette
+      count: 6
+    sliders:
+      - {id: vertical, label: Vertical position, min: 0, max: 20, default: 9}
+      - {id: size, label: Size, min: 0, max: 7, default: 4}
+      - {id: stretch, label: Stretch, min: 0, max: 4, default: 1}
+    notes: "58 glasses (s5; s2 counts 38 new), including monocles (s16). Frame and lens colours are set separately, 6 presets each (s4, s16, s6). Height, scale, stretch (s6)."
+
+  - id: glasses_lens
+    label: Glasses lens colour
+    group: features
+    confidence: high
+    sources: [s4, s16, s6]
+    option_count: 0             # colour only
+    option_labels: []
+    colour:
+      slot: glasses_lens
+      mode: palette
+      count: 6
+    sliders: []
+    notes: "The second palette button on the glasses screen. On the console it's greyed out unless the chosen glasses have tinted lenses (e.g. the sunglasses from option 21), so tfb skips it otherwise. 6 presets (black, grey, brown, amber, red, navy), all from the 100-colour grid."
+
+  # ---------------------------------------------------------------- extras
+  - id: face_paint
+    label: Face paint
+    group: extras
+    confidence: high
+    sources: [s1, s11, s8, s10, s12, s13, s3, s9, s14, s15, s17, s20]
+    option_count: TODO(calibrate)
+    option_labels: []
+    colour:
+      slot: face_paint
+      mode: palette
+      count: TODO(calibrate)
+    tools:
+      - "Pen/brush: line sizes 1, 3, 7, 15, 19, 27 (s11)"
+      - "Overpaint / shading: 'bright' and 'dark' pen settings lighten or darken what is underneath (s3, s11, s12)"
+      - "Eraser (s12)"
+      - "Fill (bucket), middle icon on the top bar (s10)"
+      - "Shapes (Detailed mode) (s10)"
+      - "Text (Detailed mode) (s10)"
+      - "Stamps: capture the current drawing with the camera button, then place, resize and rotate; registered stamps are cleared after the Mii is finished (s12, s9); stamps distort when resized (s3)"
+      - "Part / range selection (second icon from the left), duplicate with +, flip horizontally with ZL, vertically with L/R (s10, s8, s12)"
+      - "Transparency (alpha) lock: paint only on pixels already painted (s12, s17)"
+      - "Outline tool (s3)"
+      - "Zoom (s11, s12)"
+      - "Front/behind toggle for the whole painting (face icon below the face camera: 'Paint on top') (s3, s11, s13)"
+      - "Palette with the Mii's current skin and hair colours in the leftmost slot (s13, s12)"
+    sliders: []
+    notes: >-
+      Free drawing on a flat 256x256-pixel canvas that is wrapped round the face (s11); it does not
+      animate (painted eyes/mouths do not blink or talk) and looks like a mask from the side (s3, s8, s11).
+      Opened from the palette icon at the bottom left of the Mii creation screen, 'Draw face paint'
+      (s8); part-based creation only, added later by editing for question-made Miis (s7). Two modes:
+      Easy and Detailed (こだわり; English guides call it Pro), switched with the gear icon at the top (s8,
+      s10). Detailed mode adds shapes, text, duplication, range select, stamp registration and the
+      hair-colour palette (s9, s10). + saves and returns, - discards (s10); a finished painting can be
+      copied to other Miis (s10). Layers: s11 says there is only one paint layer, placed either in front
+      of or behind all face parts; s8 and s17 mention a layer control in Detailed mode, which probably
+      orders individual elements rather than separate paint layers. Disagreement noted;
+      TODO(calibrate). Forward-sticking fringes always show through the paint (s11, s13). Touch input
+      (finger or stylus) is far easier than the sticks (s3, s8, s12), which matters for button-press
+      automation. Palette size and whether it is the 84-colour Palette House palette (11x7 plus a 7-colour
+      strip, s20) are not stated anywhere: TODO(calibrate). No live symmetry brush; duplicate and flip
+      instead (s17, s11).
+
+  # ---------------------------------------------------------------- body
+  - id: body
+    label: Height and build
+    group: body
+    confidence: high
+    sources: [s5, s6, s7, s14, s16]
+    option_count: TODO(calibrate)
+    option_labels: []
+    sliders:
+      - {id: height, label: Height, min: TODO(calibrate), max: TODO(calibrate), default: TODO(calibrate)}
+      - {id: build, label: Build, min: TODO(calibrate), max: TODO(calibrate), default: TODO(calibrate)}
+    notes: "Two left-right sliders, small to large (s7): height and width (s5). Build changes height slightly; at maximum the Mii looks broader rather than fatter (s5, s6). The screen lets you compare height against existing residents (s16). Step counts not published."
+
+  # ---------------------------------------------------------------- voice
+  - id: voice
+    label: Voice
+    group: voice
+    confidence: medium
+    sources: [s5, s6, s7, s16, s18, s15, s19]
+    option_count: 10
+    option_labels: []
+    sliders:
+      - {id: speed, label: Speed, min: 0, max: 50, default: TODO(calibrate)}
+      - {id: pitch, label: Pitch, min: 0, max: 50, default: TODO(calibrate)}
+      - {id: depth, label: Depth, min: 0, max: 50, default: TODO(calibrate)}
+      - {id: rise_fall, label: Rise and fall, min: 0, max: 50, default: TODO(calibrate)}
+      - {id: speech_style, label: Speech style, min: 1, max: 6, default: TODO(calibrate)}
+    notes: >-
+      Two tabs: Easy (かんたん) with 10 preset voices (option_count) and Custom (s5, s7). Custom has four
+      sliders, 話す速さ speed, 声の高さ pitch, 声の太さ thickness/depth, 上げ下げ rise and fall, plus a
+      choice of 6 speech styles (しゃべり方, intonation/ending pattern), here as speech_style 1-6 (s5, s6).
+      English guides: "speed, pitch, depth, rise and fall, and melody" (s16); s18 calls the discrete
+      choice "Tone". Exact English UI labels TODO(calibrate). This differs from the 3DS game, which had
+      six settings (pitch, speed, quality, tone, accent, intonation; s18 and older guides). Text-to-speech
+      engine is ReadSpeaker (s19). Voice Quirks unlocked later in play sit on top of these (s18). The four Custom
+      sliders run 0-50 (51 positions, measured on the console: menu_map.yaml after_face.voice_custom).

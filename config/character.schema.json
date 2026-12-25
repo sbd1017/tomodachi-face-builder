@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tomodachi-face-builder.local/character.schema.json",
+  "title": "Tomodachi Face Builder character spec",
+  "description": "The contract between the web app (writes it) and the Switch driver (reads it). Option values are 0-based indices into the creator's option list for that category, in the order the menu map's grid uses. Colours carry both the sampled colour and the chosen palette index / picker values.",
+  "type": "object",
+  "required": ["schema_version", "name", "subject_type", "features"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "nickname": { "type": "string", "maxLength": 40 },
+    "subject_type": { "enum": ["person", "animal"] },
+    "mode": { "enum": ["person", "caricature", "animal"], "default": "person" },
+    "animal_preset": { "type": "string", "description": "cat, dog, fox, rabbit, bear, panda, tiger, or custom" },
+    "created": { "type": "string", "format": "date-time" },
+    "birthday": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "day": { "type": "integer", "minimum": 1, "maximum": 31 }
+      },
+      "required": ["month", "day"]
+    },
+    "gender": { "type": "string", "description": "As the game offers it; free text until calibrated." },
+    "samples": {
+      "type": "object",
+      "description": "Raw sampled colours from the photo, keyed by slot (skin, hair, eyebrows, eyes, lips, facial_hair, fur_primary, fur_secondary, fur_markings, nose, eye_colour, ...).",
+      "additionalProperties": { "$ref": "#/$defs/sample" }
+    },
+    "features": {
+      "type": "object",
+      "description": "One entry per creator category id from config/creator_options.yaml.",
+      "additionalProperties": { "$ref": "#/$defs/feature" }
+    },
+    "face_paint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "layers": { "type": "array", "items": { "$ref": "#/$defs/paintLayer" } },
+        "image": { "type": "string", "description": "The paint layer tfb draws by touch: a PNG data: URL, or a path relative to specs/. Transparent pixels stay unpainted; the image is fitted into the 256x256 canvas." },
+        "colours": { "type": "integer", "minimum": 1, "maximum": 128, "description": "Colours to reduce the image to. Over 9, slots are reset as it paints, which keeps what is painted and takes longer. Default 9." },
+        "smooth": { "type": "integer", "minimum": 0, "maximum": 3, "description": "Passes of a 3x3 majority filter that drop lone specks (each costs a tap). Default 1." },
+        "pen": { "type": "integer", "enum": [1, 3], "description": "Square pen size: 3 draws in 3x3 blocks, about half the time for a blockier picture that still looks right at normal game distance. Default 1." },
+        "cover_head": { "type": "boolean", "description": "Fit the image to the Mii's head where it would otherwise show through: the forehead is stretched up to the crown, and any gap left is filled. Default true." }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "height": { "type": "integer" },
+        "build": { "type": "integer" }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "description": "Voice slider values keyed by slider id from creator_options.yaml (e.g. pitch, speed, quality, intonation).",
+      "additionalProperties": { "type": "integer" }
+    },
+    "personality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sliders"],
+      "properties": {
+        "sliders": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "type": { "type": "string", "description": "Resulting type id from config/personalities.yaml" },
+        "group": { "type": "string" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "description": "The screens after the face. With this present, tfb run enters them and asks before Add Mii. The name, birthday, body and personality come from their own fields.",
+      "additionalProperties": false,
+      "properties": {
+        "gender": { "enum": ["male", "female", "non-binary"] },
+        "pronouns": { "enum": ["he", "she", "they"] },
+        "dating": { "type": "array", "items": { "enum": ["male", "female", "non-binary"] } },
+        "outfit": { "enum": ["men", "either", "women"] },
+        "age": { "type": "integer", "minimum": 18 },
+        "dont_age": { "type": "boolean" },
+        "voice_preset": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "Row and column in the voice screen's Simple tab." }
+      }
+    },
+    "signature_features": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 3,
+      "description": "Caricature mode: the 2-3 most recognisable traits (feature ids or feature.slider ids)."
+    },
+    "exaggeration": { "type": "number", "minimum": 0, "maximum": 100 },
+    "notes": { "type": "string", "description": "Anything to fix by hand after the automated run." }
+  },
+  "$defs": {
+    "colourValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "palette_index": { "type": "integer", "minimum": 0 },
+        "delta_e": { "type": "number", "minimum": 0 },
+        "picker": {
+          "type": "object",
+          "description": "Free colour picker mode: the values to dial in, in the picker's own steps.",
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hex"],
+      "properties": {
+        "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "lab": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "source": { "enum": ["auto", "manual", "preset"] },
+        "photo": { "type": "integer", "minimum": 0 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "radius": { "type": "number" }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "option": { "type": "integer", "minimum": 0, "description": "0-based option index; null/absent = leave the game's default." },
+        "colour": { "$ref": "#/$defs/colourValue" },
+        "sliders": {
+          "type": "object",
+          "description": "Slider values keyed by slider id (vertical, size, rotation, spacing, ...), in the game's own units.",
+          "additionalProperties": { "type": "integer" }
+        },
+        "tying": { "type": "integer", "minimum": 0, "maximum": 2, "description": "Back hair only: tying style, for long back hair." },
+        "flip": { "type": "boolean", "description": "Hair only: press the mirror button once." },
+        "mirror_first": { "type": "integer", "minimum": 0, "description": "Hair only, for an option whose mirror button is greyed out: choose this option first, mirror it, then choose the wanted one (the setting carries over)." },
+        "relative": { "type": "boolean", "description": "Sliders count presses from the part's default (+ right, - left), after Reset." },
+        "no_reset": { "type": "boolean", "description": "With relative: count from the current value, without pressing Reset." },
+        "lip_toggle": { "type": "boolean", "description": "Mouth only: press the lip toggle once." },
+        "upside_down": { "type": "boolean", "description": "Facial hair B only: turn it upside down." },
+        "tabs": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 2 }, "description": "Hair sub colour: which hair tabs to tick it on. Hair colour with no option: the tab whose palette is live (a correction on a fringe-and-back Mii)." },
+        "source": { "enum": ["auto", "manual", "preset"] },
+        "skip": { "type": "boolean", "description": "Leave this category untouched in the automated run." },
+        "note": { "type": "string" }
+      }
+    },
+    "paintLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "description": "muzzle_patch, stripes, spots, eye_mask, nose, whiskers, cheek_blush, ear_inner, custom" },
+        "tool": { "type": "string", "description": "Face-paint tool from creator_options.yaml (brush, stamp, shape, ...)" },
+        "colour": { "$ref": "#/$defs/colourValue" },
+        "description": { "type": "string" },
+        "x": { "type": "number", "description": "0-1 across the face canvas" },
+        "y": { "type": "number", "description": "0-1 down the face canvas" },
+        "size": { "type": "number" },
+        "rotation": { "type": "number" }
+      }
+    }
+  }
+}

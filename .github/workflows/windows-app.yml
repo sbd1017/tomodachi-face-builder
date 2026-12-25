@@ -1,0 +1,42 @@
+name: windows-app
+
+# Builds Face Builder for Windows on GitHub's Windows machines, by hand (Actions › windows-app › Run workflow).
+# The result is a zip under the run's Artifacts. Not yet tried on a real PC: see docs/releasing.md.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: python -m pip install -e "driver[dev,desktop]"
+      - run: python -m pytest tests -q
+      - name: Web app (with the face models inside)
+        working-directory: web
+        shell: bash
+        run: |
+          npm ci
+          npm run fetch-model
+          npm run build
+      - name: Face Builder.exe
+        working-directory: driver/desktop
+        run: pyinstaller --noconfirm --clean --distpath ../../dist --workpath ../../build/pyinstaller FaceBuilder-windows.spec
+      - name: Check the build runs its own tfb
+        shell: bash
+        run: '"dist/Face Builder/Face Builder.exe" --tfb parts nose round | head -3'
+      - name: And on a picture (needs everything in it that reads and draws them)
+        shell: bash
+        run: |
+          "dist/Face Builder/Face Builder.exe" --tfb paint driver/desktop/icon.png --preview check.png
+          test -s check.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Face-Builder-Windows
+          path: dist/Face Builder/
