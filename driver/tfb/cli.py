@@ -785,8 +785,8 @@ def copy_picture(
     from .copier.copy import copy_picture as run_copy
 
     pic = np.asarray(Image.open(picture).convert("RGB"))
-    lm = json.loads(landmarks.read_text()) if landmarks else None
-    mk = json.loads(marks.read_text()) if marks else None
+    lm = json.loads(landmarks.read_text(encoding="utf-8")) if landmarks else None
+    mk = json.loads(marks.read_text(encoding="utf-8")) if marks else None
     if mk is not None and not (isinstance(mk, list) and len(mk) == 3 and all(
             isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) for v in p) for p in mk)):
         typer.secho("--marks needs three [x, y] points: the left eye, the right eye, the chin.", fg="red", err=True)

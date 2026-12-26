@@ -63,7 +63,7 @@ def numbers():
     """Measured once on the console (eyenumbers.py): where each eye shape puts each detail, which lash it comes with,
     and the big pictures' scale."""
     f = os.path.join(_data.measured(), "eye_details.json")
-    return json.load(open(f)) if os.path.exists(f) else {"defaults": {}, "own_lash": {}, "big": {}}
+    return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {"defaults": {}, "own_lash": {}, "big": {}}
 
 
 def defaults():

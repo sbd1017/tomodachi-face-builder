@@ -53,6 +53,8 @@ def clean(text: str, names: list[str] = [], me: list[str] | None = None) -> str:
     home = str(Path.home())
     for h in {home, home.replace("\\", "\\\\"), home.replace("\\", "/")}:
         text = text.replace(h, "~")
+    # any user's folder, whatever it's called there: Windows shortens names in some paths (C:\\Users\\ANNSMI~1)
+    text = re.sub(r"(?i)((?:[a-z]:)?[\\/]+(?:Users|home)[\\/]+)[^\\/\s\"']+", r"\1(me)", text)
     for n in sorted(set(_me() if me is None else me), key=len, reverse=True):
         text = re.sub(word(n), "(me)", text, flags=re.I)
     text = re.sub(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.]*\d)", "(address)", text)

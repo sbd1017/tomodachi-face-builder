@@ -1,0 +1,52 @@
+name: windows-window
+
+# Opens a built Face Builder.exe on GitHub's Windows machines and works its window with the mouse and keyboard
+# (driver/desktop/windows_check.py). By hand: give it the number of the windows-app run to try. Screenshots of every
+# step are under the run's Artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The windows-app run whose build to try (its number is in its address)
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  window:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {screen: "1920x1080", scale: 100}  # a desktop
+          - {screen: "1366x768", scale: 100}  # a small laptop
+          - {screen: "1920x1080", scale: 125}  # what Windows picks for most laptops
+          - {screen: "1920x1080", scale: 150}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyautogui websocket-client pillow pyyaml
+      - name: The build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download ${{ inputs.run }} -n Face-Builder-Windows -D build
+      - name: Screen size
+        shell: pwsh
+        run: |
+          $w, $h = "${{ matrix.screen }}".Split("x")
+          Set-DisplayResolution -Width $w -Height $h -Force
+      - name: Display scaling
+        if: matrix.scale != 100
+        run: python driver/desktop/windows_scale.py ${{ matrix.scale }}
+      - name: Work the window
+        run: python driver/desktop/windows_check.py "build/Face Builder.exe" shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-${{ matrix.screen }}-${{ matrix.scale }}
+          path: shots/

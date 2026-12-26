@@ -8,7 +8,7 @@ account or a paid service.
 
 - [ ] One installer per platform, with no Python, Node or terminal to set up. (Mac: `Face Builder.app` builds
       and runs, for Apple silicon and, through Rosetta, Intel; it still needs signing and notarising. Windows:
-      `Face Builder.exe` builds and runs its jobs on GitHub's Windows machines; its window is untried on a PC.)
+      `Face Builder.exe` builds, and its window works on GitHub's Windows machines; untried on a real PC.)
 - [x] One window: drop in a photo, or pick a character idea, and press Make (`tfb app`, or the Mac app).
 - [x] Find the Switch by itself on the network, instead of typing an IP address into a file.
 - [ ] Plain-language messages for every failure ("Your Switch isn't answering. Is the game open?"). The window

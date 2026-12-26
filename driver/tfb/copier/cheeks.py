@@ -64,7 +64,7 @@ def _cover(o: int) -> np.ndarray:
 @lru_cache(maxsize=1)
 def priors() -> dict:
     f = os.path.join(_data.measured(), "cheek_priors.json")
-    p = json.load(open(f))
+    p = json.load(open(f, encoding="utf-8"))
 
     def nll(k, rng):
         v = np.array([p[k].get(str(x), 0) + 1.0 for x in rng], float)

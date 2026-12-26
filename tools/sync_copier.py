@@ -102,6 +102,8 @@ def convert(name: str) -> str:
         for pat, rep in PATHS:
             if re.match(pat, line):
                 line, need_data = re.sub(pat, rep, line), True
+        # the script runs on the Mac, where text is UTF-8; Windows would read it in the PC's own language's encoding
+        line = re.sub(r"(?<!\.)\bopen\((os\.path\.join\([^()]*\)|\w+)\)", r'open(\1, encoding="utf-8")', line)
         line = _imports(line)
         if line is None:
             continue

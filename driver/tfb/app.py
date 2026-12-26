@@ -10,6 +10,7 @@ import hashlib
 import ipaddress
 import json
 import mimetypes
+import os
 import re
 import subprocess
 import tempfile
@@ -21,6 +22,11 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from . import config as cfg
 from .jobs import Job
+
+# What the window's own files are. Python asks Windows for a file's type, and other programs change what it answers: with
+# .js down as text/plain, the window refuses the app's code and stays empty.
+TYPES = {".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
+         ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".wasm": "application/wasm"}
 
 SAFE_SPEC = re.compile(r"^[a-z0-9][a-z0-9._-]{0,60}\.json$", re.I)
 SAFE_ID = re.compile(r"^\d{1,12}$")
@@ -41,6 +47,7 @@ class App:
         self._start_lock = threading.Lock()  # one job at a time, however fast the clicks
         self._shot: tuple[float, bytes] | None = None
         self._seen: dict | None = None  # the Switch's last status while nothing ran, for a report
+        self.show = None  # the desktop window's way of coming to the front, for a second start of the app
         self._update: dict | None = None  # GitHub's answer, asked for once each time the app is opened
 
     # -- the Switch ----------------------------------------------------------------
@@ -532,9 +539,7 @@ def make_handler(app: App, port: int):
                 f = root / "index.html"
             if not f.exists():
                 return self._send(500, b"The web app isn't built: run npm run build in web/.", "text/plain")
-            ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
-            if f.suffix == ".wasm":
-                ctype = "application/wasm"
+            ctype = TYPES.get(f.suffix.lower()) or mimetypes.guess_type(f.name)[0] or "application/octet-stream"
             self._send(200, f.read_bytes(), ctype, {"Cache-Control": "no-cache"})
 
         def do_PUT(self) -> None:  # noqa: N802
@@ -578,6 +583,11 @@ def make_handler(app: App, port: int):
                 body = json.loads(self._body() or b"{}")
                 if not isinstance(body, dict):
                     raise ValueError("not a request")
+                if path == "/api/show":  # Face Builder was opened again: bring this one's window forward instead
+                    if app.show is None:
+                        return self.json(200, {"shown": False})
+                    app.show()
+                    return self.json(200, {"shown": True})
                 if path == "/api/switch/find":
                     return self.json(200, app.find_switch())
                 if path == "/api/switch":
@@ -604,15 +614,21 @@ def make_handler(app: App, port: int):
     return Handler
 
 
+class Server(ThreadingHTTPServer):
+    # Python shares the port on every system so that a restart needn't wait. On Windows that lets two programs hold the
+    # same one at once, and the window could open on the other program's page; there a restart never has to wait.
+    allow_reuse_address = os.name != "nt"
+    daemon_threads = True  # a slow request never keeps the app open after its window closes
+
+
 def make_server(port: int = 8780, web_dir: Path | None = None) -> tuple[ThreadingHTTPServer, App]:
     """The server on 127.0.0.1, on `port` if it's free, else any free port (0 = any)."""
     app = App(web_dir or cfg.ROOT / "web" / "dist", cfg.APP_DATA)
     try:
-        httpd = ThreadingHTTPServer(("127.0.0.1", port), None)
+        httpd = Server(("127.0.0.1", port), None)
     except OSError:
-        httpd = ThreadingHTTPServer(("127.0.0.1", 0), None)
+        httpd = Server(("127.0.0.1", 0), None)
     httpd.RequestHandlerClass = make_handler(app, httpd.server_address[1])
-    httpd.daemon_threads = True  # a slow request never keeps the app open after its window closes
     return httpd, app
 
 

@@ -9,7 +9,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 def local_networks() -> list[ipaddress.IPv4Network]:
     """This computer's home network(s), at most a /24 each: the ones with a broadcast address (Wi-Fi and
-    Ethernet, not VPN tunnels). Falls back to the address the default route uses."""
+    Ethernet, not VPN tunnels). Falls back to the address the default route uses, and on Windows to every address the PC
+    has: with a VPN on, the route goes through that and the home network isn't on it."""
+    import os
     import re
     import subprocess
 
@@ -35,6 +37,12 @@ def local_networks() -> list[ipaddress.IPv4Network]:
                 add(s.getsockname()[0], 24)
         except OSError:
             pass
+        if os.name == "nt":
+            try:
+                for ip in socket.gethostbyname_ex(socket.gethostname())[2]:
+                    add(ip, 24)
+            except OSError:
+                pass
     return nets
 
 

@@ -43,8 +43,8 @@ masks and helmets come out poorly. Check the hair, brows and eyes before you kee
   2.5, on firmware 23.0.1 with Atmosphère 1.12.1.
 - Tomodachi Life: Living the Dream. Its menus were mapped with the Switch set to British English. In another
   language the app asks before carrying on, and may ask you to type names yourself.
-- A Mac (Apple silicon or Intel) on the same Wi-Fi as the Switch. A Windows build exists but hasn't been tried on
-  a real PC yet.
+- A Mac (Apple silicon or Intel) on the same Wi-Fi as the Switch. The Windows app has been worked through in its
+  own window on GitHub's Windows machines, with a stand-in for the Switch, but not on a real PC with a real one yet.
 
 ## Install on a Mac
 
@@ -59,7 +59,7 @@ masks and helmets come out poorly. Check the hair, brows and eyes before you kee
 5. The first time it looks for the Switch, macOS asks whether Face Builder may find devices on your local network.
    Click **Allow**.
 
-## Install on Windows (untested)
+## Install on Windows (not yet tried with a real Switch)
 
 1. Download `Face-Builder-Windows.zip` from the [latest release](https://github.com/sbd1017/tomodachi-face-builder/releases/latest)
    and unzip it.

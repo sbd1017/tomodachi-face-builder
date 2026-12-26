@@ -202,7 +202,7 @@ NORM = {"mouth": "damp", "eyes": "z", "glasses": "damp"}
 @lru_cache(maxsize=None)
 def _baseline(part: str) -> dict:
     p = os.path.join(_data.measured(), f"baseline_{part}.json")
-    return {int(k): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
+    return {int(k): v for k, v in json.load(open(p, encoding="utf-8")).items()} if os.path.exists(p) else {}
 
 
 def ranked(frame: np.ndarray, part: str, valid: np.ndarray | None = None) -> list[tuple[float, int]]:

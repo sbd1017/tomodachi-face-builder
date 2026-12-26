@@ -1,10 +1,21 @@
-# Face Builder 1.0.4
+# Face Builder 1.0.5
 
-- **Copy report**, under the log on the **On the Switch** tab. When something goes wrong, it copies the app's version, the
-  kind of computer, the Switch's state and the job's whole log, ready to paste into an issue here. Addresses, your user
-  name and folders, and the names of your own characters and pictures are taken out. You see what was copied, and nothing
-  is sent until you post it.
-- If the app itself hits a fault, it says so in plain words. Some faults showed only a code.
+- **Small screens:** on a laptop with a 1366x768 screen, the Windows app's window hung off the right and bottom, and
+  its close button couldn't be reached. On Windows and Mac the window now fits the screen and opens in its middle.
+- **Windows:** after you saved a file, a Downloads panel stayed open over the **Person / Celebrity / Animal** buttons. It
+  no longer appears.
+- **Copy report** takes out the user name in every folder path. A shortened one (`C:\Users\ANNSMI~1`) could get through.
+- **Windows PCs set up differently:** the app could open to an empty window if another program had changed how Windows
+  lists `.js` files, copying a Mii from a picture could fail where Windows isn't in a Western language, and **Find it for
+  me** looked on the wrong network with a VPN on.
+- **Windows:** the log showed names in Japanese and other alphabets as question marks.
+- Opening Face Builder when it's already open brings that window to the front. It used to open a second one, which stopped
+  working when the first was closed.
+
+New in 1.0.4: **Copy report**, under the log on the **On the Switch** tab. When something goes wrong, it copies the app's
+version, the kind of computer, the Switch's state and the job's whole log, ready to paste into an issue here. Addresses,
+your user name and folders, and the names of your own characters and pictures are taken out. You see what was copied, and
+nothing is sent until you post it.
 
 New in 1.0.3: the app tells you when there's a newer version. When it opens it asks GitHub for the latest version number;
 nothing about you or your characters is sent, and it never downloads or installs anything itself.
@@ -26,7 +37,8 @@ photo or a picture of food, and it works the game's Mii creator or Palette House
 
 - `Face-Builder-Mac.dmg`: Macs with Apple silicon (M1 or later).
 - `Face-Builder-Mac-Intel.dmg`: Intel Macs. Checked on Apple silicon under Rosetta, not yet on a real Intel Mac.
-- `Face-Builder-Windows.zip`: Windows. Built and checked on GitHub's Windows machines, not yet on a real PC.
+- `Face-Builder-Windows.zip`: Windows. Its window has been worked through on GitHub's Windows machines, but not
+  yet on a real PC with a real Switch.
 
 The Mac app isn't signed. The first time, macOS refuses it: click **Done**, open **System Settings › Privacy &
 Security**, and next to "Face Builder was blocked to protect your Mac" click **Open Anyway**, enter your password,

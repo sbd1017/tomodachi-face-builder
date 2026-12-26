@@ -71,7 +71,7 @@ def load_map(face_shape: int = 1) -> dict:
     p = os.path.join(VAR, "paintmap.json")
     if not os.path.exists(p) or os.environ.get("PAINT_MAP") == "linear":
         return linear_map(face_shape)
-    m = json.load(open(p))
+    m = json.load(open(p, encoding="utf-8"))
     m["forward"] = [np.array(c) for c in m["forward"]]
     m["backward"] = [np.array(c) for c in m["backward"]]
     return m

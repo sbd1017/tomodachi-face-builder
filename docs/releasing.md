@@ -65,12 +65,21 @@ On a GitHub release the files are `Face-Builder-Mac.dmg`, `Face-Builder-Mac-Inte
   its Features picture are line for line the Apple silicon build's; on the Switch, through its own server, it copied a
   shared Mii exactly (71 of 71 numbers, 6 minutes). Keep the two venvs' packages the same (compare `pip freeze`; pin
   the Intel one to match) so both apps ship what the tests ran on. Not yet run on a real Intel Mac.
-- **Windows.** Prepared, not tried: `.github/workflows/windows-app.yml` (run by hand from the Actions tab once
+- **Windows.** Not yet on a real PC. `.github/workflows/windows-app.yml` (run by hand from the Actions tab once
   pushed) runs the tests on Windows, builds the web app with its models, then `FaceBuilder-windows.spec`, checks
   the .exe runs its own `tfb`, and keeps the folder as a zip. User files go to `%APPDATA%\Face Builder`. Stop uses a
   stop-file the driver checks before each command, because a windowed program's jobs can't be sent Ctrl+C there.
   First run on 2026-11-10 (after the model download moved to `web/scripts/fetch-models.mjs`, since npm runs
   scripts through cmd.exe there): the tests passed on Windows, the build finished, and the windowed
   `Face Builder.exe --tfb parts nose round` printed its parts through the pipe, so jobs' output does reach the
-  windowed program. The zip is about 115 MB before `bundle.py` took FFmpeg out of it. Still to find out on a real PC: the WebView2 window, file pickers,
-  the firewall prompt for the local network, and SmartScreen for an unsigned .exe.
+  windowed program. The zip is about 115 MB before `bundle.py` took FFmpeg out of it. On 25 December its window was
+  opened and worked on GitHub's machines (`windows-window.yml`, run by hand with the number of a `windows-app` run:
+  `driver/desktop/windows_check.py` clicks with the real mouse, uses the real Open and Save windows and keeps a
+  screenshot of each step, at 1920x1080 and at a small laptop's 1366x768, with `tests/mock_sysbot.py` as the Switch).
+  A photo, Download JSON, a job started and stopped, Copy report, a link, an item file and closing in the middle of a
+  job all work. It found two faults, both fixed: on 1366x768 the window hung off the screen with its X out of reach, and
+  a Downloads panel stayed open over the app after a save. Run it before each release. Still to find out on a real PC:
+  the firewall's question about the local network, SmartScreen, and a real Switch. On 26 December it also passed with the
+  display scaled to 125% and 150%, in folders with accented and Japanese names, with .js files registered as plain text (as
+  some programs leave them) and opened a second time. That run showed names in other alphabets as question marks in the
+  log; fixed the same day.

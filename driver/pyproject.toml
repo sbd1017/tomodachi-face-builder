@@ -1,6 +1,6 @@
 [project]
 name = "tfb"
-version = "1.0.4"
+version = "1.0.5"
 description = "Tomodachi Face Builder: types a character spec into the Mii creator via sys-botbase"
 requires-python = ">=3.11"
 license = "MIT"

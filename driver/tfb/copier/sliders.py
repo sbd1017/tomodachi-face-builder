@@ -33,8 +33,8 @@ SKULL = 1.10  # parts move with the skull: frame px per px of HEAD_SHIFT (portpa
 @lru_cache(maxsize=1)
 def geometry():
     import yaml
-    g = yaml.safe_load(open(os.path.join(ROOT, "config", "part_geometry.yaml")))["sliders"]
-    m = yaml.safe_load(open(os.path.join(ROOT, "config", "menu_map.yaml")))["features"]
+    g = yaml.safe_load(open(os.path.join(ROOT, "config", "part_geometry.yaml"), encoding="utf-8"))["sliders"]
+    m = yaml.safe_load(open(os.path.join(ROOT, "config", "menu_map.yaml"), encoding="utf-8"))["features"]
     g = {**g, **extras_geometry()}
     return g, m
 

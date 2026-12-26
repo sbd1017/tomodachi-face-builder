@@ -22,6 +22,9 @@ ME = ["annsmith", "Anns-MacBook-Pro.local", "Anns-MacBook-Pro"]
     ("firmware 23.0.1, sys-botbase 2.41, 1.0.3", "firmware 23.0.1, sys-botbase 2.41, 1.0.3"),  # versions stay
     ("20:29:36 eyes: 1.25 of 3.0; ratio 16:9", "20:29:36 eyes: 1.25 of 3.0; ratio 16:9"),
     (r"C:\Users\annsmith\AppData on ANNS-MACBOOK-PRO", r"C:\Users\(me)\AppData on (me)"),
+    (r"C:\Users\ANNSMI~1\AppData\Local\Temp\x", r"C:\Users\(me)\AppData\Local\Temp\x"),  # as Windows shortens it
+    ("'C:\\\\Users\\\\ANNSMI~1\\\\x'", "'C:\\\\Users\\\\(me)\\\\x'"),
+    ("in /Users/someone/x and /home/else", "in /Users/(me)/x and /home/(me)"),
     ("annsmithson", "annsmithson"),
 ])
 def test_addresses_and_this_user_are_taken_out(text, want):

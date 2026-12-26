@@ -584,3 +584,55 @@ def test_every_file_gives_the_same_version():
     assert re.search(r'^version = "(.*)"', (root / "driver/pyproject.toml").read_text(encoding="utf-8"), re.M)[1] == __version__
     spec = (root / "driver/desktop/FaceBuilder.spec").read_text(encoding="utf-8")
     assert re.findall(r'"CFBundle(?:ShortVersionString|Version)": "(.*)"', spec) == [__version__] * 2
+
+
+def test_the_apps_code_is_code_whatever_the_computer_calls_it(server, monkeypatch):
+    # Windows' list of file types is anyone's to change; with .js as text/plain the window stayed empty
+    import mimetypes
+
+    url, app = server
+    (app.web_dir / "a.js").write_text("1", encoding="utf-8")
+    monkeypatch.setattr(mimetypes, "guess_type", lambda *_: ("text/plain", None))
+    with urllib.request.urlopen(f"{url}/a.js", timeout=5) as r:
+        assert r.headers["Content-Type"] == "text/javascript"
+
+
+def test_a_port_in_use_is_left_alone(tmp_path):
+    from tfb.app import make_server
+
+    first, _ = make_server(0, tmp_path)
+    port = first.server_address[1]
+    second, _ = make_server(port, tmp_path)
+    try:
+        assert second.server_address[1] != port
+    finally:
+        first.server_close()
+        second.server_close()
+
+
+def test_opening_the_app_again_shows_the_window_already_open(server):
+    url, app = server
+    assert call(f"{url}/api/show", "POST", {})[0] == 403
+    code, body = call(f"{url}/api/show", "POST", {}, {"X-TFB": "1"})
+    assert code == 200 and json.loads(body) == {"shown": False}  # tfb app, in a browser: there's no window to show
+    seen = []
+    app.show = lambda: seen.append(1)
+    code, body = call(f"{url}/api/show", "POST", {}, {"X-TFB": "1"})
+    assert json.loads(body) == {"shown": True} and seen == [1]
+
+
+def test_windows_searches_every_network_the_pc_is_on(monkeypatch):
+    # with a VPN on, the route goes through the VPN's address, and the Switch isn't on that network
+    import os
+    import socket
+    import subprocess
+
+    from tfb import discover
+
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError()))
+    monkeypatch.setattr(socket.socket, "getsockname", lambda s: ("10.8.0.2", 1))
+    monkeypatch.setattr(socket, "gethostbyname_ex", lambda h: (h, [], ["10.8.0.2", "192.168.7.31", "169.254.3.3"]))
+    monkeypatch.setattr(os, "name", "nt")
+    got = [str(n) for n in discover.local_networks()]
+    monkeypatch.undo()
+    assert got == ["10.8.0.0/24", "192.168.7.0/24"]

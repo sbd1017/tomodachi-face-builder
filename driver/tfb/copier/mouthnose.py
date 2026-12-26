@@ -42,7 +42,7 @@ TOP = {"mouth": 13, "nose": int(os.environ.get("MN_NOSE_TOP", "2"))}
 @lru_cache(maxsize=1)
 def priors() -> dict:
     f = os.path.join(_data.measured(), "part_priors.json")
-    return json.load(open(f))
+    return json.load(open(f, encoding="utf-8"))
 
 
 def _nll(counts: dict, rng, a: float = 1.0) -> np.ndarray:
